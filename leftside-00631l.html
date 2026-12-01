@@ -42,11 +42,17 @@ th{color:var(--muted);font-weight:500}
 td.na{text-align:left;color:var(--muted)}
 .pending{color:var(--muted)} .err{color:var(--up)}
 footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
+#chart,#eq{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+#tip{position:fixed;left:0;top:0;z-index:10;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;font-size:13px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#tip dl{display:grid;grid-template-columns:auto auto;gap:0 14px;margin:2px 0 0} #tip dt{color:var(--muted)} #tip dd{margin:0;text-align:right}
+#tip dt.hd{grid-column:1/-1;font-size:12px;margin-top:3px}
 @media (max-width:860px){.main{grid-template-columns:1fr}
   /* 窄螢幕：每個里程碑改成一張卡片，標題取自 data-label */
   #tbl thead{display:none} #tbl,#tbl tbody{display:block}
   #tbl tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-  #tbl td{display:block;border:0;padding:0;text-align:left}
+  #tbl td{display:block;border:0;padding:0;text-align:left} #tbl td:nth-child(2){grid-column:span 2}
   #tbl td::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px}
   #tbl td:first-child,#tbl td.na{grid-column:1/-1}
   #tbl td:first-child{font-weight:600} #tbl td:first-child::before,#tbl td.na::before{content:none}}
@@ -61,9 +67,9 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
     <section class="card">
       <form id="set" onsubmit="return false">
         <div class="lab grp">現在持股</div>
-        <label><span class="lab">現在持有 00647L（股）</span><span class="row"><input id="inQ7" type="number" min="0" step="1" style="width:110px"><span class="pending" id="h_inQ7"></span></span></label>
-        <label><span class="lab">現在持有 00646（股）</span><span class="row"><input id="inQ6" type="number" min="0" step="1" value="0" style="width:110px"><span class="pending" id="h_inQ6"></span></span></label>
-        <p class="note" style="margin:0">1 張＝1,000 股。現在總市值 <b id="mv">—</b></p>
+        <label><span class="lab">現在持有 00647L（張）</span><span class="row"><input id="inQ7" type="number" min="0" step="0.001" style="width:110px"><span class="pending" id="h_inQ7"></span></span></label>
+        <label><span class="lab">現在持有 00646（張）</span><span class="row"><input id="inQ6" type="number" min="0" step="0.001" value="0" style="width:110px"><span class="pending" id="h_inQ6"></span></span></label>
+        <p class="note" style="margin:0">可填小數：0.001 張＝1 股。現在總市值 <b id="mv">—</b></p>
         <div class="lab grp">換股規則</div>
         <label><span class="lab">X：前高以下幾 % 開始換</span><span class="row"><input id="inX" type="number" min="0" max="99" step="1" value="5"><span class="pending" id="h_inX"></span></span></label>
         <label><span class="lab">Y：前高以上幾 % 全部換完</span><span class="row"><input id="inY" type="number" min="0" step="1" value="10"><span class="pending" id="h_inY"></span></span></label>
@@ -84,11 +90,12 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
       <div class="legend" id="lg1"></div>
       <svg id="eq" role="img" aria-label="三種做法的總資產"></svg>
       <div class="legend" id="lg2"></div>
+      <p class="note">日期從 2026/12/1 起，照週一到週五推算，沒有扣國定假日。</p>
     </section>
   </div>
 
   <section class="card">
-    <div class="tblw"><table id="tbl"><thead><tr><th>里程碑</th><th>第幾天</th><th>標普 500</th><th>已換</th><th>00647L 市值</th><th>00646 市值</th><th>換股法</th><th>不換</th><th>今天全換 00646</th></tr></thead><tbody></tbody></table></div>
+    <div class="tblw"><table id="tbl"><thead><tr><th>里程碑</th><th>日期</th><th>標普 500</th><th>已換</th><th>00647L 市值</th><th>00646 市值</th><th>換股法</th><th>不換</th><th>今天全換 00646</th></tr></thead><tbody></tbody></table></div>
     <p class="note" id="shares" style="margin:8px 0 4px"></p>
     <p class="note">已換＝第 0 天持有的 00647L 股數中，已賣出換成 00646 的比例；照標普點位在「開始換」與「換完」之間平均換，只增不減；原本的 00646 不動。賣出扣手續費 0.1425% 與證交稅 0.1%，所得當天全數買 00646（手續費 0.1425%）；股數取整股、零頭留現金。不換＝照現在持股抱到最後；今天全換 00646＝第 0 天把 00647L 全賣掉買 00646（成本同上），之後一直抱。市值未扣賣出成本。金額單位：萬。</p>
   </section>
@@ -99,6 +106,7 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
     <p>費用率：元大投信官網基金資訊頁（2026/12/01 查）。00647L 經理費 0.99%＋保管費 0.18%＝1.17%。00646 經理費與保管費依基金規模分級，官網規模 490.6 億（2026/11/30）落在最高一級：經理費 0.30%＋保管費 0.06%＝0.36%（若分級是按超過部分累計，約 0.39%）。</p>
   </footer>
 </div>
+<div id="tip" hidden></div>
 <script>
 // ---------- 試算核心（純函式、不碰 DOM） ----------
 const H = 7818.93, S0 = 7344.73, P647 = 127.85, P646 = 76.30;
@@ -156,7 +164,13 @@ function simulate(p) {
   return {lo, hi, top, S, F, V7, V6, TOT, KEEP, ALL6, ms, swA, swB, cap, k6};
 }
 
+// 第 t 個交易日的日期：第 0 天＝2026/12/1（週二），只算週一～週五、不扣國定假日；UTC 純日期運算，不看使用者時區
+const D0 = Date.UTC(2026, 11, 1);
+const dayToDate = t => { const k = t + 1; return new Date(D0 + (Math.floor(k / 5) * 7 + k % 5 - 1) * 864e5); };  // k＝從起始週週一數的交易日序（週二＝1）
+const ymd = t => { const d = dayToDate(t); return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+
 const Q7DEF = Math.floor(15e6 / (P647 * (1 + FEE)));  // 預設持股＝1,500 萬能買的 00647L 整股數
+const toShares = lots => Math.round(lots * 1000);  // 張→股（0.001 張＝1 股）
 function selfTest() {
   const base = {q7: Q7DEF, q6: 0, X: .05, Y: .10, Z: .15, N: 200, v: .01, C: .30, D: 60, f647: .0117, f646: .0036};
   const near = (a, b, tol) => Math.abs(a / b - 1) <= tol, errs = [];
@@ -178,6 +192,9 @@ function selfTest() {
     s = simulate({...base, v, q7: 0, q6: 50000});
     if (![s.KEEP[260], s.ALL6[260]].every(x => near(x, s.TOT[260], 1e-12))) errs.push(`00647L=0、v=${v}：三條線最終值應相等`);
   }
+  for (const [t, d] of [[0, "2026-12-01"], [5, "2026-12-08"], [260, "2027-11-30"]])
+    if (dayToDate(t).toISOString().slice(0, 10) !== d) errs.push(`dayToDate(${t}) ≠ ${d}`);
+  for (const [z, q] of [[117.158, 117158], [0.001, 1]]) if (toShares(z) !== q) errs.push(`toShares(${z}) ≠ ${q}`);
   errs.forEach(e => console.error("selfTest:", e));
   return errs.length === 0;
 }
@@ -191,9 +208,10 @@ const cls = v => v > 0 ? "up" : v < 0 ? "down" : "";
 const wan = v => (v < 0 ? "−" : "") + num(Math.abs(Math.round(v / 1e4))) + " 萬";
 const pct = v => sgn(v) + num(Math.abs(v), 1) + "%";
 
+const lots = v => v >= 0 && Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-6 ? "" : "0 以上，最多 3 位小數";
 const RULES = [  // [id, 檢查（回傳錯誤字或空字串）]
-  ["inQ7", v => Number.isInteger(v) && v >= 0 ? "" : "0 以上整數"],
-  ["inQ6", v => Number.isInteger(v) && v >= 0 ? "" : "0 以上整數"],
+  ["inQ7", lots],
+  ["inQ6", lots],
   ["inX", v => v >= 0 && v < 100 ? "" : "0～99.9"],
   ["inY", v => v >= 0 ? "" : "不能是負數"],
   ["inZ", v => v >= 0 ? "" : "不能是負數"],
@@ -215,7 +233,7 @@ function readInputs() {
   if (Object.values(bad).some(Boolean)) return null;
   const lv = x => `＝${num(H * (1 + x / 100))}`;
   $("h_inX").textContent = lv(-o.inX); $("h_inY").textContent = lv(o.inY); $("h_inZ").textContent = lv(o.inZ);
-  return {q7: o.inQ7, q6: o.inQ6, X: o.inX / 100, Y: o.inY / 100, Z: o.inZ / 100, N: o.inN, v: o.inV / 100,
+  return {q7: toShares(o.inQ7), q6: toShares(o.inQ6), X: o.inX / 100, Y: o.inY / 100, Z: o.inZ / 100, N: o.inN, v: o.inV / 100,
           C: o.inC / 100, D: o.inD, f647: o.inF7 / 100, f646: o.inF6 / 100};
 }
 
@@ -235,24 +253,35 @@ function chart(svg, Ht, series, hl, band, fy) {
   let g = "";
   if (band) g += `<rect x="${X(band[0])}" y="${T}" width="${Math.max(1, X(band[1]) - X(band[0]))}" height="${Ht - T - B}" fill="var(--soft)"/>`;
   ticks(y0, y1, 4).forEach(v => g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fy(v)}</text>`);
-  ticks(0, n, W < 500 ? 4 : 6).filter(t => X(t) < W - R - 26).forEach(t => g += `<text x="${X(t)}" y="${Ht - 6}" text-anchor="middle">${num(t)}</text>`);
-  g += `<text x="${W - R}" y="${Ht - 6}" text-anchor="end" style="font-size:10px">天</text>`;
+  const mt = [], tw = s => [...s].reduce((a, c) => a + (c < "Ā" ? 6.5 : 11), 0);  // 每月第一個交易日；tw＝估字寬（11px 字）
+  for (let t = 0, pm = -1; t <= n; t++) { const d = dayToDate(t), m = d.getUTCMonth(); if (m === pm) continue; pm = m;
+    const lab = m ? `${m + 1}月` : `${d.getUTCFullYear()}年1月`, o = {t, i: d.getUTCFullYear() * 12 + m, lab, x: X(t), w: tw(lab)};
+    if (o.x + o.w / 2 < W - R - 26) mt.push(o); }
+  let xt = [];  // 太密就每 2、3、6… 個月一個（對齊 1 月），直到標籤不重疊
+  for (const k of [1, 2, 3, 6, 12, 24, 60, 120]) { xt = mt.filter(o => o.i % k === 0); if (xt.every((o, j) => !j || o.x - xt[j - 1].x >= (o.w + xt[j - 1].w) / 2 + 8)) break; }
+  // 第一個標籤左緣碰到 Y 軸數字（右緣 L−6，再留 6px）就往右推；推了會撞第二個就只拿掉它，不影響上面的密度
+  if (xt[0] && xt[0].x - xt[0].w / 2 < L) { const f = xt[0]; f.x = L + f.w / 2; if (xt[1] && xt[1].x - f.x < (f.w + xt[1].w) / 2 + 8) xt.shift(); }
+  xt.forEach(o => g += `<text x="${o.x}" y="${Ht - 6}" text-anchor="middle">${o.lab}</text>`);
+  g += `<text x="${W - R}" y="${Ht - 6}" text-anchor="end" style="font-size:10px">日期</text>`;
   let lastY = -1e9, lab = "";  // 水平線標籤太近就往下推；標籤最後畫、加底色描邊，不被線蓋住
   hl.slice().sort((a, b) => b.v - a.v).forEach(h => { const y = Y(h.v), ty = Math.max(y - 3, lastY + 12); lastY = ty;
     g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${h.c}" stroke-width="1.2" stroke-dasharray="6 4"/>`;
     lab += `<text x="${W - R - 2}" y="${ty}" text-anchor="end" style="fill:${h.c};paint-order:stroke;stroke:var(--card);stroke-width:3px">${h.label}</text>`; });
   series.forEach(s => g += `<path d="${s.v.map((v, t) => (t ? "L" : "M") + X(t).toFixed(1) + "," + Y(v).toFixed(1)).join("")}" fill="none" stroke="${s.c}" stroke-width="${s.w}"/>`);
-  svg.innerHTML = g + lab;
+  svg.innerHTML = g + lab + `<line class="xh" y1="${T}" y2="${Ht - B}" style="display:none"/><line class="xh" x1="${L}" x2="${W - R}" style="display:none"/>`;  // 十字線：垂直、水平
+  svg._m = {X, n, L, R, T, B, W, Ht};
 }
 
 function render() {
   const p = readInputs();
+  hideX(); cur = null;
   if (!p) {
     $("concl").innerHTML = `<span class="err">有欄位空白或不合理，先修正左邊標紅的欄位。</span>`;
     ["chart", "eq"].forEach(id => $(id).innerHTML = ""); ["lg1", "lg2", "shares"].forEach(id => $(id).innerHTML = "");
     $("tbl").tBodies[0].innerHTML = ""; $("mv").textContent = "—"; return;
   }
   const s = simulate(p), T = s.S.length - 1, cap = s.cap;
+  cur = {s, cap};
   $("mv").textContent = wan(cap);
   const fin = (v, lab) => `${lab}剩 <b class="${cls(v - cap)}">${wan(v)}</b>（<span class="${cls(v - cap)}">${pct((v / cap - 1) * 100)}</span>）`;
   $("concl").innerHTML = `照這個情境，崩完後${fin(s.TOT[T], "換股法")}；${fin(s.KEEP[T], "不換")}；${fin(s.ALL6[T], "今天全換 00646 ")}。`;
@@ -269,14 +298,46 @@ function render() {
 
   const money = (v, c) => `<td class="${c ? cls(v - cap) : ""}">${num(Math.round(v / 1e4))}</td>`;
   $("tbl").tBodies[0].innerHTML = s.ms.map(m => m.t < 0 ? `<tr><td>${m.name}</td><td class="na" colspan="8">沒發生</td></tr>` :
-    `<tr><td>${m.name}</td><td>${m.t}</td><td>${num(s.S[m.t])}</td><td>${num(s.F[m.t] * 100, s.F[m.t] > 0 && s.F[m.t] < 1 ? 1 : 0)}%</td>` +
+    `<tr><td>${m.name}</td><td>${ymd(m.t)}（第 ${m.t} 天）</td><td>${num(s.S[m.t])}</td><td>${num(s.F[m.t] * 100, s.F[m.t] > 0 && s.F[m.t] < 1 ? 1 : 0)}%</td>` +
     money(s.V7[m.t]) + money(s.V6[m.t]) + money(s.TOT[m.t], 1) + money(s.KEEP[m.t], 1) + money(s.ALL6[m.t], 1) + `</tr>`).join("");
   const hd = [...$("tbl").tHead.rows[0].cells].map(c => c.textContent);
   for (const tr of $("tbl").tBodies[0].rows) [...tr.cells].forEach((td, i) => td.dataset.label = hd[i]);
   $("shares").textContent = `現在：00647L ${num(p.q7)} 股（${num(P647, 2)} 元）＋00646 ${num(p.q6)} 股（${num(P646, 2)} 元）＝總市值 ${wan(cap)}。今天全換 00646：00647L 全賣、扣賣出手續費與證交稅後買 00646，合計 ${num(s.k6)} 股。`;
 }
 
-$("inQ7").defaultValue = Q7DEF;
+// ---------- 十字線＋數據框：直接讀 render 算好的每日陣列 ----------
+let cur = null, hideT = 0;
+const tip = $("tip"), svgs = [$("chart"), $("eq")];
+function hideX() { clearTimeout(hideT); tip.hidden = true; document.querySelectorAll(".xh").forEach(l => l.style.display = "none"); }
+const hideLater = () => { clearTimeout(hideT); hideT = setTimeout(hideX, 2000); };
+function showX(e) {
+  const me = e.currentTarget, m = me._m; if (!cur || !m) return;
+  clearTimeout(hideT);
+  const r = me.getBoundingClientRect(), y = (e.clientY - r.top) * m.Ht / r.height;
+  const t = Math.max(0, Math.min(m.n, Math.round(((e.clientX - r.left) * m.W / r.width - m.L) / (m.W - m.L - m.R) * m.n)));
+  svgs.forEach(svg => { const k = svg._m, [v, h] = svg.querySelectorAll(".xh"); if (!k || !h) return;
+    v.setAttribute("x1", k.X(t)); v.setAttribute("x2", k.X(t)); v.style.display = "";
+    const yy = Math.max(k.T, Math.min(k.Ht - k.B, y)); h.setAttribute("y1", yy); h.setAttribute("y2", yy);
+    h.style.display = svg === me ? "" : "none"; });
+  const {s, cap} = cur, f = s.F[t], w = v => `<dd class="${cls(v - cap)}">${num(Math.round(v / 1e4))}</dd>`;
+  tip.innerHTML = `<b>${ymd(t)}（第 ${t} 天）</b><dl><dt>標普 500</dt><dd>${num(s.S[t])}</dd><dt>已換</dt><dd>${num(f * 100, f > 0 && f < 1 ? 1 : 0)}%</dd>` +
+    `<dt class="hd">總資產（萬）</dt><dt>換股法</dt>${w(s.TOT[t])}<dt>不換</dt>${w(s.KEEP[t])}<dt>今天全換 00646</dt>${w(s.ALL6[t])}</dl>`;
+  tip.hidden = false;
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight, g = 14;
+  const touch = e.pointerType === "touch";
+  let x = e.clientX + g, ty = touch ? e.clientY - 2 * g - th : e.clientY + g;  // 觸控放手指上方，免得被手擋住
+  if (x + tw > vw - 8) x = e.clientX - g - tw;  // 靠右翻到左邊
+  if (touch ? ty < 8 : ty + th > vh - 8) ty = touch ? e.clientY + 2 * g : e.clientY - g - th;  // 靠邊翻到另一側
+  tip.style.left = Math.max(8, Math.min(vw - 8 - tw, x)) + "px"; tip.style.top = Math.max(8, Math.min(vh - 8 - th, ty)) + "px";
+}
+svgs.forEach(svg => {
+  svg.addEventListener("pointerdown", showX); svg.addEventListener("pointermove", showX);
+  svg.addEventListener("pointerleave", e => e.pointerType === "touch" ? hideLater() : hideX());
+  svg.addEventListener("pointerup", e => { if (e.pointerType === "touch") hideLater(); });
+  svg.addEventListener("pointercancel", hideLater);
+});
+
+$("inQ7").defaultValue = Q7DEF / 1000;
 
 try { const t = new URLSearchParams(location.search).get("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
 let pend = 0;
