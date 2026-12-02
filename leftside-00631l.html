@@ -7,11 +7,11 @@
 <link rel="icon" href="data:,">
 <style>
 :root{--bg:#f7f7f4;--card:#fff;--fg:#1d1d1f;--muted:#66676d;--line:#e2e0d8;--soft:#f0efea;
-  --up:#c9252f;--down:#17803a;--tw:#7c818d;--l:#2a66d6;--stop:#3a3a3a;--tp:#7c4ddb;--sel:#e8f0ff}
+  --up:#c9252f;--down:#17803a;--tw:#7c818d;--l:#2a66d6;--o:#d97706;--stop:#3a3a3a;--tp:#7c4ddb;--sel:#e8f0ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141519;--card:#1d1f25;--fg:#e9e9ec;--muted:#a0a2aa;--line:#33363e;--soft:#25272e;
-  --up:#ff6b6b;--down:#3fcf72;--tw:#9aa0ac;--l:#6ea8ff;--stop:#d4d4d4;--tp:#b794ff;--sel:#24324d}}
+  --up:#ff6b6b;--down:#3fcf72;--tw:#9aa0ac;--l:#6ea8ff;--o:#ffb347;--stop:#d4d4d4;--tp:#b794ff;--sel:#24324d}}
 :root[data-theme="dark"]{--bg:#141519;--card:#1d1f25;--fg:#e9e9ec;--muted:#a0a2aa;--line:#33363e;--soft:#25272e;
-  --up:#ff6b6b;--down:#3fcf72;--tw:#9aa0ac;--l:#6ea8ff;--stop:#d4d4d4;--tp:#b794ff;--sel:#24324d}
+  --up:#ff6b6b;--down:#3fcf72;--tw:#9aa0ac;--l:#6ea8ff;--o:#ffb347;--stop:#d4d4d4;--tp:#b794ff;--sel:#24324d}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 .wrap{max-width:1280px;margin:0 auto;padding:18px 16px 32px}
@@ -31,6 +31,7 @@ svg{display:block;width:100%;height:auto}
 svg text{fill:var(--muted);font-size:11px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 10px}
 .legend i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+.legend label{cursor:pointer} .legend input{margin:0 4px 0 0;vertical-align:middle}
 .concl{font-size:16px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .concl b{font-variant-numeric:tabular-nums}
 .note{font-size:12px;color:var(--muted);margin:0 0 6px}
@@ -89,18 +90,21 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
     </section>
     <section class="card">
       <p class="concl" id="concl"></p>
-      <svg id="chart" role="img" aria-label="加權指數假設路徑"></svg>
-      <div class="legend" id="lg1"></div>
-      <svg id="eq" role="img" aria-label="三種做法的總資產"></svg>
+      <svg id="chart" role="img" aria-label="加權指數假設路徑，與換股法的 00631L、00646 張數"></svg>
+      <div class="legend"><span id="lg1" style="display:contents"></span>
+        <label><input type="checkbox" id="cb31" checked><i style="border-color:var(--o)"></i>00631L 張數</label>
+        <label><input type="checkbox" id="cb6" checked><i style="border-color:var(--down)"></i>00646 張數</label>
+        <span>（右軸，換股法收盤後持股）</span></div>
+      <svg id="eq" role="img" aria-label="兩種做法的總資產"></svg>
       <div class="legend" id="lg2"></div>
       <p class="note">日期從 2026/12/1 起，照週一到週五推算，沒有扣國定假日。</p>
     </section>
   </div>
 
   <section class="card">
-    <div class="tblw"><table id="tbl"><thead><tr><th>里程碑</th><th>日期</th><th>加權指數</th><th>標普 500</th><th>已換</th><th>00631L 市值</th><th>00646 市值</th><th>換股法</th><th>不換</th><th>今天全換 00646</th></tr></thead><tbody></tbody></table></div>
+    <div class="tblw"><table id="tbl"><thead><tr><th>里程碑</th><th>日期</th><th>加權指數</th><th>標普 500</th><th>已換</th><th>00631L 市值</th><th>00646 市值</th><th>換股法</th><th>不換</th></tr></thead><tbody></tbody></table></div>
     <p class="note" id="shares" style="margin:8px 0 4px"></p>
-    <p class="note">已換＝第 0 天持有的 00631L 股數中，已賣出換成 00646 的比例；照加權指數點位在「開始換」與「換完」之間平均換，只增不減；原本的 00646 不動。賣出扣手續費 0.1425% 與證交稅 0.1%，所得當天全數買 00646（手續費 0.1425%）；股數取整股、零頭留現金。不換＝照現在持股抱到最後；今天全換 00646＝第 0 天把 00631L 全賣掉買 00646（成本同上），之後一直抱。市值未扣賣出成本。金額單位：萬。</p>
+    <p class="note">已換＝第 0 天持有的 00631L 股數中，已賣出換成 00646 的比例；照加權指數點位在「開始換」與「換完」之間平均換，只增不減；原本的 00646 不動。賣出扣手續費 0.1425% 與證交稅 0.1%，所得當天全數買 00646（手續費 0.1425%）；股數取整股、零頭留現金。不換＝照現在持股抱到最後。市值未扣賣出成本。金額單位：萬。</p>
   </section>
 
   <footer>
@@ -142,21 +146,22 @@ function simulate(p) {
   }
   const buy = (amt, px) => { const q = px > 0 ? Math.floor(amt / (px * (1 + fee))) : 0; return [q, amt - q * px * (1 + fee)]; };
   const u0 = p.q31, cap = u0 * P631 + p.q6 * P646;
-  const [m6, c6] = buy(u0 * P631 * (1 - fee - tax), P646), k6 = p.q6 + m6;  // 今天全換：00631L 全賣、全買 00646
-  let n31 = u0, n6 = p.q6, cash = 0, fm = 0, sold = 0, swA = -1, swB = -1;
-  const F = [], V31 = [], V6 = [], TOT = [], KEEP = [], ALL6 = [];
+  let n31 = u0, n6 = p.q6, cash = 0, fm = 0, sold = 0, bought = 0, swA = -1, swB = -1;
+  // 換股法逐日實際成交（股）：N31/N6 收盤後持股、DS/DB 當天賣出/買進、CS/CB 累計賣出/買進、CASH 收盤後零頭現金
+  const F = [], V31 = [], V6 = [], TOT = [], KEEP = [], N31 = [], N6 = [], DS = [], DB = [], CS = [], CB = [], CASH = [];
   for (let t = 0; t <= T; t++) {
+    let q = 0, m = 0;
     if (t > 0) {
       const raw = (S[t] - lo) / (hi - lo), f = raw >= 1 - EPS ? 1 : Math.max(0, raw);
       if (f > fm) { fm = f; if (swA < 0) swA = t; swB = t; }
-      const q = Math.floor(fm * u0 + EPS) - sold;
+      q = Math.max(0, Math.floor(fm * u0 + EPS) - sold);
       if (q > 0) {
         sold += q; n31 -= q; cash += q * p31[t] * (1 - fee - tax);
-        const [m, rest] = buy(cash, p6[t]); n6 += m; cash = rest;
+        [m, cash] = buy(cash, p6[t]); n6 += m; bought += m;  // 前期零頭現金併入這次買進
       }
     }
     F.push(fm); V31.push(n31 * p31[t]); V6.push(n6 * p6[t]); TOT.push(n31 * p31[t] + n6 * p6[t] + cash);
-    KEEP.push(u0 * p31[t] + p.q6 * p6[t]); ALL6.push(k6 * p6[t] + c6);
+    KEEP.push(u0 * p31[t] + p.q6 * p6[t]); N31.push(n31); N6.push(n6); DS.push(q); DB.push(m); CS.push(sold); CB.push(bought); CASH.push(cash);
   }
   const first = lvl => { for (let t = 1; t <= N; t++) if (S[t] >= lvl * (1 - EPS)) return t; return -1; };
   const pc = x => String(Math.round(x * 1e4) / 100);
@@ -167,7 +172,7 @@ function simulate(p) {
     {key: "done", name: `換完（前高+${pc(p.Y)}%）`, t: first(hi)},
     {key: "top", name: `高點（前高+${pc(p.Z)}%）`, t: N},
     {key: "end", name: "崩盤後", t: T}];
-  return {lo, hi, top, S, SP, F, V31, V6, TOT, KEEP, ALL6, ms, swA, swB, cap, k6};
+  return {lo, hi, top, S, SP, P31: p31, P6: p6, F, V31, V6, TOT, KEEP, N31, N6, DS, DB, CS, CB, CASH, ms, swA, swB, cap};
 }
 
 // 第 t 個交易日的日期：第 0 天＝2026/12/1（週二），只算週一～週五、不扣國定假日；UTC 純日期運算，不看使用者時區
@@ -190,15 +195,25 @@ function selfTest() {
   if (!(done.t > 0 && s.F[done.t] === 1 && s.V31[done.t] === 0)) errs.push("X5 Y10 Z15：換完那天 f ≠ 1");
   s = simulate({...base, Y: .20});
   if (!(s.F[200] < 1) || s.ms.find(m => m.key === "done").t !== -1) errs.push("Y20 Z15：高點 f 應 < 1、換完應沒發生");
+  s = simulate({...base, q6: 12345});
+  if (s.N31[0] !== base.q31 || s.N6[0] !== 12345) errs.push("第 0 天持股股數 ≠ 輸入的持股");
+  if (!s.N31.every((q, t) => !t || q <= s.N31[t - 1])) errs.push("00631L 股數應逐日只減不增");
+  for (let t = 1; t < s.N31.length; t++) {
+    const net = s.DS[t] * s.P31[t] * (1 - FEE - TAX), cost = s.DB[t] * s.P6[t] * (1 + FEE), c0 = s.CASH[t - 1];
+    if (s.N31[t] !== s.N31[t - 1] - s.DS[t]) { errs.push(`第 ${t} 天：00631L 前一天股數−當天賣出 ≠ 當天股數`); break; }
+    if (s.N6[t] !== s.N6[t - 1] + s.DB[t] || s.CB[t] !== s.N6[t] - s.N6[0]) { errs.push(`第 ${t} 天：00646 前一天股數＋當天買進 ≠ 當天股數`); break; }
+    if (s.CS[t] + s.N31[t] !== s.N31[0]) { errs.push(`第 ${t} 天：累計賣出＋00631L 股數 ≠ 第 0 天股數`); break; }
+    if (cost > net + c0 + 1e-6) { errs.push(`第 ${t} 天：買進金額（含手續費）> 賣出淨額＋前期零頭現金`); break; }
+    if (Math.abs(s.CASH[t] - (c0 + net - cost)) > 1e-6 || s.CASH[t] < -1e-9 || (s.DS[t] && s.CASH[t] >= s.P6[t] * (1 + FEE))) {
+      errs.push(`第 ${t} 天：零頭現金不對（應＝前期零頭＋賣出淨額−買進金額，且換股日剩不到一股）`); break; }
+  }
   s = simulate({...base, v: 0, b: 1, f631: 0, f646: 0});
-  if (!near(s.ALL6[260], s.cap * (H * 1.15 / S0) * 0.7 * (1 - FEE - TAX) / (1 + FEE), 1e-4))
-    errs.push("β=1、v=0、費用 0：今天全換 00646 崩完後 ≠ 現在總市值×(加權高點÷加權現在)×(1−C)×交易成本");
   let lev = 1; for (let t = 1; t <= 260; t++) lev *= 1 + 2 * (s.S[t] / s.S[t - 1] - 1);
   if (!near(s.KEEP[260], base.q31 * P631 * lev, 1e-9)) errs.push("v=0 費用 0：不換 崩完後 ≠ 00631L 股數×起始價×兩倍槓桿路徑乘積");
   if (!simulate({...base, b: 0}).SP.every(x => x === SP0)) errs.push("β=0：標普路徑應全程不動");
   for (const v of [0, .01]) {
     s = simulate({...base, v, q31: 0, q6: 50000});
-    if (![s.KEEP[260], s.ALL6[260]].every(x => near(x, s.TOT[260], 1e-12))) errs.push(`00631L=0、v=${v}：三條線最終值應相等`);
+    if (!near(s.KEEP[260], s.TOT[260], 1e-12)) errs.push(`00631L=0、v=${v}：兩條線最終值應相等`);
   }
   for (const [t, d] of [[0, "2026-12-01"], [5, "2026-12-08"], [260, "2027-11-30"]])
     if (dayToDate(t).toISOString().slice(0, 10) !== d) errs.push(`dayToDate(${t}) ≠ ${d}`);
@@ -253,9 +268,14 @@ function ticks(lo, hi, n = 5) {
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
   return out;
 }
-/* series: [{v:[...], c, w}]；hl: [{v, label, c}]；band: [t0,t1] 或 null；fy: y 軸數字格式 */
-function chart(svg, Ht, series, hl, band, fy) {
-  const W = Math.round(Math.max(300, Math.min(900, svg.clientWidth || 900))), L = 50, R = 8, T = 10, B = 22;
+/* series: [{v:[...], c, w}]；hl: [{v, label, c}]；band: [t0,t1] 或 null；fy: y 軸數字格式；
+   ax2（可省）：{series, fy, unit} 畫在右側第二條 y 軸、從 0 起；Rmin：右邊至少留白（讓兩張圖的 x 軸對齊） */
+function chart(svg, Ht, series, hl, band, fy, ax2 = null, Rmin = 8) {
+  const tw = s => [...s].reduce((a, c) => a + (c < "Ā" ? 6.5 : 11), 0);  // 估字寬（11px 字）
+  // 右軸頂端不留白：左軸最高點永遠在 6% 留白處（高點虛線），右軸也留白的話最大張數那條線會整段疊在高點虛線上
+  const r1 = ax2 ? Math.max(...ax2.series.flatMap(s => s.v)) || 1 : 1, rt = ax2 ? ticks(0, r1, 4) : [];
+  const W = Math.round(Math.max(300, Math.min(900, svg.clientWidth || 900))), L = 50, T = ax2 ? 20 : 10, B = 22;
+  const R = Math.max(Rmin, ax2 ? 10 + Math.max(tw(ax2.unit), ...rt.map(v => tw(ax2.fy(v)))) : 8);  // 右軸刻度字寬＋左 6px 間距＋右 4px
   svg.setAttribute("viewBox", `0 0 ${W} ${Ht}`);
   const n = series[0].v.length - 1, all = series.flatMap(s => s.v).concat(hl.map(h => h.v));
   let y0 = Math.min(...all), y1 = Math.max(...all); const pad = (y1 - y0) * .06 || 1; y0 -= pad; y1 += pad;
@@ -263,7 +283,10 @@ function chart(svg, Ht, series, hl, band, fy) {
   let g = "";
   if (band) g += `<rect x="${X(band[0])}" y="${T}" width="${Math.max(1, X(band[1]) - X(band[0]))}" height="${Ht - T - B}" fill="var(--soft)"/>`;
   ticks(y0, y1, 4).forEach(v => g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fy(v)}</text>`);
-  const mt = [], tw = s => [...s].reduce((a, c) => a + (c < "Ā" ? 6.5 : 11), 0);  // 每月第一個交易日；tw＝估字寬（11px 字）
+  const Y2 = v => T + (r1 - v) / r1 * (Ht - T - B);
+  rt.forEach(v => g += `<text x="${W - R + 6}" y="${Y2(v) + 4}">${ax2.fy(v)}</text>`);
+  if (ax2) g += `<text x="${W - R + 6}" y="${T - 7}" style="font-size:10px">${ax2.unit}</text>`;
+  const mt = [];  // 每月第一個交易日
   for (let t = 0, pm = -1; t <= n; t++) { const d = dayToDate(t), m = d.getUTCMonth(); if (m === pm) continue; pm = m;
     const lab = m ? `${m + 1}月` : `${d.getUTCFullYear()}年1月`, o = {t, i: d.getUTCFullYear() * 12 + m, lab, x: X(t), w: tw(lab)};
     if (o.x + o.w / 2 < W - R - 26) mt.push(o); }
@@ -277,7 +300,9 @@ function chart(svg, Ht, series, hl, band, fy) {
   hl.slice().sort((a, b) => b.v - a.v).forEach(h => { const y = Y(h.v), ty = Math.max(y - 3, lastY + 12); lastY = ty;
     g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${h.c}" stroke-width="1.2" stroke-dasharray="6 4"/>`;
     lab += `<text x="${W - R - 2}" y="${ty}" text-anchor="end" style="fill:${h.c};paint-order:stroke;stroke:var(--card);stroke-width:3px">${h.label}</text>`; });
-  series.forEach(s => g += `<path d="${s.v.map((v, t) => (t ? "L" : "M") + X(t).toFixed(1) + "," + Y(v).toFixed(1)).join("")}" fill="none" stroke="${s.c}" stroke-width="${s.w}"/>`);
+  const path = (s, Yf) => g += `<path d="${s.v.map((v, t) => (t ? "L" : "M") + X(t).toFixed(1) + "," + Yf(v).toFixed(1)).join("")}" fill="none" stroke="${s.c}" stroke-width="${s.w}"/>`;
+  if (ax2) ax2.series.forEach(s => path(s, Y2));  // 右軸線先畫，左軸主線蓋在上面
+  series.forEach(s => path(s, Y));
   svg.innerHTML = g + lab + `<line class="xh" y1="${T}" y2="${Ht - B}" style="display:none"/><line class="xh" x1="${L}" x2="${W - R}" style="display:none"/>`;  // 十字線：垂直、水平
   svg._m = {X, n, L, R, T, B, W, Ht};
 }
@@ -294,25 +319,27 @@ function render() {
   cur = {s, cap};
   $("mv").textContent = wan(cap);
   const fin = (v, lab) => `${lab}剩 <b class="${cls(v - cap)}">${wan(v)}</b>（<span class="${cls(v - cap)}">${pct((v / cap - 1) * 100)}</span>）`;
-  $("concl").innerHTML = `照這個情境，崩完後${fin(s.TOT[T], "換股法")}；${fin(s.KEEP[T], "不換")}；${fin(s.ALL6[T], "今天全換 00646 ")}。`;
+  $("concl").innerHTML = `照這個情境，崩完後${fin(s.TOT[T], "換股法")}；${fin(s.KEEP[T], "不換")}。`;
 
   const ink = "var(--muted)", f0 = v => num(v);
+  const sh = [["cb31", s.N31, "var(--o)"], ["cb6", s.N6, "var(--down)"]].filter(([id]) => $(id).checked)
+    .map(([, q, c]) => ({v: q.map(x => x / 1000), c, w: 1.5}));  // 換股法每天收盤後張數（股÷1000）
   chart($("chart"), 250, [{v: s.S, c: "var(--fg)", w: 1.6}],
     [{v: H, label: `前高 ${num(H)}`, c: ink}, {v: s.lo, label: `開始換 ${num(s.lo)}`, c: "var(--tp)"},
      {v: s.hi, label: `換完 ${num(s.hi)}`, c: "var(--tp)"}, {v: s.top, label: `高點 ${num(s.top)}`, c: "var(--up)"}],
-    s.swA >= 0 ? [s.swA, s.swB] : null, f0);
+    s.swA >= 0 ? [s.swA, s.swB] : null, f0, sh.length ? {series: sh, fy: v => v.toLocaleString("zh-TW"), unit: "張"} : null);
   $("lg1").innerHTML = `<span><i style="border-color:var(--fg)"></i>加權指數假設路徑</span><span><i style="border:1px solid var(--line);height:10px;width:14px;background:var(--soft)"></i>換股期間</span>`;
-  chart($("eq"), 210, [{v: s.ALL6, c: "var(--tp)", w: 1.5}, {v: s.KEEP, c: "var(--l)", w: 1.5}, {v: s.TOT, c: "var(--fg)", w: 2.2}],
-    [{v: cap, label: "現在總市值", c: ink}], null, v => num(v / 1e4));
-  $("lg2").innerHTML = `<span><i style="border-color:var(--fg)"></i>換股法</span><span><i style="border-color:var(--l)"></i>不換</span><span><i style="border-color:var(--tp)"></i>今天全換 00646</span><span>總資產（萬）</span>`;
+  chart($("eq"), 210, [{v: s.KEEP, c: "var(--l)", w: 1.5}, {v: s.TOT, c: "var(--fg)", w: 2.2}],
+    [{v: cap, label: "現在總市值", c: ink}], null, v => num(v / 1e4), null, $("chart")._m.R);
+  $("lg2").innerHTML = `<span><i style="border-color:var(--fg)"></i>換股法</span><span><i style="border-color:var(--l)"></i>不換</span><span>總資產（萬）</span>`;
 
   const money = (v, c) => `<td class="${c ? cls(v - cap) : ""}">${num(Math.round(v / 1e4))}</td>`;
-  $("tbl").tBodies[0].innerHTML = s.ms.map(m => m.t < 0 ? `<tr><td>${m.name}</td><td class="na" colspan="9">沒發生</td></tr>` :
+  $("tbl").tBodies[0].innerHTML = s.ms.map(m => m.t < 0 ? `<tr><td>${m.name}</td><td class="na" colspan="8">沒發生</td></tr>` :
     `<tr><td>${m.name}</td><td>${ymd(m.t)}（第 ${m.t} 天）</td><td>${num(s.S[m.t])}</td><td>${num(s.SP[m.t])}</td><td>${num(s.F[m.t] * 100, s.F[m.t] > 0 && s.F[m.t] < 1 ? 1 : 0)}%</td>` +
-    money(s.V31[m.t]) + money(s.V6[m.t]) + money(s.TOT[m.t], 1) + money(s.KEEP[m.t], 1) + money(s.ALL6[m.t], 1) + `</tr>`).join("");
+    money(s.V31[m.t]) + money(s.V6[m.t]) + money(s.TOT[m.t], 1) + money(s.KEEP[m.t], 1) + `</tr>`).join("");
   const hd = [...$("tbl").tHead.rows[0].cells].map(c => c.textContent);
   for (const tr of $("tbl").tBodies[0].rows) [...tr.cells].forEach((td, i) => td.dataset.label = hd[i]);
-  $("shares").textContent = `現在：00631L ${num(p.q31)} 股（${num(P631, 2)} 元）＋00646 ${num(p.q6)} 股（${num(P646, 2)} 元）＝總市值 ${wan(cap)}。今天全換 00646：00631L 全賣、扣賣出手續費與證交稅後買 00646，合計 ${num(s.k6)} 股。`;
+  $("shares").textContent = `現在：00631L ${num(p.q31)} 股（${num(P631, 2)} 元）＋00646 ${num(p.q6)} 股（${num(P646, 2)} 元）＝總市值 ${wan(cap)}。`;
 }
 
 // ---------- 十字線＋數據框：直接讀 render 算好的每日陣列 ----------
@@ -330,8 +357,11 @@ function showX(e) {
     const yy = Math.max(k.T, Math.min(k.Ht - k.B, y)); h.setAttribute("y1", yy); h.setAttribute("y2", yy);
     h.style.display = svg === me ? "" : "none"; });
   const {s, cap} = cur, f = s.F[t], w = v => `<dd class="${cls(v - cap)}">${num(Math.round(v / 1e4))}</dd>`;
+  const z = q => `<dd>${num(q / 1000, 3)}</dd>`, dz = q => s.DS[t] ? z(q) : `<dd>—</dd>`;  // 股→張，三位小數＝整股；當天沒換顯示 —
   tip.innerHTML = `<b>${ymd(t)}（第 ${t} 天）</b><dl><dt>加權指數</dt><dd>${num(s.S[t])}</dd><dt>標普 500</dt><dd>${num(s.SP[t])}</dd><dt>已換</dt><dd>${num(f * 100, f > 0 && f < 1 ? 1 : 0)}%</dd>` +
-    `<dt class="hd">總資產（萬）</dt><dt>換股法</dt>${w(s.TOT[t])}<dt>不換</dt>${w(s.KEEP[t])}<dt>今天全換 00646</dt>${w(s.ALL6[t])}</dl>`;
+    `<dt class="hd">換股法（張，當天收盤後）</dt><dt>00631L 張數</dt>${z(s.N31[t])}<dt>00646 張數</dt>${z(s.N6[t])}` +
+    `<dt>當天賣出 00631L</dt>${dz(s.DS[t])}<dt>當天買進 00646</dt>${dz(s.DB[t])}<dt>累計賣出 00631L</dt>${z(s.CS[t])}<dt>累計買進 00646</dt>${z(s.CB[t])}` +
+    `<dt class="hd">總資產（萬）</dt><dt>換股法</dt>${w(s.TOT[t])}<dt>不換</dt>${w(s.KEEP[t])}</dl>`;
   tip.hidden = false;
   const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight, g = 14;
   const touch = e.pointerType === "touch";
@@ -353,6 +383,7 @@ try { const t = new URLSearchParams(location.search).get("theme"); if (t === "da
 let pend = 0;
 const later = () => { cancelAnimationFrame(pend); pend = requestAnimationFrame(render); };
 $("set").addEventListener("input", later);
+["cb31", "cb6"].forEach(id => $(id).addEventListener("change", later));
 addEventListener("resize", later);
 render();
 </script>
