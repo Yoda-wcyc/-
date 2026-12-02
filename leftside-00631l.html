@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>00647L 換 00646 試算</title>
+<title>00631L 換 00646 試算</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--bg:#f7f7f4;--card:#fff;--fg:#1d1d1f;--muted:#66676d;--line:#e2e0d8;--soft:#f0efea;
@@ -52,7 +52,7 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
   /* 窄螢幕：每個里程碑改成一張卡片，標題取自 data-label */
   #tbl thead{display:none} #tbl,#tbl tbody{display:block}
   #tbl tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-  #tbl td{display:block;border:0;padding:0;text-align:left} #tbl td:nth-child(2){grid-column:span 2}
+  #tbl td{display:block;border:0;padding:0;text-align:left} #tbl td:nth-child(2){grid-column:1/-1} #tbl td:nth-child(8){grid-column-start:1}
   #tbl td::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px}
   #tbl td:first-child,#tbl td.na{grid-column:1/-1}
   #tbl td:first-child{font-weight:600} #tbl td:first-child::before,#tbl td.na::before{content:none}}
@@ -60,14 +60,14 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
 </head>
 <body>
 <div class="wrap">
-  <h1>00647L 換 00646 試算</h1>
-  <p class="note">情境：照你現在持有的 00647L（元大標普500正2）和 00646（元大標普500）；標普 500 漲到前高＋Z% 後崩盤。路上第一次碰到前高−X% 開始把手上的 00647L 換成 00646，到前高＋Y% 換完；原本的 00646 不動。</p>
+  <h1>00631L 換 00646 試算</h1>
+  <p class="note">情境：照你現在持有的 00631L（元大台灣50正2）和 00646（元大S&amp;P500）；加權指數漲到前高＋Z% 後崩盤。路上第一次碰到前高−X% 開始把手上的 00631L 換成 00646，到前高＋Y% 換完；原本的 00646 不動。標普 500 每天的漲跌＝β×加權指數當天的漲跌。</p>
 
   <div class="main">
     <section class="card">
       <form id="set" onsubmit="return false">
         <div class="lab grp">現在持股</div>
-        <label><span class="lab">現在持有 00647L（張）</span><span class="row"><input id="inQ7" type="number" min="0" step="0.001" style="width:110px"><span class="pending" id="h_inQ7"></span></span></label>
+        <label><span class="lab">現在持有 00631L（張）</span><span class="row"><input id="inQ31" type="number" min="0" step="0.001" style="width:110px"><span class="pending" id="h_inQ31"></span></span></label>
         <label><span class="lab">現在持有 00646（張）</span><span class="row"><input id="inQ6" type="number" min="0" step="0.001" value="0" style="width:110px"><span class="pending" id="h_inQ6"></span></span></label>
         <p class="note" style="margin:0">可填小數：0.001 張＝1 股。現在總市值 <b id="mv">—</b></p>
         <div class="lab grp">換股規則</div>
@@ -79,14 +79,17 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
         <label><span class="lab">每日波動 v（%）</span><span class="row"><input id="inV" type="number" min="0" step="0.1" value="1"><span class="pending" id="h_inV"></span></span></label>
         <label><span class="lab">崩盤跌幅 C（%）</span><span class="row"><input id="inC" type="number" min="0" max="99" step="1" value="30"><span class="pending" id="h_inC"></span></span></label>
         <label><span class="lab">崩盤天數 D（交易日）</span><span class="row"><input id="inD" type="number" min="1" step="1" value="60"><span class="pending" id="h_inD"></span></span></label>
+        <div class="lab grp">標普跟台股的關係</div>
+        <label><span class="lab">係數 β：標普每日漲跌＝β×加權每日漲跌</span><span class="row"><input id="inB" type="number" step="0.01" value="0.41"><span class="pending" id="h_inB"></span></span></label>
+        <p class="note" style="margin:0">標普跟台股的係數 β＝0.41（過去五年週報酬，R²＝0.27），可以改。</p>
         <div class="lab grp">費用率（年 %，經理費＋保管費）</div>
-        <label><span class="lab">00647L</span><span class="row"><input id="inF7" type="number" min="0" step="0.01" value="1.17"><span class="pending" id="h_inF7"></span></span></label>
+        <label><span class="lab">00631L</span><span class="row"><input id="inF31" type="number" min="0" step="0.01" value="1.04"><span class="pending" id="h_inF31"></span></span></label>
         <label><span class="lab">00646</span><span class="row"><input id="inF6" type="number" min="0" step="0.01" value="0.36"><span class="pending" id="h_inF6"></span></span></label>
       </form>
     </section>
     <section class="card">
       <p class="concl" id="concl"></p>
-      <svg id="chart" role="img" aria-label="標普 500 假設路徑"></svg>
+      <svg id="chart" role="img" aria-label="加權指數假設路徑"></svg>
       <div class="legend" id="lg1"></div>
       <svg id="eq" role="img" aria-label="三種做法的總資產"></svg>
       <div class="legend" id="lg2"></div>
@@ -95,21 +98,23 @@ footer{font-size:12px;color:var(--muted)} footer p{margin:0 0 4px}
   </div>
 
   <section class="card">
-    <div class="tblw"><table id="tbl"><thead><tr><th>里程碑</th><th>日期</th><th>標普 500</th><th>已換</th><th>00647L 市值</th><th>00646 市值</th><th>換股法</th><th>不換</th><th>今天全換 00646</th></tr></thead><tbody></tbody></table></div>
+    <div class="tblw"><table id="tbl"><thead><tr><th>里程碑</th><th>日期</th><th>加權指數</th><th>標普 500</th><th>已換</th><th>00631L 市值</th><th>00646 市值</th><th>換股法</th><th>不換</th><th>今天全換 00646</th></tr></thead><tbody></tbody></table></div>
     <p class="note" id="shares" style="margin:8px 0 4px"></p>
-    <p class="note">已換＝第 0 天持有的 00647L 股數中，已賣出換成 00646 的比例；照標普點位在「開始換」與「換完」之間平均換，只增不減；原本的 00646 不動。賣出扣手續費 0.1425% 與證交稅 0.1%，所得當天全數買 00646（手續費 0.1425%）；股數取整股、零頭留現金。不換＝照現在持股抱到最後；今天全換 00646＝第 0 天把 00647L 全賣掉買 00646（成本同上），之後一直抱。市值未扣賣出成本。金額單位：萬。</p>
+    <p class="note">已換＝第 0 天持有的 00631L 股數中，已賣出換成 00646 的比例；照加權指數點位在「開始換」與「換完」之間平均換，只增不減；原本的 00646 不動。賣出扣手續費 0.1425% 與證交稅 0.1%，所得當天全數買 00646（手續費 0.1425%）；股數取整股、零頭留現金。不換＝照現在持股抱到最後；今天全換 00646＝第 0 天把 00631L 全賣掉買 00646（成本同上），之後一直抱。市值未扣賣出成本。金額單位：萬。</p>
   </section>
 
   <footer>
     <p>情境試算、非建議。路徑是假設的鋸齒走勢，不是預測；匯率固定；正 2 每天重設，路上波動越大耗損越多。</p>
-    <p>資料：標普 500 前高 7,818.93（2026/10/06 收盤）、現在 7,344.73（2026/11/30 收盤）；00647L 127.85 元、00646 76.30 元（2026/12/01 收盤，當作第 0 天價格）。行情來源 Yahoo Finance。</p>
-    <p>費用率：元大投信官網基金資訊頁（2026/12/01 查）。00647L 經理費 0.99%＋保管費 0.18%＝1.17%。00646 經理費與保管費依基金規模分級，官網規模 490.6 億（2026/11/30）落在最高一級：經理費 0.30%＋保管費 0.06%＝0.36%（若分級是按超過部分累計，約 0.39%）。</p>
+    <p>怎麼算：00631L 每日報酬＝2×加權每日報酬−費用率÷252。00631L 追蹤台灣50指數，這裡用加權指數近似。標普每日報酬＝β×加權當天報酬；00646 每日報酬＝標普每日報酬−費用率÷252。</p>
+    <p>β 怎麼算：取 2021/11/05～2026/11/27 兩邊都有交易的週收盤，共 260 個週報酬，回歸「標普週報酬＝截距＋β×加權週報酬」，得 β＝0.41、R²＝0.27（Yahoo Finance 週收盤自算【二】）；路徑只用 β、不用截距。用週報酬不用日報酬，因為台股收盤在美股開盤前，同一天的漲跌對不上。R²＝0.27 表示標普每週漲跌只有約 27% 能用台股的漲跌解釋，實際走勢會離這個假設很遠。</p>
+    <p>資料（【一】官方、【二】第三方或自算）：加權指數現在 41,540.04、00631L 28.34 元、00646 76.30 元（2026/12/01 收盤，證交所【一】，當作第 0 天價格）；加權指數前高 49,822.55（2026/10/06 收盤，最近一年最高收盤，Yahoo Finance 日線找出、證交所核對【二】）；標普 500 現在 7,404.20（2026/12/01 收盤，Yahoo Finance【二】）。</p>
+    <p>費用率：元大投信官網基金基本資訊頁【一】。00631L 經理費 1.00%＋保管費 0.04%＝1.04%（2026/12/02 查）。00646 經理費與保管費依基金規模分級（2026/12/01 查），官網規模 490.6 億（2026/11/30）落在最高一級：經理費 0.30%＋保管費 0.06%＝0.36%（若分級是按超過部分累計，約 0.39%）。</p>
   </footer>
 </div>
 <div id="tip" hidden></div>
 <script>
 // ---------- 試算核心（純函式、不碰 DOM） ----------
-const H = 7818.93, S0 = 7344.73, P647 = 127.85, P646 = 76.30;
+const H = 49822.55, S0 = 41540.04, SP0 = 7404.20, P631 = 28.34, P646 = 76.30;  // H、S0＝加權指數前高、現在；SP0＝標普現在
 const FEE = 0.001425, TAX = 0.001, EPS = 1e-9;
 
 // 解 d：∏(1+d+v(−1)^t), t=1..n ＝ g。奇數天 1+d−v、偶數天 1+d+v，乘積對 d 單調遞增 → 二分法
@@ -122,35 +127,36 @@ function solveDrift(n, v, g) {
   return (lo + hi) / 2;
 }
 
-/* p: {q7/q6 現在持股（股）, X/Y/Z/v/C 小數, N/D 天, f647/f646 年費用率小數, fee/tax 交易成本（預設台股 ETF）} */
+/* p: {q31/q6 現在持股（股）, X/Y/Z/v/C 小數, N/D 天, b 標普對加權的 β, f631/f646 年費用率小數, fee/tax 交易成本（預設台股 ETF）} */
 function simulate(p) {
-  const fee = p.fee ?? FEE, tax = p.tax ?? TAX, N = p.N, T = p.N + p.D, v = p.v;
+  const fee = p.fee ?? FEE, tax = p.tax ?? TAX, N = p.N, T = p.N + p.D, v = p.v, b = p.b;
   const lo = H * (1 - p.X), hi = H * (1 + p.Y), top = H * (1 + p.Z);
   const dUp = solveDrift(N, v, top / S0), dDn = solveDrift(p.D, v, 1 - p.C);
-  const S = [S0], p7 = [P647], p6 = [P646];
+  const S = [S0], SP = [SP0], p31 = [P631], p6 = [P646];
   for (let t = 1; t <= T; t++) {
     const k = t <= N ? t : t - N, x = (t <= N ? dUp : dDn) + v * (k % 2 ? -1 : 1);
     S.push(S[t - 1] * (1 + x));
-    p7.push(p7[t - 1] * Math.max(0, 1 + 2 * x - p.f647 / 252));
-    p6.push(p6[t - 1] * (1 + x - p.f646 / 252));
+    SP.push(SP[t - 1] * Math.max(0, 1 + b * x));  // 標普當天報酬＝β×加權當天報酬
+    p31.push(p31[t - 1] * Math.max(0, 1 + 2 * x - p.f631 / 252));
+    p6.push(p6[t - 1] * Math.max(0, 1 + b * x - p.f646 / 252));
   }
   const buy = (amt, px) => { const q = px > 0 ? Math.floor(amt / (px * (1 + fee))) : 0; return [q, amt - q * px * (1 + fee)]; };
-  const u0 = p.q7, cap = u0 * P647 + p.q6 * P646;
-  const [m6, c6] = buy(u0 * P647 * (1 - fee - tax), P646), k6 = p.q6 + m6;  // 今天全換：00647L 全賣、全買 00646
-  let n7 = u0, n6 = p.q6, cash = 0, fm = 0, sold = 0, swA = -1, swB = -1;
-  const F = [], V7 = [], V6 = [], TOT = [], KEEP = [], ALL6 = [];
+  const u0 = p.q31, cap = u0 * P631 + p.q6 * P646;
+  const [m6, c6] = buy(u0 * P631 * (1 - fee - tax), P646), k6 = p.q6 + m6;  // 今天全換：00631L 全賣、全買 00646
+  let n31 = u0, n6 = p.q6, cash = 0, fm = 0, sold = 0, swA = -1, swB = -1;
+  const F = [], V31 = [], V6 = [], TOT = [], KEEP = [], ALL6 = [];
   for (let t = 0; t <= T; t++) {
     if (t > 0) {
       const raw = (S[t] - lo) / (hi - lo), f = raw >= 1 - EPS ? 1 : Math.max(0, raw);
       if (f > fm) { fm = f; if (swA < 0) swA = t; swB = t; }
       const q = Math.floor(fm * u0 + EPS) - sold;
       if (q > 0) {
-        sold += q; n7 -= q; cash += q * p7[t] * (1 - fee - tax);
+        sold += q; n31 -= q; cash += q * p31[t] * (1 - fee - tax);
         const [m, rest] = buy(cash, p6[t]); n6 += m; cash = rest;
       }
     }
-    F.push(fm); V7.push(n7 * p7[t]); V6.push(n6 * p6[t]); TOT.push(n7 * p7[t] + n6 * p6[t] + cash);
-    KEEP.push(u0 * p7[t] + p.q6 * p6[t]); ALL6.push(k6 * p6[t] + c6);
+    F.push(fm); V31.push(n31 * p31[t]); V6.push(n6 * p6[t]); TOT.push(n31 * p31[t] + n6 * p6[t] + cash);
+    KEEP.push(u0 * p31[t] + p.q6 * p6[t]); ALL6.push(k6 * p6[t] + c6);
   }
   const first = lvl => { for (let t = 1; t <= N; t++) if (S[t] >= lvl * (1 - EPS)) return t; return -1; };
   const pc = x => String(Math.round(x * 1e4) / 100);
@@ -161,7 +167,7 @@ function simulate(p) {
     {key: "done", name: `換完（前高+${pc(p.Y)}%）`, t: first(hi)},
     {key: "top", name: `高點（前高+${pc(p.Z)}%）`, t: N},
     {key: "end", name: "崩盤後", t: T}];
-  return {lo, hi, top, S, F, V7, V6, TOT, KEEP, ALL6, ms, swA, swB, cap, k6};
+  return {lo, hi, top, S, SP, F, V31, V6, TOT, KEEP, ALL6, ms, swA, swB, cap, k6};
 }
 
 // 第 t 個交易日的日期：第 0 天＝2026/12/1（週二），只算週一～週五、不扣國定假日；UTC 純日期運算，不看使用者時區
@@ -169,28 +175,30 @@ const D0 = Date.UTC(2026, 11, 1);
 const dayToDate = t => { const k = t + 1; return new Date(D0 + (Math.floor(k / 5) * 7 + k % 5 - 1) * 864e5); };  // k＝從起始週週一數的交易日序（週二＝1）
 const ymd = t => { const d = dayToDate(t); return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
 
-const Q7DEF = Math.floor(15e6 / (P647 * (1 + FEE)));  // 預設持股＝1,500 萬能買的 00647L 整股數
+const Q31DEF = Math.floor(15e6 / (P631 * (1 + FEE)));  // 預設持股＝1,500 萬能買的 00631L 整股數
 const toShares = lots => Math.round(lots * 1000);  // 張→股（0.001 張＝1 股）
 function selfTest() {
-  const base = {q7: Q7DEF, q6: 0, X: .05, Y: .10, Z: .15, N: 200, v: .01, C: .30, D: 60, f647: .0117, f646: .0036};
+  const base = {q31: Q31DEF, q6: 0, X: .05, Y: .10, Z: .15, N: 200, v: .01, C: .30, D: 60, b: .41, f631: .0104, f646: .0036};
   const near = (a, b, tol) => Math.abs(a / b - 1) <= tol, errs = [];
   let s = simulate({...base, v: 0});
-  if (!near(s.S[200], H * 1.15, 1e-9)) errs.push("v=0 上漲段終點 ≠ 前高×(1+Z)");
+  if (!near(s.S[200], H * 1.15, 1e-9)) errs.push("v=0 上漲段終點 ≠ 加權前高×(1+Z)");
   if (!near(s.S[260], s.S[200] * 0.7, 1e-9)) errs.push("v=0 崩盤段終點 ≠ 高點×(1−C)");
   s = simulate(base);
-  if (!near(s.S[200], H * 1.15, 1e-9)) errs.push("v=1% 上漲段終點 ≠ 前高×(1+Z)");
+  if (!near(s.S[200], H * 1.15, 1e-9)) errs.push("v=1% 上漲段終點 ≠ 加權前高×(1+Z)");
   if (!near(s.S[260], s.S[200] * 0.7, 1e-9)) errs.push("v=1% 崩盤段終點 ≠ 高點×(1−C)");
   const done = s.ms.find(m => m.key === "done");
-  if (!(done.t > 0 && s.F[done.t] === 1 && s.V7[done.t] === 0)) errs.push("X5 Y10 Z15：換完那天 f ≠ 1");
+  if (!(done.t > 0 && s.F[done.t] === 1 && s.V31[done.t] === 0)) errs.push("X5 Y10 Z15：換完那天 f ≠ 1");
   s = simulate({...base, Y: .20});
   if (!(s.F[200] < 1) || s.ms.find(m => m.key === "done").t !== -1) errs.push("Y20 Z15：高點 f 應 < 1、換完應沒發生");
-  s = simulate({...base, v: 0, f647: 0, f646: 0, fee: 0, tax: 0});
-  if (!near(s.ALL6[260], s.cap * (H * 1.15 / S0) * 0.7, 1e-4)) errs.push("v=0 費用 0：今天全換 00646 崩完後 ≠ 現在總市值×(H(1+Z)/S0)×(1−C)");
+  s = simulate({...base, v: 0, b: 1, f631: 0, f646: 0});
+  if (!near(s.ALL6[260], s.cap * (H * 1.15 / S0) * 0.7 * (1 - FEE - TAX) / (1 + FEE), 1e-4))
+    errs.push("β=1、v=0、費用 0：今天全換 00646 崩完後 ≠ 現在總市值×(加權高點÷加權現在)×(1−C)×交易成本");
   let lev = 1; for (let t = 1; t <= 260; t++) lev *= 1 + 2 * (s.S[t] / s.S[t - 1] - 1);
-  if (!near(s.KEEP[260], base.q7 * P647 * lev, 1e-9)) errs.push("v=0 費用 0：不換 崩完後 ≠ 00647L 股數×起始價×兩倍槓桿路徑乘積");
+  if (!near(s.KEEP[260], base.q31 * P631 * lev, 1e-9)) errs.push("v=0 費用 0：不換 崩完後 ≠ 00631L 股數×起始價×兩倍槓桿路徑乘積");
+  if (!simulate({...base, b: 0}).SP.every(x => x === SP0)) errs.push("β=0：標普路徑應全程不動");
   for (const v of [0, .01]) {
-    s = simulate({...base, v, q7: 0, q6: 50000});
-    if (![s.KEEP[260], s.ALL6[260]].every(x => near(x, s.TOT[260], 1e-12))) errs.push(`00647L=0、v=${v}：三條線最終值應相等`);
+    s = simulate({...base, v, q31: 0, q6: 50000});
+    if (![s.KEEP[260], s.ALL6[260]].every(x => near(x, s.TOT[260], 1e-12))) errs.push(`00631L=0、v=${v}：三條線最終值應相等`);
   }
   for (const [t, d] of [[0, "2026-12-01"], [5, "2026-12-08"], [260, "2027-11-30"]])
     if (dayToDate(t).toISOString().slice(0, 10) !== d) errs.push(`dayToDate(${t}) ≠ ${d}`);
@@ -210,7 +218,7 @@ const pct = v => sgn(v) + num(Math.abs(v), 1) + "%";
 
 const lots = v => v >= 0 && Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-6 ? "" : "0 以上，最多 3 位小數";
 const RULES = [  // [id, 檢查（回傳錯誤字或空字串）]
-  ["inQ7", lots],
+  ["inQ31", lots],
   ["inQ6", lots],
   ["inX", v => v >= 0 && v < 100 ? "" : "0～99.9"],
   ["inY", v => v >= 0 ? "" : "不能是負數"],
@@ -219,7 +227,8 @@ const RULES = [  // [id, 檢查（回傳錯誤字或空字串）]
   ["inV", v => v >= 0 && v < 50 ? "" : "0～49.9"],
   ["inC", v => v >= 0 && v < 100 ? "" : "0～99.9"],
   ["inD", v => Number.isInteger(v) && v >= 1 && v <= 5000 ? "" : "1～5000 整數"],
-  ["inF7", v => v >= 0 && v < 100 ? "" : "0～99.9"],
+  ["inB", () => ""],  // β 任何數都可以算，超出常見範圍只提示、不擋
+  ["inF31", v => v >= 0 && v < 100 ? "" : "0～99.9"],
   ["inF6", v => v >= 0 && v < 100 ? "" : "0～99.9"]];
 
 function readInputs() {
@@ -227,14 +236,15 @@ function readInputs() {
   RULES.forEach(([id, chk]) => { const raw = $(id).value.trim(), v = parseFloat(raw);
     o[id] = v; bad[id] = raw === "" || !isFinite(v) ? "請填數字" : chk(v); });
   if (!bad.inX && !bad.inY && o.inX + o.inY <= 0) bad.inY = "X、Y 不能同時是 0";
-  if (!bad.inQ7 && !bad.inQ6 && o.inQ7 + o.inQ6 === 0) bad.inQ7 = bad.inQ6 = "請填持股";
+  if (!bad.inQ31 && !bad.inQ6 && o.inQ31 + o.inQ6 === 0) bad.inQ31 = bad.inQ6 = "請填持股";
   RULES.forEach(([id]) => { const h = $("h_" + id); $(id).classList.toggle("bad", !!bad[id]);
     h.className = bad[id] ? "err" : "pending"; h.textContent = bad[id] || ""; });
+  if (!bad.inB) { $("h_inB").textContent = "通常在 0～1.5 之間"; if (o.inB < 0 || o.inB > 1.5) $("h_inB").className = "err"; }
   if (Object.values(bad).some(Boolean)) return null;
   const lv = x => `＝${num(H * (1 + x / 100))}`;
   $("h_inX").textContent = lv(-o.inX); $("h_inY").textContent = lv(o.inY); $("h_inZ").textContent = lv(o.inZ);
-  return {q7: toShares(o.inQ7), q6: toShares(o.inQ6), X: o.inX / 100, Y: o.inY / 100, Z: o.inZ / 100, N: o.inN, v: o.inV / 100,
-          C: o.inC / 100, D: o.inD, f647: o.inF7 / 100, f646: o.inF6 / 100};
+  return {q31: toShares(o.inQ31), q6: toShares(o.inQ6), X: o.inX / 100, Y: o.inY / 100, Z: o.inZ / 100, N: o.inN, v: o.inV / 100,
+          C: o.inC / 100, D: o.inD, b: o.inB, f631: o.inF31 / 100, f646: o.inF6 / 100};
 }
 
 function ticks(lo, hi, n = 5) {
@@ -291,18 +301,18 @@ function render() {
     [{v: H, label: `前高 ${num(H)}`, c: ink}, {v: s.lo, label: `開始換 ${num(s.lo)}`, c: "var(--tp)"},
      {v: s.hi, label: `換完 ${num(s.hi)}`, c: "var(--tp)"}, {v: s.top, label: `高點 ${num(s.top)}`, c: "var(--up)"}],
     s.swA >= 0 ? [s.swA, s.swB] : null, f0);
-  $("lg1").innerHTML = `<span><i style="border-color:var(--fg)"></i>標普 500 假設路徑</span><span><i style="border:1px solid var(--line);height:10px;width:14px;background:var(--soft)"></i>換股期間</span>`;
+  $("lg1").innerHTML = `<span><i style="border-color:var(--fg)"></i>加權指數假設路徑</span><span><i style="border:1px solid var(--line);height:10px;width:14px;background:var(--soft)"></i>換股期間</span>`;
   chart($("eq"), 210, [{v: s.ALL6, c: "var(--tp)", w: 1.5}, {v: s.KEEP, c: "var(--l)", w: 1.5}, {v: s.TOT, c: "var(--fg)", w: 2.2}],
     [{v: cap, label: "現在總市值", c: ink}], null, v => num(v / 1e4));
   $("lg2").innerHTML = `<span><i style="border-color:var(--fg)"></i>換股法</span><span><i style="border-color:var(--l)"></i>不換</span><span><i style="border-color:var(--tp)"></i>今天全換 00646</span><span>總資產（萬）</span>`;
 
   const money = (v, c) => `<td class="${c ? cls(v - cap) : ""}">${num(Math.round(v / 1e4))}</td>`;
-  $("tbl").tBodies[0].innerHTML = s.ms.map(m => m.t < 0 ? `<tr><td>${m.name}</td><td class="na" colspan="8">沒發生</td></tr>` :
-    `<tr><td>${m.name}</td><td>${ymd(m.t)}（第 ${m.t} 天）</td><td>${num(s.S[m.t])}</td><td>${num(s.F[m.t] * 100, s.F[m.t] > 0 && s.F[m.t] < 1 ? 1 : 0)}%</td>` +
-    money(s.V7[m.t]) + money(s.V6[m.t]) + money(s.TOT[m.t], 1) + money(s.KEEP[m.t], 1) + money(s.ALL6[m.t], 1) + `</tr>`).join("");
+  $("tbl").tBodies[0].innerHTML = s.ms.map(m => m.t < 0 ? `<tr><td>${m.name}</td><td class="na" colspan="9">沒發生</td></tr>` :
+    `<tr><td>${m.name}</td><td>${ymd(m.t)}（第 ${m.t} 天）</td><td>${num(s.S[m.t])}</td><td>${num(s.SP[m.t])}</td><td>${num(s.F[m.t] * 100, s.F[m.t] > 0 && s.F[m.t] < 1 ? 1 : 0)}%</td>` +
+    money(s.V31[m.t]) + money(s.V6[m.t]) + money(s.TOT[m.t], 1) + money(s.KEEP[m.t], 1) + money(s.ALL6[m.t], 1) + `</tr>`).join("");
   const hd = [...$("tbl").tHead.rows[0].cells].map(c => c.textContent);
   for (const tr of $("tbl").tBodies[0].rows) [...tr.cells].forEach((td, i) => td.dataset.label = hd[i]);
-  $("shares").textContent = `現在：00647L ${num(p.q7)} 股（${num(P647, 2)} 元）＋00646 ${num(p.q6)} 股（${num(P646, 2)} 元）＝總市值 ${wan(cap)}。今天全換 00646：00647L 全賣、扣賣出手續費與證交稅後買 00646，合計 ${num(s.k6)} 股。`;
+  $("shares").textContent = `現在：00631L ${num(p.q31)} 股（${num(P631, 2)} 元）＋00646 ${num(p.q6)} 股（${num(P646, 2)} 元）＝總市值 ${wan(cap)}。今天全換 00646：00631L 全賣、扣賣出手續費與證交稅後買 00646，合計 ${num(s.k6)} 股。`;
 }
 
 // ---------- 十字線＋數據框：直接讀 render 算好的每日陣列 ----------
@@ -320,7 +330,7 @@ function showX(e) {
     const yy = Math.max(k.T, Math.min(k.Ht - k.B, y)); h.setAttribute("y1", yy); h.setAttribute("y2", yy);
     h.style.display = svg === me ? "" : "none"; });
   const {s, cap} = cur, f = s.F[t], w = v => `<dd class="${cls(v - cap)}">${num(Math.round(v / 1e4))}</dd>`;
-  tip.innerHTML = `<b>${ymd(t)}（第 ${t} 天）</b><dl><dt>標普 500</dt><dd>${num(s.S[t])}</dd><dt>已換</dt><dd>${num(f * 100, f > 0 && f < 1 ? 1 : 0)}%</dd>` +
+  tip.innerHTML = `<b>${ymd(t)}（第 ${t} 天）</b><dl><dt>加權指數</dt><dd>${num(s.S[t])}</dd><dt>標普 500</dt><dd>${num(s.SP[t])}</dd><dt>已換</dt><dd>${num(f * 100, f > 0 && f < 1 ? 1 : 0)}%</dd>` +
     `<dt class="hd">總資產（萬）</dt><dt>換股法</dt>${w(s.TOT[t])}<dt>不換</dt>${w(s.KEEP[t])}<dt>今天全換 00646</dt>${w(s.ALL6[t])}</dl>`;
   tip.hidden = false;
   const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight, g = 14;
@@ -337,7 +347,7 @@ svgs.forEach(svg => {
   svg.addEventListener("pointercancel", hideLater);
 });
 
-$("inQ7").defaultValue = Q7DEF / 1000;
+$("inQ31").defaultValue = Q31DEF / 1000;
 
 try { const t = new URLSearchParams(location.search).get("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
 let pend = 0;
