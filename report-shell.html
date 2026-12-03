@@ -209,6 +209,9 @@
          +'html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover{background:rgba(175,196,218,.88)!important;background-clip:content-box!important}'
          +'*::-webkit-scrollbar-thumb{background:rgba(140,162,186,.5)!important;border-radius:5px!important}';
         (d.head||d.documentElement).appendChild(st);
+        // 深連結 #錨點（2026-12-03）：殼網址帶 #id 時捲到報告裡那個元素；圖表是 JS 畫的，找不到就每 200ms 重試、最多 5 秒
+        var hid=decodeURIComponent(location.hash.slice(1)), t0=Date.now();
+        if(hid)(function seek(){var el=d.getElementById(hid);if(el){el.scrollIntoView({block:'start'});return;}if(Date.now()-t0<5000)setTimeout(seek,200);})();
       }catch(e){}
     });
     // 語言切換（§B-48 · 2026-10-09）：舊報告沒有「繁體中文｜English」→ 組 srcdoc 時補載共用腳本；報告自帶切換的（新母板或 10-03 後的內嵌版）就跳過，不出現兩顆鈕
