@@ -14,34 +14,34 @@
     "temp": [
       {
         "name": "資金流判定",
-        "label": "🟡 謹慎·兩道防線同時鬆手（門檻未過但方向對） 50／100",
+        "label": "🟡 謹慎 54／100",
+        "labelColor": "#f0c040",
+        "pct": 54,
+        "bubbleColor": "#f0c040"
+      },
+      {
+        "name": "情緒過熱觸發",
+        "label": "🟡 中性 50／100",
         "labelColor": "#f0c040",
         "pct": 50,
         "bubbleColor": "#f0c040"
       },
       {
-        "name": "情緒過熱觸發",
-        "label": "🟡 過熱留意·保險又被賣（P/C 0.56→0.44） 72／100",
-        "labelColor": "#f0c040",
-        "pct": 72,
-        "bubbleColor": "#f0c040"
-      },
-      {
         "name": "Risk-on / off",
-        "label": "🟡 中性·防禦換攻擊（高Beta 翻正、動能仍弱） 48／100",
-        "labelColor": "#f0c040",
-        "pct": 48,
-        "bubbleColor": "#f0c040"
+        "label": "🔴 防禦 10／100",
+        "labelColor": "#ff4d6d",
+        "pct": 10,
+        "bubbleColor": "#ff4d6d"
       },
       {
         "name": "市場廣度",
-        "label": "🟡 踩在半數線上（那指月線 50.0%） 52.6／100",
+        "label": "🟡 偏弱 44.4／100",
         "labelColor": "#a855f7",
-        "pct": 53,
+        "pct": 44,
         "bubbleColor": "#a855f7"
       }
     ],
-    "hero_note": "偏多，但漲勢是集中不是全面",
+    "hero_note": "大方向偏空，短線中性",
     "cycle": {
       "big_pct": 74,
       "big_label": "榮景期後段",
