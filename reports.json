@@ -44,17 +44,17 @@
     "hero_note": "偏多，但漲勢是集中不是全面",
     "cycle": {
       "big_pct": 74,
-      "big_label": "榮景末段·逼近循環峰",
-      "mfg_pct": 70,
-      "mfg_label": "擴產近過熱·近製造業峰",
-      "note": "景氣大循環榮景末段（74%）· 製造業週期近過熱（70%）",
-      "updated": "8月更新"
+      "big_label": "榮景期後段",
+      "mfg_pct": 77,
+      "mfg_label": "錯配前緣",
+      "note": "景氣大循環榮景期後段（74%）· 製造業週期錯配前緣（77%）",
+      "updated": "2026-12-05"
     }
   },
   "bubble": {
-    "score": 63,
-    "headline": "估值更貴（CAPE 41.3、巴菲特 230%）但 Q2 巨頭盈餘接棒、破底翻洗掉投機浮額——泡沫警戒而非崩盤前夕，最需盯 CapEx ROI 缺口能否收斂。",
-    "url": "https://yoda-wcyc.github.io/-/AI泡沫評估表_20260803.html"
+    "score": 53, "updated": "2026-12-04",
+    "headline": "溫度 53，比上期 56 低一點：股價和估值冷下來，同一個壞消息打下來會少痛一點。但錢那一端沒有變好，這期反而多兩件越線：輝達收錢變慢、輝達的違約保險費變貴。",
+    "url": "https://yoda-wcyc.github.io/-/會員專區.html"
   },
   "leverage": {
     "url": "https://yoda-wcyc.github.io/-/global-leverage.html",
