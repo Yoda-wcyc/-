@@ -161,7 +161,7 @@ tbody td{padding:9px 13px;color:var(--text);vertical-align:top}
   50%{background:#ffd700;box-shadow:0 0 10px 3px rgba(255,215,0,.75);color:#000}
 }
 .ctrl-fan{font-family:var(--mono);font-size:calc(11px*var(--scale));font-weight:700;color:#000;background:#ffd700;border:none;border-radius:3px 0 0 3px;padding:4px 9px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -180,7 +180,7 @@ nav{scrollbar-width:thin}
 </head>
 <body>
 <div class="controls-bar">
-  <a class="ctrl-fan" href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.884v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專</a>
+  <a class="ctrl-fan" href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.884v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專</a>
   <div class="ctrl-sep"></div>
   <div class="ctrl-group">
     <button class="ctrl-btn" onclick="setSize('sm')">小</button>
@@ -216,7 +216,7 @@ nav{scrollbar-width:thin}
 <div class="hero">
   <div class="hero-tag">JULY 2026 MACRO CALENDAR</div>
   <div class="hero-title">7月財經事件時間軸<br>與情境推演</div>
-  <div class="hero-sub">把美股7月財經日曆疊在同一時間軸上，找出事件密度最高的「超級週」，針對最具殺傷力的事件組合推演情境，而非對每個數據點單獨分析。</div>
+  <div class="hero-sub">把美股7月財經日曆疊在同一時間軸上‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，找出事件密度最高的「超級週」，針對最具殺傷力的事件組合推演情境，而非對每個數據點單獨分析。</div>
   <div class="hero-meta">
     <div class="meta-chip"><div class="meta-chip-dot"></div>版本：2026-06-29</div>
     <div class="meta-chip"><div class="meta-chip-dot" style="background:var(--accent2)"></div>2個超級週 · 15個事件</div>
@@ -235,14 +235,14 @@ nav{scrollbar-width:thin}
     <div class="formula-main">
       ① 把當月所有已知事件（數據／財報／政策會議／地緣觀察窗）列在同一時間軸<br>
       ② 找出事件密度最高的1–2個「超級週」（連續3–5個交易日內3個以上重大事件）<br>
-      ③ 針對超級週內的事件組合，推演3–6個最具殺傷力/最高機率的情境（不做完整排列組合）<br>
+      ③ 針對超級週內的事件組合‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，推演3–6個最具殺傷力/最高機率的情境（不做完整排列組合）<br>
       ④ 依觸發機率與潛在幅度排序情境
     </div>
   </div>
   <div class="context-box">
     <div class="context-box-title">為什麼用「超級週」而不是逐日分析</div>
     <div class="context-box-text">
-      20%級別的跌幅通常不是單一數據觸發，而是密集窗口內多個事件疊加放大彼此的解讀。逐日列點看不出疊加效應，超級週辨識法直接定位風險最集中的時間帶。
+      20%級別的跌幅通常不是單一數據觸發‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，而是密集窗口內多個事件疊加放大彼此的解讀。逐日列點看不出疊加效應，超級週辨識法直接定位風險最集中的時間帶。
     </div>
   </div>
 </div>
@@ -347,7 +347,7 @@ nav{scrollbar-width:thin}
         <span class="scenario-prob prob-cut">基準情境</span>
         <div class="scenario-title">金髮女孩：數據如預期、財報穩、停火撐住</div>
       </div>
-      <div class="scenario-body">CPI/PPI如預期或略涼，TSMC與銀行財報優於預期且guidance穩，Big Tech資本支出guidance沒有再大幅上修，FOMC維持不變但語氣不過鷹，中東停火持續。財報季帶量上攻，月底前創高機率較大。</div>
+      <div class="scenario-body">CPI/PPI如預期或略涼‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，TSMC與銀行財報優於預期且guidance穩，Big Tech資本支出guidance沒有再大幅上修，FOMC維持不變但語氣不過鷹，中東停火持續。財報季帶量上攻，月底前創高機率較大。</div>
     </div>
     <div class="scenario-card scenario-card-hike">
       <div class="scenario-header">
@@ -355,7 +355,7 @@ nav{scrollbar-width:thin}
         <span class="scenario-prob prob-hike">中度風險</span>
         <div class="scenario-title">滯脹式修正：數據偏熱但非系統性</div>
       </div>
-      <div class="scenario-body">CPI/PPI意外偏熱（11月基期陷阱前緣若提早顯現，或關稅傳導加速），FOMC語氣轉鷹但仍維持不變。成長股/高估值科技股承壓，價值股相對抗跌，屬正常10%以內修正，不到20%級別。<br><span style="color:var(--accent2)">若CPI/PPI轉溫和則收斂為情境A。</span></div>
+      <div class="scenario-body">CPI/PPI意外偏熱（11月基期陷阱前緣若提早顯現‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，或關稅傳導加速），FOMC語氣轉鷹但仍維持不變。成長股/高估值科技股承壓，價值股相對抗跌，屬正常10%以內修正，不到20%級別。<br><span style="color:var(--accent2)">若CPI/PPI轉溫和則收斂為情境A。</span></div>
     </div>
     <div class="scenario-card scenario-card-risk">
       <div class="scenario-header">
@@ -363,7 +363,7 @@ nav{scrollbar-width:thin}
         <span class="scenario-prob prob-risk">最高機率達標</span>
         <div class="scenario-title">AI信用裂縫：TSMC點火，Big Tech接力</div>
       </div>
-      <div class="scenario-body">TSMC 7/16 guidance偏保守（先點火）→ Big Tech財報週資本支出再上修但雲端營收成長不如預期，任一巨頭釋出AI ROI/利潤率訊號 → 疊加已知高槓桿基建公司（CoreWeave/Oracle）信用利差走闊 → 從估值修正質變成信用事件。TSMC與Big Tech財報剛好分別卡在兩個超級週的頭尾，有兩次機會接力點燃。</div>
+      <div class="scenario-body">TSMC 7/16 guidance偏保守（先點火）→ Big Tech財報週資本支出再上修但雲端營收成長不如預期‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，任一巨頭釋出AI ROI/利潤率訊號 → 疊加已知高槓桿基建公司（CoreWeave/Oracle）信用利差走闊 → 從估值修正質變成信用事件。TSMC與Big Tech財報剛好分別卡在兩個超級週的頭尾，有兩次機會接力點燃。</div>
     </div>
     <div class="scenario-card scenario-card-hike">
       <div class="scenario-header">
@@ -371,12 +371,12 @@ nav{scrollbar-width:thin}
         <span class="scenario-prob prob-hike">中度風險，通常需疊加C/D</span>
         <div class="scenario-title">Fed政策誤判：7/30數據與決議同步爆量</div>
       </div>
-      <div class="scenario-body">7/30當天GDP+PCE同步公布若雙雙超預期偏熱，Warsh在新聞發布會釋出比市場預期更鷹的訊號（暗示提前到9月而非等12月）。利率快速重定價，對高估值板塊衝擊最大，但屬於「單次政策動作可消化」範疇，除非同時撞上情境C才會放大成系統性問題。</div>
+      <div class="scenario-body">7/30當天GDP+PCE同步公布若雙雙超預期偏熱‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Warsh在新聞發布會釋出比市場預期更鷹的訊號（暗示提前到9月而非等12月）。利率快速重定價，對高估值板塊衝擊最大，但屬於「單次政策動作可消化」範疇，除非同時撞上情境C才會放大成系統性問題。</div>
     </div>
   </div>
 </div>
 
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </main>
 <script>
 function setSize(sz){

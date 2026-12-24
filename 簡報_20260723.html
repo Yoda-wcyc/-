@@ -222,7 +222,7 @@ main{max-width:720px;margin:0 auto;padding:86px 26px 70px}
 .tts-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border,rgba(255,255,255,.15));border-radius:9999px;padding:3px 10px;font-size:calc(12px*var(--fs-scale,1));color:var(--text3,#a1a1a6);cursor:pointer;transition:border-color .15s,color .15s;font-family:inherit}
 .tts-btn:hover{border-color:var(--gold,#e0a526);color:var(--gold,#e0a526)}
 .reading-body{font-size:calc(15px*var(--fs-scale,1));line-height:1.85;color:var(--text,#f5f5f7);margin-top:14px;white-space:pre-wrap}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -244,7 +244,7 @@ nav{scrollbar-width:thin}
 <!-- 頂部控制列 -->
 <div class="fc">
   <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <button class="fb" id="fs-small" onclick="setSize('sm')">小</button>
@@ -273,7 +273,7 @@ nav{scrollbar-width:thin}
   <!-- 1. 市場天氣 -->
   <div class="weather w-yellow">
     <div class="weather-light">🟡</div>
-    <div class="weather-text">🟡 黃燈｜動能退潮，科技三圈全熄，$710 Call 牆封頂，超級週前守住底線不追。</div>
+    <div class="weather-text">🟡 黃燈｜動能退潮‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，科技三圈全熄，$710 Call 牆封頂，超級週前守住底線不追。</div>
   </div>
 
   <!-- 2. 今日兩件事 -->
@@ -281,11 +281,11 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">本週兩件事</span></div>
     <div class="event-card">
       <div class="event-title">AI 三圈 8 階段全熄，科技不是今天的主角</div>
-      <div class="event-body">美股 3 個月新高只剩 154 支，新低卻有 224 支，高低比嚴重倒掛。AI 信號流從算力核心到應用端，8 個階段 48 支股票沒有一支在 3 個月新高名單裡。這不是短暫整理，是整條鏈同步退出高點。科技動能（SPMO/QQQA）短線與中線同步轉負，市場風格正在從追動能切換到防禦。</div>
+      <div class="event-body">美股 3 個月新高只剩 154 支‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，新低卻有 224 支，高低比嚴重倒掛。AI 信號流從算力核心到應用端，8 個階段 48 支股票沒有一支在 3 個月新高名單裡。這不是短暫整理，是整條鏈同步退出高點。科技動能（SPMO/QQQA）短線與中線同步轉負，市場風格正在從追動能切換到防禦。</div>
     </div>
     <div class="event-card">
       <div class="event-title">伊朗戰事推升油價，煉油板塊短線爆發</div>
-      <div class="event-body">美軍第 11 輪空襲伊朗，Brent 原油升至 $94，煉油板塊 7 支股票（DK、PBF、VLO、MPC 等）全數 A 級，今日領漲。但三個月中線未轉強，屬地緣事件短線爆發，不視為主線輪動確立，需觀察油價能否站穩 $90 以上。</div>
+      <div class="event-body">美軍第 11 輪空襲伊朗‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Brent 原油升至 $94，煉油板塊 7 支股票（DK、PBF、VLO、MPC 等）全數 A 級，今日領漲。但三個月中線未轉強，屬地緣事件短線爆發，不視為主線輪動確立，需觀察油價能否站穩 $90 以上。</div>
     </div>
   </div>
 
@@ -295,15 +295,15 @@ nav{scrollbar-width:thin}
     <div class="facet-list">
       <div class="facet-item">
         <span class="facet-label">強勢股</span>
-        <span class="facet-text">煉油（DK 5D+11%、PBF +9.5%、VLO +6.2%）、生技（ARWR +23.5%、LQDA +11.9%）——AI 硬體全面缺席，無 A 級個股。</span>
+        <span class="facet-text">煉油（DK 5D+11%、PBF +9.5%、VLO +6.2%）、生技（ARWR +23.5%、LQDA +11.9%）——AI 硬體全面缺席‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，無 A 級個股。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">板塊輪動</span>
-        <span class="facet-text">醫療（XLV）中線最穩，金融（XLF）殖利率受益持續走強，能源因伊朗地緣短線爆發屬事件性非主線；FOMC 前不宜追入新板塊。</span>
+        <span class="facet-text">醫療（XLV）中線最穩‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，金融（XLF）殖利率受益持續走強，能源因伊朗地緣短線爆發屬事件性非主線；FOMC 前不宜追入新板塊。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">結構廣度</span>
-        <span class="facet-text">NQ 20 日廣度驟降至 32%（偏弱），SP 50 日廣度維持 62%（尚健康），形成分裂。Nasdaq 龍頭少數撐指數、成分股大量修正，高低比 0.69x 倒掛。</span>
+        <span class="facet-text">NQ 20 日廣度驟降至 32%（偏弱），SP 50 日廣度維持 62%（尚健康），形成分裂。Nasdaq 龍頭少數撐指數、成分股大量修正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，高低比 0.69x 倒掛。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">AI 泡沫</span>
@@ -311,7 +311,7 @@ nav{scrollbar-width:thin}
       </div>
       <div class="facet-item">
         <span class="facet-label">總經</span>
-        <span class="facet-text">US10Y 突破 4.655% 前高，利率偏緊；FOMC 7/28–29 是最大尾部風險；信用市場尚無系統性壓力。<span class="facet-stale">（沿用 07/06）</span></span>
+        <span class="facet-text">US10Y 突破 4.655% 前高‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，利率偏緊；FOMC 7/28–29 是最大尾部風險；信用市場尚無系統性壓力。<span class="facet-stale">（沿用 07/06）</span></span>
       </div>
     </div>
   </div>
@@ -321,7 +321,7 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">關鍵價位</span></div>
     <div class="key-level">
       <div class="key-level-num">QQQ $710</div>
-      <div class="key-level-text">FOMC 前 Call 牆天花板，現價 $707.8 乖離僅 0.3%。$660～$680（Max Pain 與最大 Put OI 所在）一帶是市場上停損單與程式單容易觸發的位置；跌破這一帶＝我對這檔結構的判讀不成立；箱型 $660–$710，偏向 Max Pain 收斂。</div>
+      <div class="key-level-text">FOMC 前 Call 牆天花板‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，現價 $707.8 乖離僅 0.3%。$660～$680（Max Pain 與最大 Put OI 所在）一帶是市場上停損單與程式單容易觸發的位置；跌破這一帶＝我對這檔結構的判讀不成立；箱型 $660–$710，偏向 Max Pain 收斂。</div>
     </div>
   </div>
   </div>
@@ -332,15 +332,15 @@ nav{scrollbar-width:thin}
     <div class="cal-list">
       <div class="cal-item">
         <span class="cal-date">07/28–29</span>
-        <span class="cal-text"><b>FOMC 會議</b>——按兵不動機率高，但措辭鷹派是最大尾部風險。US10Y 已突破 4.527% 前高至 4.655%，若 Warsh 發言偏鷹，估值壓力進一步放大。</span>
+        <span class="cal-text"><b>FOMC 會議</b>——按兵不動機率高‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但措辭鷹派是最大尾部風險。US10Y 已突破 4.527% 前高至 4.655%，若 Warsh 發言偏鷹，估值壓力進一步放大。</span>
       </div>
       <div class="cal-item">
         <span class="cal-date">07/29</span>
-        <span class="cal-text"><b>Meta Q2 財報</b>——Capex 敘事繼續發酵，全年預估 $125–145B。AI 支出是否失控，直接影響科技板塊估值重估方向。</span>
+        <span class="cal-text"><b>Meta Q2 財報</b>——Capex 敘事繼續發酵‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，全年預估 $125–145B。AI 支出是否失控，直接影響科技板塊估值重估方向。</span>
       </div>
       <div class="cal-item">
         <span class="cal-date">07/30</span>
-        <span class="cal-text"><b>Amazon 財報 + Q2 GDP 初值 + PCE</b>——三箭同日，本季最大風險窗口。若 Capex 失控敘事延續且 GDP 低於預期，下行壓力明顯放大。</span>
+        <span class="cal-text"><b>Amazon 財報 + Q2 GDP 初值 + PCE</b>——三箭同日‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，本季最大風險窗口。若 Capex 失控敘事延續且 GDP 低於預期，下行壓力明顯放大。</span>
       </div>
     </div>
   </div>
@@ -350,7 +350,7 @@ nav{scrollbar-width:thin}
 <!-- 5. 深入閱讀 -->
   <div class="section reports-section">
     <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">深入閱讀</span></div>
-    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
+    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
     <div class="reports-grid">
       <a class="report-card" href="https://yoda-wcyc.github.io/-/市場觀察_20260723.html" target="_blank">
         <div class="report-card-info"><div class="report-card-name">市場觀察</div><div class="report-card-date">2026-07-23</div></div>
@@ -543,6 +543,6 @@ function setTheme(th){
 </script>
 <script>(function(){try{var K='yr_vid',v=localStorage.getItem(K);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(K,v);}var seg=location.pathname.split('/').filter(Boolean).pop()||'home';fetch('https://script.google.com/macros/s/AKfycbwQQ02EzseXtzvHxH3yegvgvQKncv7ReoGaqqsVxzco6cdagOCW13Tr7KlwX2UJtPc7/exec',{method:'POST',body:JSON.stringify({action:'hit',page:decodeURIComponent(seg),path:location.pathname,host:location.hostname,ref:document.referrer,vid:v})});}catch(e){}})();</script>
 <img alt="Yoda" src="https://yoda-research-next.vercel.app/yoda-logo.png" style="position:fixed;right:14px;bottom:12px;height:52px;width:auto;opacity:.5;z-index:9990;pointer-events:none">
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

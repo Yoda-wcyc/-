@@ -295,7 +295,7 @@ body.light{--bg:#f2f5f9;--surface:#ffffff;--surface2:#e8eef5;--border:#ccd6e2;--
 .scmap-lg{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 2px;font-size:calc(var(--fs)*.46);color:var(--dim);align-items:center}
 .scmap-lg span{display:inline-flex;align-items:center;gap:5px}
 @media(max-width:640px){.scmap{grid-template-columns:1fr}.scmap-flow{flex-direction:row;gap:8px}.scmap-flow .arw{transform:rotate(-90deg)}}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
   <!-- ══ Copy Protection ══ -->
   <style>*{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;}
 /* ── 可排序欄位 ── */
@@ -449,7 +449,7 @@ nav{scrollbar-width:thin}
 </style>
 <div class="controls-bar">
   <a class="ctrl-fan" href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" rel="noopener" title="Facebook粉專">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <div class="ctrl-sep"></div>
@@ -502,13 +502,13 @@ nav{scrollbar-width:thin}
   <div class="gl-body">
     <div class="gl-intro">📌 <b>資料口徑（最重要）</b>：本報告講的「量」一律是 <b>三大法人（外資＋投信＋自營）買賣超「金額」，單位＝萬元</b>，<b>不是</b>成交張數、也不是成交量。數字為正＝法人淨買超金額、負＝淨賣超；例：「5日(萬) +20,734」＝近 5 個交易日三大法人合計淨買超 2 億 734 萬元。</div>
     <div class="gl-gh">欄位定義</div>
-    <div class="gl-row"><div class="gl-term">當日/5日/月線/季線(萬)</div><div class="gl-def">近 1／5／20（約 1 月）／60（約 3 月）交易日，三大法人「累計買賣超金額」（萬元）。</div></div>
+    <div class="gl-row"><div class="gl-term">當日/5日/月線/季線(萬)</div><div class="gl-def">近 1／5／20（約 1 月）／60（約 3 月）交易日‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，三大法人「累計買賣超金額」（萬元）。</div></div>
     <div class="gl-row"><div class="gl-term">1D%</div><div class="gl-def">當日股價漲跌幅（%）。</div></div>
     <div class="gl-row"><div class="gl-term">REL5 / REL20 / REL60</div><div class="gl-def">相對強度＝這支「贏大盤（加權指數）幾 %」，正＝跑贏、負＝跑輸（<b>抗跌也算贏</b>），分別是近 5 日／約 1 月／約 3 月。<span class="warn">⚠ 不是「漲多少」，是「比大盤多漲／多跌多少」——漲最多的不一定 REL 最強。</span></div></div>
     <div class="gl-row"><div class="gl-term">位階</div><div class="gl-def">用「月線 × 5日」兩軸判法人態度：<span class="qn-led">🔥領先</span>＝月線與 5 日都在買；<span class="qn-imp">🌱回升</span>＝月線還在賣但 5 日翻買（轉折）；<span class="qn-wk">⚠衰退</span>＝月線還在買但 5 日轉賣（動能減弱）；<span class="qn-lag">❄落後</span>＝月線與 5 日都在賣。</div></div>
 
     <div class="gl-gh">操作提醒</div>
-    <div class="gl-row"><div class="gl-term">點欄名排序</div><div class="gl-def">所有可展開表格，<b>點欄位名稱可排序</b>（再點一次切升／降）——想看誰賣最凶就點「月線(萬)」、想看誰最強就點「REL5」。卡片點一下展開，同一區塊一次只開一張。</div></div>
+    <div class="gl-row"><div class="gl-term">點欄名排序</div><div class="gl-def">所有可展開表格，<b>點欄位名稱可排序</b>（再點一次切升／降）——想看誰賣最凶就點「月線(萬)」、想看誰最強就點「REL5」。卡片點一下展開‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，同一區塊一次只開一張。</div></div>
 
     <div class="gl-gh">量 / 價 / 量價綜合 × 短中長（§02 三個鏡頭怎麼用）</div>
     <div class="gl-row"><div class="gl-term">量</div><div class="gl-def">三大法人拿真金白銀在買什麼（買賣超金額）——看<b>籌碼</b>。</div></div>
@@ -1194,8 +1194,8 @@ nav{scrollbar-width:thin}
 <div class="rotation-verdict">
   <div class="rv-title">多方熄火、廣度轉空：權值AI同步回吐</div>
   <div class="rv-txt">
-  <div class="rv-row"><span class="lbl">樣本漲跌定調</span><span class="val">法人買賣超榜（約600檔樣本，非全市場、非漲停跌停）上漲 192／下跌 384（跌為漲 2 倍）、近漲停 8:5，較昨（300:275）再轉弱——多方熄火、樣本轉空。吸籌佔比 54.9%（法人 08/06 結算·未變）。</span></div><div class="rv-row"><span class="lbl">價格／權值</span><span class="val">AI 硬體帶頭補跌（奇鋐 −5.27／貿聯 −7.17／智邦 −8.09／緯創 −3.17），台積電逆勢守平 +0.21% 撐住指數；資金短暫避入 傳產（台塑化 +5.81）／航運（長榮航 +2.66）／部分金融。</span></div><div class="rv-row"><span class="lbl">籌碼（08/06 結算·T-1）</span><span class="val">月線仍買 電腦及週邊 +144,906（緯創/鴻海/緯穎）、金融、航運；半導體 −333,707 最大流出但 5 日買回。價先轉弱、籌碼未跟——像獲利了結、非棄船（守無價格驗證不下結論）。</span></div><div class="rv-row"><span class="lbl">主線與界線</span><span class="val">REL5 半導體 +11.82／電子零組件 +16.08 仍高＝5 日相對抗跌（是抗跌、非上漲）。前瞻條件：若 08/07 法人結算跟著轉賣＋跌破前低＝回檔升級；若台積電續守＋法人不跟賣＝健康回檔（完整劇本與改判門檻見關鍵報告）。</span></div>
-  <div class="obs-conclusion"><p>連兩天縮圈之後，今天台股全面回檔——法人買賣超榜（約 600 檔樣本，非全市場）裡上漲只剩 192、下跌 384，跌的是漲的兩倍；AI 硬體帶頭補跌（奇鋐 −5.27%、貿聯 −7.17%、智邦 −8.09%、緯創 −3.17%），連前兩天的主線散熱、伺服器都回吐。多方氣勢先熄了。</p><p>但先別急著喊轉空。第一，台積電今天逆勢守平（+0.21%）、沒跟著殺，指數靠它撐著。第二，法人最新結算（08/06）的籌碼其實沒變——月線還是買在 <b>AI 伺服器 ODM</b>（緯創、鴻海、緯穎），半導體月賣但 5 日仍買回。也就是<b>「價格先轉弱、法人籌碼還沒跟著跑」</b>，比較像獲利了結的回檔，不是籌碼棄船。</p><p>今天資金短暫的避風港是傳產與航運——台塑化 +5.81%、長榮航 +2.66%、金融部分收紅（國泰金/中信金）；前兩天最強的 AI 硬體反而變成提款機。</p><p>這種回檔日反而適合看「誰抗跌」：REL5 還撐在高檔（半導體、電子零組件相對強）＝5 天下來仍跑贏大盤。但要盯的是——法人 08/07 結算出來後會不會跟著轉賣；若跟賣＝回檔升級。這份幫你<b>選股方向＋大盤體檢</b>，不喊買哪支、不給價位。</p></div>
+  <div class="rv-row"><span class="lbl">樣本漲跌定調</span><span class="val">法人買賣超榜（約600檔樣本‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，非全市場、非漲停跌停）上漲 192／下跌 384（跌為漲 2 倍）、近漲停 8:5，較昨（300:275）再轉弱——多方熄火、樣本轉空。吸籌佔比 54.9%（法人 08/06 結算·未變）。</span></div><div class="rv-row"><span class="lbl">價格／權值</span><span class="val">AI 硬體帶頭補跌（奇鋐 −5.27／貿聯 −7.17／智邦 −8.09／緯創 −3.17），台積電逆勢守平 +0.21% 撐住指數；資金短暫避入 傳產（台塑化 +5.81）／航運（長榮航 +2.66）／部分金融。</span></div><div class="rv-row"><span class="lbl">籌碼（08/06 結算·T-1）</span><span class="val">月線仍買 電腦及週邊 +144,906（緯創/鴻海/緯穎）、金融、航運；半導體 −333,707 最大流出但 5 日買回。價先轉弱、籌碼未跟——像獲利了結、非棄船（守無價格驗證不下結論）。</span></div><div class="rv-row"><span class="lbl">主線與界線</span><span class="val">REL5 半導體 +11.82／電子零組件 +16.08 仍高＝5 日相對抗跌（是抗跌、非上漲）。前瞻條件：若 08/07 法人結算跟著轉賣＋跌破前低＝回檔升級；若台積電續守＋法人不跟賣＝健康回檔（完整劇本與改判門檻見關鍵報告）。</span></div>
+  <div class="obs-conclusion"><p>連兩天縮圈之後‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，今天台股全面回檔——法人買賣超榜（約 600 檔樣本，非全市場）裡上漲只剩 192、下跌 384，跌的是漲的兩倍；AI 硬體帶頭補跌（奇鋐 −5.27%、貿聯 −7.17%、智邦 −8.09%、緯創 −3.17%），連前兩天的主線散熱、伺服器都回吐。多方氣勢先熄了。</p><p>但先別急著喊轉空。第一‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，台積電今天逆勢守平（+0.21%）、沒跟著殺，指數靠它撐著。第二，法人最新結算（08/06）的籌碼其實沒變——月線還是買在 <b>AI 伺服器 ODM</b>（緯創、鴻海、緯穎），半導體月賣但 5 日仍買回。也就是<b>「價格先轉弱、法人籌碼還沒跟著跑」</b>，比較像獲利了結的回檔，不是籌碼棄船。</p><p>今天資金短暫的避風港是傳產與航運——台塑化 +5.81%、長榮航 +2.66%、金融部分收紅（國泰金/中信金）；前兩天最強的 AI 硬體反而變成提款機。</p><p>這種回檔日反而適合看「誰抗跌」：REL5 還撐在高檔（半導體、電子零組件相對強）＝5 天下來仍跑贏大盤。但要盯的是——法人 08/07 結算出來後會不會跟著轉賣；若跟賣＝回檔升級。這份幫你<b>選股方向＋大盤體檢</b>，不喊買哪支、不給價位。</p></div>
   </div>
 </div>
 </div>
@@ -1203,7 +1203,7 @@ nav{scrollbar-width:thin}
 </div><!-- end wrap -->
 
 <div class="ftr">
-  <span class="disc">本站所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。<br>© 2026 Yoda Research · 獨立研究者，個人觀點與市場資料整理分享</span>
+  <span class="disc">本站所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。<br>© 2026 Yoda Research · 獨立研究者‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，個人觀點與市場資料整理分享</span>
   <span class="disc" style="color:var(--accent);font-weight:700;">Yoda Research</span>
 </div>
 

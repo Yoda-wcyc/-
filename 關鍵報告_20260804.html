@@ -223,7 +223,7 @@ main{max-width:760px;margin:0 auto;padding:86px 26px 90px}
 .nav-game-btn{display:block;max-width:360px;margin:2px auto 26px;padding:12px 16px;background:linear-gradient(135deg,#e53935,#b71c1c);color:#fff;text-decoration:none;text-align:center;border-radius:10px;font-weight:700;letter-spacing:.5px;font-size:calc(14px*var(--scale));animation:game-breathe 1.8s ease-in-out infinite}
 .nav-game-btn:hover{filter:brightness(1.08)}
 .nav-game-btn small{display:block;font-weight:400;opacity:.9;margin-top:3px;font-size:calc(11px*var(--scale))}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -243,7 +243,7 @@ nav{scrollbar-width:thin}
 <body>
 
 <div class="fc">
-  <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專</a>
+  <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專</a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <button class="fb" id="fs-small" onclick="setSize('sm')">小</button>
   <button class="fb on" id="fs-normal" onclick="setSize('md')">中</button>
@@ -515,6 +515,6 @@ function setTheme(th){document.documentElement.setAttribute('data-theme',th);doc
 
 <!-- yoda-masthead：關鍵報告左上角固定商標+頭像(坐在左上光源、不隨捲動) -->
 <div class="yoda-masthead" style="position:fixed;top:16px;left:20px;z-index:80;display:flex;align-items:center;gap:10px;pointer-events:none"><img src="https://yoda-research-next.vercel.app/yoda-research-title-dark.png" alt="Yoda Research" style="height:22px;width:auto;opacity:.92;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))"><img src="https://yoda-research-next.vercel.app/yoda-logo.png" alt="" style="height:34px;width:auto;opacity:.85"></div>
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

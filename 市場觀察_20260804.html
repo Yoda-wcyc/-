@@ -448,7 +448,7 @@ body.light{--dyn-imp:#b45309;--dyn-led:#be185d;--dyn-lag:#6d28d9;--dyn-wk:#0891b
 .dyn-guide .g-use li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
 .dyn-tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-family:var(--fb);font-size:calc(var(--fs)*.46);color:var(--text);opacity:0;transition:opacity .1s;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.4);white-space:nowrap}
 @media(max-width:820px){.dyn-main{flex-direction:column}.dyn-guide{flex:auto}}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style id="mobile-nav-fix">
 @media(max-width:700px){
  body{grid-template-columns:1fr!important;}
@@ -532,7 +532,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
      title="Facebook粉專">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
       <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.49 0-1.955.928-1.955 1.879v2.256h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
-    </svg>粉專
+    <defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
 
   <!-- Yoda Research：金色呼吸 -->
@@ -595,7 +595,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
         <div class="temp-dot temp-pulse" style="border-color:#4da8e0;box-shadow:0 0 10px rgba(77,168,224,.6);"></div>
       </div>
     </div>
-    <div class="temp-note">▸ ▸ 8/3 道瓊創高、Amazon 破$3兆、NVDA/Meta 大漲、油價因伊朗重啟談判跌至7個月低；但漲勢集中權值，動能因子週線仍在 unwind，故未給更高</div>
+    <div class="temp-note">▸ ▸ 8/3 道瓊創高、Amazon 破$3兆、NVDA/Meta 大漲、油價因伊朗重啟談判跌至7個月低；但漲勢集中權值‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，動能因子週線仍在 unwind，故未給更高</div>
   </div>
 
   <div class="temp-bar-wrap">
@@ -616,7 +616,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
         <div class="temp-dot temp-pulse" style="border-color:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.6);"></div>
       </div>
     </div>
-    <div class="temp-note">▸ ▸ VIX 15.87、VX 正價差皆平靜；選擇權 P/C 0.52 偏低＝散戶偏貪，是回檔種子、不是崩盤訊號</div>
+    <div class="temp-note">▸ ▸ VIX 15.87、VX 正價差皆平靜；選擇權 P/C 0.52 偏低＝散戶偏貪‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是回檔種子、不是崩盤訊號</div>
   </div>
 
   <div class="temp-bar-wrap">
@@ -658,7 +658,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
         <div class="temp-dot temp-pulse" style="border-color:#a855f7;box-shadow:0 0 10px rgba(168,85,247,.6);"></div>
       </div>
     </div>
-    <div class="temp-note">▸ ▸ SP50 64 健康、NQ50 僅 49.5；標普較廣、那斯達克靠 Mag-7 撐，50MA% 背離；風格因子 REL5 普遍落後＝集中</div>
+    <div class="temp-note">▸ ▸ SP50 64 健康、NQ50 僅 49.5；標普較廣、那斯達克靠 Mag-7 撐‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，50MA% 背離；風格因子 REL5 普遍落後＝集中</div>
   </div>
 </div>
 </div><!-- /content-section -->
@@ -681,21 +681,21 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
       <div class="card clk" id="cSit" onclick="tog('dSit','cSit')">
         <div class="c-lbl">資金流判定 <span class="arr">▼</span></div>
         <div class="sit sit-ok" style="margin-bottom:10px;">Risk-On · 油崩助攻(伊朗談判)</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">油價因伊朗重啟談判跌至7個月低＝去通膨順風；信用緊(HY 2.84%)、Fed 寬鬆、2s10s 牛陡，估值有空間。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">油價因伊朗重啟談判跌至7個月低＝去通膨順風；信用緊(HY 2.84%)、Fed 寬鬆、2s10s 牛陡‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，估值有空間。</div>
         <div class="irow-list"><div class="irow"><span class="irow-name">US2Y</span><span class="irow-val ">4.25%</span></div><div class="irow"><span class="irow-name">US10Y</span><span class="irow-val cy">4.68%</span></div><div class="irow"><span class="irow-name">10Y-2Y</span><span class="irow-val cg">+43bp</span></div><div class="irow"><span class="irow-name">SOFR-IORB</span><span class="irow-val cg">+1bp（零壓力）</span></div><div class="irow"><span class="irow-name">Fed 上限</span><span class="irow-val ">3.75%（7/29連五按兵）</span></div><div class="irow"><span class="irow-name">HY_OAS</span><span class="irow-val cg">2.84%（緊/健康）</span></div></div>
       </div>
 
       <div class="card clk" id="cTrg" onclick="tog('dTrg','cTrg')">
         <div class="c-lbl">情緒過熱觸發 <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">正常偏熱 · P/C 偏貪</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">VIX 15.87、VX 正價差、信用緊皆平靜；唯 P/C 0.52 偏低＝散戶偏貪，屬平靜下的尾端風險。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">VIX 15.87、VX 正價差、信用緊皆平靜；唯 P/C 0.52 偏低＝散戶偏貪‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，屬平靜下的尾端風險。</div>
         <div class="irow-list"><div class="irow"><span class="irow-name">VIX</span><span class="irow-val cg">15.87（平靜）</span></div><div class="irow"><span class="irow-name">VXN</span><span class="irow-val ">24.77（VXN常態）</span></div><div class="irow"><span class="irow-name">MOVE</span><span class="irow-val cg">80.48（債波低）</span></div><div class="irow"><span class="irow-name">P/C Ratio</span><span class="irow-val cr">0.52（偏低/偏貪）</span></div><div class="irow"><span class="irow-name">VX1/VX2</span><span class="irow-val cg">17.85 / 19.10（正價差）</span></div><div class="irow"><span class="irow-name">HY_OAS</span><span class="irow-val cg">2.84%（信用緊）</span></div></div>
       </div>
 
       <div class="card clk" id="cRsk" onclick="tog('dRsk','cRsk')">
         <div class="c-lbl">Risk-on / Risk-off <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">Risk-On 但集中 · 動能週線 unwind</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">只用 REL5 看：MAGS +5.75 唯一領先，SPMO/SPHB/SPHQ/SPLV 週線皆落後 SPY＝資金集中 Mag-7、非全面。8/3 mega-cap(Amazon$3兆/NVDA/Meta)撐盤，但動能交易仍在 unwind。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">只用 REL5 看：MAGS +5.75 唯一領先‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SPMO/SPHB/SPHQ/SPLV 週線皆落後 SPY＝資金集中 Mag-7、非全面。8/3 mega-cap(Amazon$3兆/NVDA/Meta)撐盤，但動能交易仍在 unwind。</div>
         <div class="irow-list"><div class="irow"><span class="irow-name">MAGS Mag-7</span><span class="irow-val cg">REL5 +5.75（唯一領先）</span></div><div class="irow"><span class="irow-name">SPMO 動能</span><span class="irow-val cr">REL5 −3.33（週線落後）</span></div><div class="irow"><span class="irow-name">SPHB 高Beta</span><span class="irow-val cr">REL5 −0.93（落後）</span></div><div class="irow"><span class="irow-name">SPHQ 品質</span><span class="irow-val cr">REL5 −2.14</span></div><div class="irow"><span class="irow-name">SPLV 低波</span><span class="irow-val cr">REL5 −3.81（防禦亦落後）</span></div><div class="irow"><span class="irow-name">QQQA 那指動能</span><span class="irow-val cy">REL5 +0.28（持平）</span></div></div>
       </div>
     </div>
@@ -717,11 +717,11 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
       <div class="irow"><span class="irow-name">NAAIM 基金持倉</span><span class="irow-val cy">（沿用，無新讀數）</span></div><div class="irow"><span class="irow-name">投機客淨持倉</span><span class="irow-val cy">（沿用，無新讀數）</span></div><div class="irow"><span class="irow-name">樂活通道 ^NDX</span><span class="irow-val cy">位階偏高（沿用）</span></div><div class="irow"><span class="irow-name">Excess Liquidity</span><span class="irow-val cy">偏緊（沿用）</span></div>
       <div class="lyr-hdr" style="margin-top:10px;">🟡 短期情緒警示（即時行為）</div>
       <div class="irow"><span class="irow-name">VIX / VXN</span><span class="irow-val cg">15.87 / 24.77（平靜）</span></div><div class="irow"><span class="irow-name">MOVE</span><span class="irow-val cg">80.48（債波低）</span></div><div class="irow"><span class="irow-name">P/C Ratio</span><span class="irow-val cr">0.52（偏低＝偏貪）</span></div><div class="irow"><span class="irow-name">VX1 / VX2</span><span class="irow-val cg">17.85 / 19.10（正價差）</span></div><div class="irow"><span class="irow-name">HY_OAS</span><span class="irow-val cg">2.84%（信用緊）</span></div>
-      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;">P/C 0.52 偏低是本日情緒暗釘：避險買盤偏少、市場偏貪。但 VIX/信用/波動結構皆平靜，研判『偏貪』非全面瘋狂，不構成立即反轉。</div>
+      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;">P/C 0.52 偏低是本日情緒暗釘：避險買盤偏少、市場偏貪。但 VIX/信用/波動結構皆平靜‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，研判『偏貪』非全面瘋狂，不構成立即反轉。</div>
     </div>
 
     <div class="det" id="dRsk">
-      <div class="sumbox sumbox-g">偏 Risk-On 但集中：MAGS(Mag-7) REL5 唯一正、其餘因子週線落後；油崩助攻但動能仍 unwind。風格＝權值集中，不是廣度全面。</div>
+      <div class="sumbox sumbox-g">偏 Risk-On 但集中：MAGS(Mag-7) REL5 唯一正、其餘因子週線落後；油崩助攻但動能仍 unwind。風格＝權值集中‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不是廣度全面。</div>
       <div class="det-sub">風格因子驗證</div>
       <table class="tbl">
         <thead><tr><th>ETF</th><th>中文名稱</th><th class="c">Rank</th><th class="c">REL5</th><th class="c">REL20</th><th class="c">REL60</th><th>判讀</th></tr></thead>
@@ -831,7 +831,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
     <div class="rv-title">⚡ 板塊強弱對位小結：<strong>今天：mega-cap(Amazon/NVDA/Meta)撐盤、軟體 REL5 相對強、半導體與動能因子週線仍 unwind（觀察）</strong></div>
     <div class="rv-snapshot">軟體 IGV(REL5 +8.19)、雲 SKYY(+9.60)相對強；半導體 SOXX(REL5 −6.20)、SMH(−5.34)相對弱；風格因子 SPMO/SPHB REL5 亦落後＝動能 unwind。</div>
     <div class="rv-divider"></div>
-    <div class="rv-txt">只用 REL5/REL20 描述：軟體/雲 REL5 明顯正、半導體 REL5 負、風格動能因子 REL5 也負——今天的相對強在「軟體＋權值 mega-cap」，弱在「半導體＋廣義動能」。8/3 新聞：動能交易「深度 unwind 後科技找到支撐」、NVDA/Meta 反彈。是否為資金換手，需看 REL5/20 兩週動態(今天只是快照)，不蓋成撤退。長期(REL60/120)半導體與科技仍強，不拿來判當前流向。</div>
+    <div class="rv-txt">只用 REL5/REL20 描述：軟體/雲 REL5 明顯正、半導體 REL5 負、風格動能因子 REL5 也負——今天的相對強在「軟體＋權值 mega-cap」，弱在「半導體＋廣義動能」。8/3 新聞：動能交易「深度 unwind 後科技找到支撐」、NVDA/Meta 反彈。是否為資金換手‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，需看 REL5/20 兩週動態(今天只是快照)，不蓋成撤退。長期(REL60/120)半導體與科技仍強，不拿來判當前流向。</div>
   </div>
 </div>
 </div><!-- /content-section -->
@@ -899,7 +899,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
     </div>
   </div>
 
-  <div class="breadth-verdict">標普廣度健康(SP50 64)、那斯達克底層窄(NQ50 49.5)＝50MA% 背離；配上風格因子 REL5 普遍落後(只有 MAGS 正)＝這是 mega-cap 集中的窄多頭，非廣度全面。</div>
+  <div class="breadth-verdict">標普廣度健康(SP50 64)、那斯達克底層窄(NQ50 49.5)＝50MA% 背離；配上風格因子 REL5 普遍落後(只有 MAGS 正)＝這是 mega-cap 集中的窄多頭‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，非廣度全面。</div>
 </div>
 </div><!-- /content-section -->
 <!-- /市場廣度 -->
@@ -939,7 +939,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
     </div>
     <div class="g-mech yel" style="margin-bottom:0">
       <div class="g-mech-title">Max Pain 重力場機制</div>
-      <div class="g-mech-txt">660–700 厚 put 牆是強地板：VIX 15.87＋正價差＋信用緊＝無系統風險，回檔由 put 牆承接。</div>
+      <div class="g-mech-txt">660–700 厚 put 牆是強地板：VIX 15.87＋正價差＋信用緊＝無系統風險‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，回檔由 put 牆承接。</div>
     </div>
   </div>
 </div>
@@ -977,21 +977,21 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
 </div>
   <div class="syn">
     <div class="syn-title">完整研判｜2026/08/04（8/3 Close）｜1.0</div>
-    <div style="font-family:var(--fb);font-size:calc(var(--fs)*1.15);font-weight:800;color:var(--accent);letter-spacing:.12em;margin-bottom:18px;margin-top:-8px;">油崩(伊朗談判)＋mega-cap撐盤：道瓊創高、Amazon破$3兆，但動能因子週線仍在 unwind、廣度偏窄</div>
+    <div style="font-family:var(--fb);font-size:calc(var(--fs)*1.15);font-weight:800;color:var(--accent);letter-spacing:.12em;margin-bottom:18px;margin-top:-8px;">油崩(伊朗談判)＋mega-cap撐盤：道瓊創高、Amazon破$3兆‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但動能因子週線仍在 unwind、廣度偏窄</div>
 
     <div class="syn-blk">
       <div class="syn-h">一、核心要點</div>
-      <div class="syn-txt"><li>8/3：道瓊創高、Amazon 破$3兆、NVDA/Meta 大漲；油因伊朗重啟談判跌至7個月低＝去通膨順風。</li><li>但漲勢集中 mega-cap：MAGS REL5 +5.75 唯一領先，SPMO/SPHB/SPLV 週線皆落後＝動能因子仍在 unwind、非全面 Risk-On。</li><li>廣度窄：NQ50 僅 49.5(那指靠 Mag-7 撐)、SP50 64 較廣。</li><li>板塊(REL5)：軟體/雲相對強、半導體相對弱；是否換手需看兩週動態，不蓋成撤退。</li><li>QQQ 700 分水嶺：下方 660–700 厚 put 牆撐；情緒暗釘 P/C 0.52 偏貪，但 VIX/信用平靜＝無系統風險。</li></div>
+      <div class="syn-txt"><li>8/3：道瓊創高、Amazon 破$3兆、NVDA/Meta 大漲；油因伊朗重啟談判跌至7個月低＝去通膨順風。</li><li>但漲勢集中 mega-cap：MAGS REL5 +5.75 唯一領先‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SPMO/SPHB/SPLV 週線皆落後＝動能因子仍在 unwind、非全面 Risk-On。</li><li>廣度窄：NQ50 僅 49.5(那指靠 Mag-7 撐)、SP50 64 較廣。</li><li>板塊(REL5)：軟體/雲相對強、半導體相對弱；是否換手需看兩週動態‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不蓋成撤退。</li><li>QQQ 700 分水嶺：下方 660–700 厚 put 牆撐；情緒暗釘 P/C 0.52 偏貪‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但 VIX/信用平靜＝無系統風險。</li></div>
     </div>
 
     <div class="syn-blk">
       <div class="syn-h">二、大盤驅動力分解｜MAGS × 廣度 × 主線聚焦</div>
-      <div class="syn-txt">MAGS(Mag-7) REL5 +5.75 是唯一 REL5 正的風格因子，Amazon 破$3兆、NVDA/Meta 領漲＝這波由權值集中驅動。QQQ +1.76 > RSP +0.98 亦印證集中度高於廣度。</div>
+      <div class="syn-txt">MAGS(Mag-7) REL5 +5.75 是唯一 REL5 正的風格因子‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Amazon 破$3兆、NVDA/Meta 領漲＝這波由權值集中驅動。QQQ +1.76 > RSP +0.98 亦印證集中度高於廣度。</div>
     </div>
 
     <div class="syn-blk">
       <div class="syn-h">三、市場結構快照｜廣度拉鋸動態分析</div>
-      <div class="syn-txt">用 REL5 看結構：只有 MAGS 正，SPMO −3.33/SPHB −0.93/SPHQ −2.14/SPLV −3.81 全落後 SPY＝動能與各風格因子仍在 unwind；廣度 NQ50 49.5 窄、SP50 64 較廣。結論＝mega-cap 撐的「窄多頭」，不是廣度全面擴散。要看到 SPMO/SPHB REL5 翻正、NQ50 站回 50+ 才算廣度修復。</div>
+      <div class="syn-txt">用 REL5 看結構：只有 MAGS 正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SPMO −3.33/SPHB −0.93/SPHQ −2.14/SPLV −3.81 全落後 SPY＝動能與各風格因子仍在 unwind；廣度 NQ50 49.5 窄、SP50 64 較廣。結論＝mega-cap 撐的「窄多頭」，不是廣度全面擴散。要看到 SPMO/SPHB REL5 翻正、NQ50 站回 50+ 才算廣度修復。</div>
     </div>
 
     <div class="syn-blk">
@@ -1017,7 +1017,7 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
 
       <div style="background:rgba(0,200,240,.04);border:1px solid rgba(0,200,240,.2);border-radius:3px;padding:14px 16px;margin-top:16px;">
         <div style="font-size:calc(var(--fs)*.77);letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">總結</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">這是 mega-cap 撐的窄多頭：跟權值與軟體的相對強，別追週線仍 unwind 的廣義動能/半導體。守 QQQ 700 就是多方；跌破讓 680/660 put 牆去接。轉空看「QQQ 破 700＋mega-cap 熄火而廣度未接」。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">這是 mega-cap 撐的窄多頭：跟權值與軟體的相對強‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，別追週線仍 unwind 的廣義動能/半導體。守 QQQ 700 就是多方；跌破讓 680/660 put 牆去接。轉空看「QQQ 破 700＋mega-cap 熄火而廣度未接」。</div>
       </div>
     </div>
   </div>
@@ -1029,10 +1029,10 @@ body.light .qlab{filter:brightness(.62) saturate(1.35)}
 
 <!-- 頁尾 -->
 <div class="ftr">
-  <div class="disc">本報告僅供研究參考，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
+  <div class="disc">本報告僅供研究參考‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
   <div class="brand">Yoda Research｜Market Watch 1.0</div>
 </div>
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </div><!-- /main -->
 
 <script>

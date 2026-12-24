@@ -399,7 +399,7 @@ th.sortable::after{content:"⇅";position:absolute;right:4px;top:50%;transform:t
 th.sortable.asc::after{content:"▲";opacity:1;color:var(--accent);}
 th.sortable.desc::after{content:"▼";opacity:1;color:var(--accent);}
 
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
   <!-- ══ Copy Protection ══ -->
   <style>
     * { -webkit-user-select:none; -moz-user-select:none;
@@ -570,7 +570,7 @@ nav{scrollbar-width:thin}
 </head>
 <body>
 <div id="report-root">
-<div class="fc"><a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專</a><a href="https://yoda-wcyc.github.io/-/" style="display:flex;align-items:center;padding:3px 10px;font-family:var(--fm);font-size:11px;color:var(--dim);text-decoration:none;border-right:1px solid var(--border);letter-spacing:.05em;white-space:nowrap;" title="回首頁">⌂ 首頁</a>
+<div class="fc"><a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專</a><a href="https://yoda-wcyc.github.io/-/" style="display:flex;align-items:center;padding:3px 10px;font-family:var(--fm);font-size:11px;color:var(--dim);text-decoration:none;border-right:1px solid var(--border);letter-spacing:.05em;white-space:nowrap;" title="回首頁">⌂ 首頁</a>
   <button class="fb" id="fs-small" onclick="setFS('small')">小</button>
   <button class="fb on" id="fs-normal" onclick="setFS('normal')">中</button>
   <button class="fb" id="fs-large" onclick="setFS('large')">大</button>
@@ -584,7 +584,7 @@ nav{scrollbar-width:thin}
     <div class="hdr-title">Yoda <span>美股分析</span><span style="font-size:calc(var(--fs)*1.1);font-weight:400;color:var(--dim);letter-spacing:.05em;margin-left:16px;vertical-align:middle;">2026-07-11</span></div>
   </div>
   <div class="hdr-r">
-    <div class="hdr-meta">52週新高 213 支｜新低 154 支｜A級 19 支｜B級 73 支｜均WA 144.9｜三圈未開燈，法說前觀望</div>
+    <div class="hdr-meta">52週新高 213 支｜新低 154 支｜A級 19 支｜B級 73 支｜均WA 144.9｜三圈未開燈‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，法說前觀望</div>
   </div>
 </div>
 
@@ -598,12 +598,12 @@ nav{scrollbar-width:thin}
   <div class="rv-txt">
 
 <div class="rv-row"><span class="lbl">廣度修復</span><span class="val">52週新高 <strong>213</strong> 支 / 新低 <strong>154</strong> 支，高低比 <strong>1.38x</strong>（07/08=0.41x → 07/10=1.12x → 07/11=<b class="cg">1.38x</b>）。三週修復趨勢確立，但 A 級僅 <b class="cr">19</b> 支（脈衝排除 3 支後），CSV 廣度 REL5>5% 僅 7.6%（37/484），廣度仍極度收窄。</span></div>
-<div class="rv-row"><span class="lbl">大型股動能</span><span class="val">CSV 07/05：NVDA <span class="cg">+6.9%</span>、AMD <span class="cg">+6.4%</span>、AVGO <span class="cg">+9.6%</span>、META <span class="cg">+13.4%</span>、ANET <span class="cg">+15.5%</span>——科技大型股週動能全面翻正，但 xlsx 07/11 仍<b class="cr">全數未進 52W high</b>。「漲幅已有，底部認定未到」——需 REL5 持續兩週 > 5% 且進入 52W high 才算確認回升。</span></div>
-<div class="rv-row"><span class="lbl">三圈全空</span><span class="val">Circle 1/2/3 共 48 支，<b class="cr">0 支進入 52W high</b>，連續第四週全滅。三圈全空的歷史意義：AI 硬體主鏈的機構買盤尚未回流，目前的大型股漲幅可能仍屬超賣反彈而非新一輪全窗強勢。<b>ANET</b>（C2，REL5 +15.5%）是動能最強的候選入 high 訊號，7/16 ASML 法說後有可能率先確認。</span></div>
-<div class="rv-row"><span class="lbl">★最高確信</span><span class="val">A 級 19 支均 WA 144.9，啟動板塊（N≥2）4 個：生技 / 工業 / 醫療人力 / 消費零售——無三圈成分，與 AI 硬體主軸脫鉤。最高確信清單 0 支（無板塊×A級交集且 N≥2）。本期品質弱，不建議追高。</span></div>
+<div class="rv-row"><span class="lbl">大型股動能</span><span class="val">CSV 07/05：NVDA <span class="cg">+6.9%</span>、AMD <span class="cg">+6.4%</span>、AVGO <span class="cg">+9.6%</span>、META <span class="cg">+13.4%</span>、ANET <span class="cg">+15.5%</span>——科技大型股週動能全面翻正，但 xlsx 07/11 仍<b class="cr">全數未進 52W high</b>。「漲幅已有‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，底部認定未到」——需 REL5 持續兩週 > 5% 且進入 52W high 才算確認回升。</span></div>
+<div class="rv-row"><span class="lbl">三圈全空</span><span class="val">Circle 1/2/3 共 48 支，<b class="cr">0 支進入 52W high</b>，連續第四週全滅。三圈全空的歷史意義：AI 硬體主鏈的機構買盤尚未回流‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，目前的大型股漲幅可能仍屬超賣反彈而非新一輪全窗強勢。<b>ANET</b>（C2，REL5 +15.5%）是動能最強的候選入 high 訊號‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，7/16 ASML 法說後有可能率先確認。</span></div>
+<div class="rv-row"><span class="lbl">★最高確信</span><span class="val">A 級 19 支均 WA 144.9，啟動板塊（N≥2）4 個：生技 / 工業 / 醫療人力 / 消費零售——無三圈成分‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，與 AI 硬體主軸脫鉤。最高確信清單 0 支（無板塊×A級交集且 N≥2）。本期品質弱，不建議追高。</span></div>
 <div class="rv-row"><span class="lbl">關鍵驗證</span><span class="val">7/16 ASML 法說（AI 設備需求能見度）、台積電法說（N2/CoWoS 展望）為下一輪 AI 硬體信號流能否重啟的關鍵裁決點。若法說正面 → AMAT/KLAC/ASML 可能率先進 52W high → 三圈 C3 首燈 → 正式確認底部翻轉。</span></div>
 <div class="rv-sub">操作含意</div>
-<div class="rv-row"><span class="lbl">策略</span><span class="val">高低比持續修復但三圈全空，屬「漲但未確認」階段。法說前觀望，不追科技大型股反彈；生技（N=2，WA廣）是本期唯一有機構動能的啟動板塊，可小倉關注龍頭。7/16 法說後視三圈是否開燈決定是否轉積極。</span></div>
+<div class="rv-row"><span class="lbl">策略</span><span class="val">高低比持續修復但三圈全空‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，屬「漲但未確認」階段。法說前觀望，不追科技大型股反彈；生技（N=2，WA廣）是本期唯一有機構動能的啟動板塊，可小倉關注龍頭。7/16 法說後視三圈是否開燈決定是否轉積極。</span></div>
 
 </div>
 </div>
@@ -1024,9 +1024,9 @@ nav{scrollbar-width:thin}
 <!-- ═══ 板塊輪漲 ═══ -->
 <div class="sec">
 <div class="sec-lbl">板塊輪漲觀察<span class="sub">啟動/主升期板塊</span></div>
-<div style="background:var(--surface);border:1px solid var(--border);padding:8px 14px;margin-bottom:4px;font-size:calc(var(--fs)*.82);color:var(--dim);">啟動板塊（N≥2）共 <b class="cg">4 個</b>（生技/工業/醫療人力/消費零售），均無三圈成分，與 AI 硬體主軸脫鉤。N=1 板塊不計廣度。最高確信清單 0 支。</div>
+<div style="background:var(--surface);border:1px solid var(--border);padding:8px 14px;margin-bottom:4px;font-size:calc(var(--fs)*.82);color:var(--dim);">啟動板塊（N≥2）共 <b class="cg">4 個</b>（生技/工業/醫療人力/消費零售），均無三圈成分‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，與 AI 硬體主軸脫鉤。N=1 板塊不計廣度。最高確信清單 0 支。</div>
 <div class="cat-card" data-group="launch" style="border-left:3px solid #00c896;"><div class="cat-hdr" onclick="togCat(this)"><div class="cat-hdr-main">5日贏大盤5%以上·廣度>20% 雲端儲存</div><div class="cat-hdr-meta"><span style="color:#00c896">評分 70.1</span>｜均REL5 <span class="cg">+12.7%</span>｜廣度 100%｜N=1 N=1<span class="cat-tri breathing">▼</span></div></div><div class="cat-det"><table class="det-tbl"><thead><tr><th>Ticker</th><th class="r">5D%</th><th class="r">1M%</th><th class="r">WA</th></tr></thead><tbody><tr><td>BLZE</td><td class="r"><span class="cg">+12.7%</span></td><td class="r"><span class="cg">+137.8%</span></td><td class="r">123</td></tr>
-<div class="yr-s6note" style="max-width:1100px;margin:6px auto;font-size:12px;line-height:1.8;color:#8a8f98">本期族群分類採用舊門檻（含廣度條件），且可能經歷史覆蓋調整；與 2026-08-11 起的分類尺不同，跨期對照請以各期字面條件為準。</div>
+<div class="yr-s6note" style="max-width:1100px;margin:6px auto;font-size:12px;line-height:1.8;color:#8a8f98">本期族群分類採用舊門檻（含廣度條件），且可能經歷史覆蓋調整；與 2026-08-11 起的分類尺不同‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，跨期對照請以各期字面條件為準。</div>
 </tbody></table></div></div>
 <div class="cat-card" data-group="launch" style="border-left:3px solid #00c896;"><div class="cat-hdr" onclick="togCat(this)"><div class="cat-hdr-main">5日贏大盤5%以上·廣度>20% 生技儀器</div><div class="cat-hdr-meta"><span style="color:#00c896">評分 65.4</span>｜均REL5 <span class="cg">+9.5%</span>｜廣度 100%｜N=1 N=1<span class="cat-tri breathing">▼</span></div></div><div class="cat-det"><table class="det-tbl"><thead><tr><th>Ticker</th><th class="r">5D%</th><th class="r">1M%</th><th class="r">WA</th></tr></thead><tbody><tr><td>TXG</td><td class="r"><span class="cg">+9.5%</span></td><td class="r"><span class="cg">+46.8%</span></td><td class="r">274</td></tr>
 </tbody></table></div></div>
@@ -1170,7 +1170,7 @@ nav{scrollbar-width:thin}
 </div><!-- end report-root -->
 
 <div class="ftr">
-  <div class="disc">本報告為個股動能篩選研究，非投資建議。數據：Barchart xlsx（07/11）＋ TheMarketMemo CSV（07/05）。</div>
+  <div class="disc">本報告為個股動能篩選研究‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，非投資建議。數據：Barchart xlsx（07/11）＋ TheMarketMemo CSV（07/05）。</div>
   <div class="brand">Yoda × Claude｜個股輪動 v1.1</div>
 </div>
 
@@ -1615,6 +1615,6 @@ function sortTable(th){
   });
 })();
 </script>
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

@@ -235,7 +235,7 @@ main{max-width:720px;margin:0 auto;padding:86px 26px 70px}
 .tts-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border,rgba(255,255,255,.15));border-radius:9999px;padding:3px 10px;font-size:calc(12px*var(--fs-scale,1));color:var(--text3,#a1a1a6);cursor:pointer;transition:border-color .15s,color .15s;font-family:inherit}
 .tts-btn:hover{border-color:var(--gold,#e0a526);color:var(--gold,#e0a526)}
 .reading-body{font-size:calc(15px*var(--fs-scale,1));line-height:1.85;color:var(--text,#f5f5f7);margin-top:14px;white-space:pre-wrap}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -257,7 +257,7 @@ nav{scrollbar-width:thin}
 <!-- 頂部控制列 -->
 <div class="fc">
   <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <button class="fb" id="fs-small" onclick="setSize('sm')">小</button>
@@ -290,7 +290,7 @@ nav{scrollbar-width:thin}
   <!-- 1. 市場天氣 -->
   <div class="weather w-green">
     <div class="weather-light">🟢</div>
-    <div class="weather-text">多空天秤偏多方——廣度站多方、七巨頭創高、破底翻已確認；多頭延續，只是帶頭的不是 AI。</div>
+    <div class="weather-text">多空天秤偏多方——廣度站多方、七巨頭創高、破底翻已確認；多頭延續‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，只是帶頭的不是 AI。</div>
   </div>
 
   <!-- 1.5 今日小遊戲（選用） -->
@@ -301,11 +301,11 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">本週兩件事</span></div>
     <div class="event-card">
       <div class="event-title">① 大盤健康，帶頭的卻不是半導體</div>
-      <div class="event-body">美股創新高的股票遠多於創新低（廣度＝有多少股票在漲），但最強那群幾乎沒有晶片，是軟體、雲、生技在領。錢還在，只是換了地方。</div>
+      <div class="event-body">美股創新高的股票遠多於創新低（廣度＝有多少股票在漲），但最強那群幾乎沒有晶片‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是軟體、雲、生技在領。錢還在，只是換了地方。</div>
     </div>
     <div class="event-card">
       <div class="event-title">② 台美都是「窄的多頭」</div>
-      <div class="event-body">美股靠七巨頭拉車、費半掉隊；台股靠二線伺服器 ODM 與航運、金融接棒。強在輪動，不在指數——這也是它還撐得住的原因。</div>
+      <div class="event-body">美股靠七巨頭拉車、費半掉隊；台股靠二線伺服器 ODM 與航運、金融接棒。強在輪動‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不在指數——這也是它還撐得住的原因。</div>
     </div>
   </div>
 
@@ -319,19 +319,19 @@ nav{scrollbar-width:thin}
       </div>
       <div class="facet-item">
         <span class="facet-label">板塊輪動</span>
-        <span class="facet-text">半導體降溫，資金輪進軟體／雲——這叫 rotation（錢從一個板塊搬到另一個），是健康的換手、不是撤退。</span>
+        <span class="facet-text">半導體降溫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，資金輪進軟體／雲——這叫 rotation（錢從一個板塊搬到另一個），是健康的換手、不是撤退。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">結構廣度</span>
-        <span class="facet-text">美股新高遠多於新低、台股吸籌逾五成，廣度健康；但那斯達克底層偏窄、靠權值撐，是要留意的一點。</span>
+        <span class="facet-text">美股新高遠多於新低、台股吸籌逾五成‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度健康；但那斯達克底層偏窄、靠權值撐，是要留意的一點。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">AI 泡沫</span>
-        <span class="facet-text">AI 泡沫熱度 63／100（警戒區）；巨頭獲利還撐著估值，但別鬆懈——盯 CapEx 的投資報酬缺口能不能收斂。</span>
+        <span class="facet-text">AI 泡沫熱度 63／100（警戒區）；巨頭獲利還撐著估值‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但別鬆懈——盯 CapEx 的投資報酬缺口能不能收斂。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">總經</span>
-        <span class="facet-text">（沿用 8/2）景氣走到晚循環、Fed 兩難；但通膨在降、內需沒熄火，暫時不是壓力來源。</span>
+        <span class="facet-text">（沿用 8/2）景氣走到晚循環、Fed 兩難；但通膨在降、內需沒熄火‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，暫時不是壓力來源。</span>
       </div>
     </div>
   </div>
@@ -341,7 +341,7 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">關鍵價位</span></div>
     <div class="key-level">
       <div class="key-level-num">QQQ 700</div>
-      <div class="key-level-text">多空分界——守住偏多、跌破轉守。完整關鍵價位（那斯達克 20 日均線、費半 12000 觸發）與條件劇本，在付費《關鍵報告》。</div>
+      <div class="key-level-text">多空分界——守住偏多、跌破轉守。完整關鍵價位（那斯達克 20 日均線、費半 12000 觸發）與條件劇本‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，在付費《關鍵報告》。</div>
     </div>
     </div>
   </div>
@@ -368,7 +368,7 @@ nav{scrollbar-width:thin}
   <!-- 結論 -->
   <div class="section reading-section">
     <div class="sec-head"><span class="sec-title">為什麼是多方贏</span></div>
-    <div class="reading-body" id="reading-text">把多方、空方擺上天秤，現在多方那端明顯壓下去：
+    <div class="reading-body" id="reading-text">把多方、空方擺上天秤‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，現在多方那端明顯壓下去：
 ・廣度站多方——創新高的股票遠多於創新低。
 ・錢往美股、七巨頭集中創高，市場胃口還在、沒轉守。
 ・7 月底那批殺融資的低點沒再破，破底翻已確認。
@@ -378,13 +378,13 @@ nav{scrollbar-width:thin}
       <div class="conclusion-box-title">一句判讀</div>
       <div class="conclusion-box-text">多方勝出、多頭延續，但主線正從半導體換到<strong>軟體與非 AI 族群</strong>。想追 AI 硬體的，盤面現在沒給訊號、別硬追；要跟強勢，方向在<strong>生技、消費、能源</strong>。決定還是你自己下。</div>
     </div>
-    <div class="hook-cta" style="margin-top:16px;color:var(--text3);line-height:1.7">📌 完整的關鍵價位（那斯達克 20 日均線、費半 12000 觸發）、條件劇本、可證偽觀察點，和 Yoda 自己的操作 → <a class="hook-link" href="https://yoda-wcyc.github.io/-/關鍵報告_20260804.html" target="_blank" style="color:var(--accent2);font-weight:600;text-decoration:none">付費《關鍵報告》</a></div>
+    <div class="hook-cta" style="margin-top:16px;color:var(--text3);line-height:1.7">📌 完整的關鍵價位（那斯達克 20 日均線、費半 12000 觸發）、條件劇本、可證偽觀察點‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，和 Yoda 自己的操作 → <a class="hook-link" href="https://yoda-wcyc.github.io/-/關鍵報告_20260804.html" target="_blank" style="color:var(--accent2);font-weight:600;text-decoration:none">付費《關鍵報告》</a></div>
   </div>
 
 <!-- 5. 深入閱讀 -->
   <div class="section reports-section">
     <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">深入閱讀</span></div>
-    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
+    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
     <div class="reports-grid">
       <a class="report-card" href="https://yoda-wcyc.github.io/-/市場觀察_20260804.html" target="_blank">
         <div class="report-card-info"><div class="report-card-name">市場觀察</div><div class="report-card-date">2026-08-04</div></div>
@@ -609,6 +609,6 @@ function setTheme(th){
 
 <!-- yoda-logo-sig -->
 <img alt="Yoda" src="https://yoda-research-next.vercel.app/yoda-logo.png" style="position:fixed;right:14px;bottom:12px;height:52px;width:auto;opacity:.5;z-index:9990;pointer-events:none">
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

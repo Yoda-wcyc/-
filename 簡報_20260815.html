@@ -227,7 +227,7 @@ main{max-width:720px;margin:0 auto;padding:86px 26px 70px}
 .tts-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border,rgba(255,255,255,.15));border-radius:9999px;padding:3px 10px;font-size:calc(12px*var(--fs-scale,1));color:var(--text3,#a1a1a6);cursor:pointer;transition:border-color .15s,color .15s;font-family:inherit}
 .tts-btn:hover{border-color:var(--gold,#e0a526);color:var(--gold,#e0a526)}
 .reading-body{font-size:calc(15px*var(--fs-scale,1));line-height:1.85;color:var(--text,#f5f5f7);margin-top:14px;white-space:pre-wrap}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
   <script src="https://yoda-wcyc.github.io/-/yoda-prefs.js"></script>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
@@ -250,7 +250,7 @@ nav{scrollbar-width:thin}
 <!-- 頂部控制列 -->
 <div class="fc">
   <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <button class="fb" id="fs-small" onclick="setSize('sm')">小</button>
@@ -294,11 +294,11 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">本週兩件事</span></div>
     <div class="event-card">
       <div class="event-title">美股：龍頭讓出棒子，錢輪去落後的地方</div>
-      <div class="event-body">軟體、雲端這些帶頭的族群小幅回檔一天，沒爆量、沒長黑，像休息不像出貨。錢跑去買落後很久的金銀礦、能源和小型股——金礦近一個月贏大盤 22.6%，全市場最強。指數沒動，底下換了人在漲。</div>
+      <div class="event-body">軟體、雲端這些帶頭的族群小幅回檔一天‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，沒爆量、沒長黑，像休息不像出貨。錢跑去買落後很久的金銀礦、能源和小型股——金礦近一個月贏大盤 22.6%，全市場最強。指數沒動，底下換了人在漲。</div>
     </div>
     <div class="event-card">
       <div class="event-title">台股：指數收黑，但法人回頭低接台積電</div>
-      <div class="event-body">08/13 收黑，跌的（846 檔）是漲的（399 檔）兩倍多。但籌碼相反：三大法人五天回補台積電 3.4 億，0050、台灣 50 正 2 由賣轉買。錢沒離場，是換棒——記憶體五天被掃進 4.9 億。</div>
+      <div class="event-body">08/13 收黑‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，跌的（846 檔）是漲的（399 檔）兩倍多。但籌碼相反：三大法人五天回補台積電 3.4 億，0050、台灣 50 正 2 由賣轉買。錢沒離場，是換棒——記憶體五天被掃進 4.9 億。</div>
     </div>
   </div>
 
@@ -308,11 +308,11 @@ nav{scrollbar-width:thin}
     <div class="facet-list">
       <div class="facet-item">
         <span class="facet-label">強勢股</span>
-        <span class="facet-text">美股 3 個月新高 319 支、新低 152 支；同時站上三個條件的 A 級 33 支，最強是 TEAM、SMCI、MDB。</span>
+        <span class="facet-text">美股 3 個月新高 319 支、新低 152 支；同時站上三個條件的 A 級 33 支‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，最強是 TEAM、SMCI、MDB。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">板塊輪動</span>
-        <span class="facet-text">雙主線＝軟體＋能源。軟體 5 日、1 月、3 月三個時間框全贏大盤，最扎實；能源是煉油與上游一起動。台股則換棒到記憶體。</span>
+        <span class="facet-text">雙主線＝軟體＋能源。軟體 5 日、1 月、3 月三個時間框全贏大盤‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，最扎實；能源是煉油與上游一起動。台股則換棒到記憶體。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">結構廣度</span>
@@ -320,7 +320,7 @@ nav{scrollbar-width:thin}
       </div>
       <div class="facet-item">
         <span class="facet-label">泡沫·總經</span>
-        <span class="facet-text">十年期美債殖利率回到 4.69%、油銅走高，市場在交易「再通膨」。Put/Call 0.31 偏樂觀，但廣度沒背離、VIX 只有 14.3——還沒過熱。</span>
+        <span class="facet-text">十年期美債殖利率回到 4.69%、油銅走高‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，市場在交易「再通膨」。Put/Call 0.31 偏樂觀，但廣度沒背離、VIX 只有 14.3——還沒過熱。</span>
       </div>
     </div>
   </div>
@@ -330,7 +330,7 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">關鍵價位</span></div>
     <div class="key-level">
       <div class="key-level-num">QQQ 700</div>
-      <div class="key-level-text">那斯達克 100 ETF 現價 731。700 是選擇權市場堆最多賣權（Put）的位置，通常有買盤承接，是這波的地板；上方 740–750 買權較厚，短線容易變成天花板。</div>
+      <div class="key-level-text">那斯達克 100 ETF 現價 731。700 是選擇權市場堆最多賣權（Put）的位置‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，通常有買盤承接，是這波的地板；上方 740–750 買權較厚，短線容易變成天花板。</div>
     </div>
     </div>
   </div>
@@ -362,8 +362,8 @@ nav{scrollbar-width:thin}
     <div class="conclusion-box">
       <div class="conclusion-box-title">方向</div>
       <div class="conclusion-box-text" id="reading-text">
-        <p style="margin-bottom:12px">最容易看錯的，是把「指數沒漲」讀成「行情要結束」。實際上漲的家數比前一天更多；領頭的軟體只回檔一天、沒爆量也沒跌破型態——這跟出貨是兩件事。</p>
-        <p style="margin-bottom:12px">錢是往落後的地方去。金銀礦、能源、小型股一起補漲，配上殖利率回升、油銅走高，市場交易的是「再通膨」。台股同一個劇本：權值休息、法人低接台積，錢換棒到記憶體。不是離場，是換人漲。</p>
+        <p style="margin-bottom:12px">最容易看錯的‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是把「指數沒漲」讀成「行情要結束」。實際上漲的家數比前一天更多；領頭的軟體只回檔一天、沒爆量也沒跌破型態——這跟出貨是兩件事。</p>
+        <p style="margin-bottom:12px">錢是往落後的地方去。金銀礦、能源、小型股一起補漲‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，配上殖利率回升、油銅走高，市場交易的是「再通膨」。台股同一個劇本：權值休息、法人低接台積，錢換棒到記憶體。不是離場，是換人漲。</p>
         <p><strong>方向偏多、結構健康，還沒到人人齊漲的末段。</strong>往下盯三件事：軟體會不會爆量跌破均線、小型股與等權會不會由領漲轉落後、QQQ 700 守不守得住。</p>
       </div>
     </div>
@@ -567,6 +567,6 @@ function setTheme(th){
 <!-- yoda-logo-sig -->
 <img alt="Yoda" src="https://yoda-research-next.vercel.app/yoda-logo.png" style="position:fixed;right:14px;bottom:12px;height:52px;width:auto;opacity:.5;z-index:9990;pointer-events:none">
 <!-- 商標浮水印【Yoda Research】由 yoda-install.js 注入 yoda-wm.js(全站共用正本·濃淡/大小改該支即同步) — 見 SKILL-core-render §B-10e -->
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

@@ -411,7 +411,7 @@ nav a:hover{color:var(--text);background:var(--surface2);border-left-color:var(-
 .izy-badge{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:11px 13px}
 .izy-badge-label{font-family:var(--mono);font-size:calc(8.5px * var(--fs-scale));letter-spacing:.02em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
 .izy-badge-text{font-size:calc(11px * var(--fs-scale));color:var(--dim);line-height:1.5}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style id="mobile-nav-fix">
 @media(max-width:700px){
  body{grid-template-columns:1fr!important;}
@@ -478,7 +478,7 @@ nav{scrollbar-width:thin}
      title="Facebook粉專">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
       <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.49 0-1.955.928-1.955 1.879v2.256h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
-    </svg>粉專
+    <defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
 
   <!-- Yoda Research：金色呼吸 -->
@@ -620,7 +620,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cSit" onclick="tog('dSit','cSit')">
         <div class="c-lbl">資金流判定 <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">警戒（BAR1=38）</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">第一道（油價）與第二道（US10Y）防線雙紅，Brent 突破 $100、殖利率站上年高，對股票估值形成雙重壓制。唯流動性（SOFR-IORB）與信用利差（HY）尚正常，暫不構成流動性危機。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">第一道（油價）與第二道（US10Y）防線雙紅‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Brent 突破 $100、殖利率站上年高，對股票估值形成雙重壓制。唯流動性（SOFR-IORB）與信用利差（HY）尚正常，暫不構成流動性危機。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">US10Y</span><span class="irow-val r">4.69%</span></div>
 <div class="irow"><span class="irow-name">US2Y</span><span class="irow-val y">4.35%</span></div>
@@ -633,7 +633,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cTrg" onclick="tog('dTrg','cTrg')">
         <div class="c-lbl">情緒過熱觸發 <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">🔴 過熱警戒（BAR2=72）</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">NAAIM 95.64 單週由 82.95 大幅跳升，機構持倉逼近滿倉，後續推升力道有限。QQQA 近一個月 -13.92%，Nasdaq 精選動能因子已全面退潮。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">NAAIM 95.64 單週由 82.95 大幅跳升‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，機構持倉逼近滿倉，後續推升力道有限。QQQA 近一個月 -13.92%，Nasdaq 精選動能因子已全面退潮。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">NAAIM</span><span class="irow-val r">95.64 🔴</span></div>
 <div class="irow"><span class="irow-name">P/C Ratio</span><span class="irow-val y">0.54</span></div>
@@ -646,7 +646,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cRsk" onclick="tog('dRsk','cRsk')">
         <div class="c-lbl">Risk-on / Risk-off <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">📉 Risk-off（防禦輪動）</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">防禦板塊（XLV、XLU、XLI）今日逆勢上漲，進攻板塊（XLY、XLC、MAGS）集中潰退。等權 RSP（+0.86% vs SPY）逆勢跑贏，但這是「集中式潰退」而非廣度修復。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">防禦板塊（XLV、XLU、XLI）今日逆勢上漲‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，進攻板塊（XLY、XLC、MAGS）集中潰退。等權 RSP（+0.86% vs SPY）逆勢跑贏，但這是「集中式潰退」而非廣度修復。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">MAGS</span><span class="irow-val r">-4.63% 今日</span></div>
 <div class="irow"><span class="irow-name">QQQA</span><span class="irow-val r">-13.92% 近月</span></div>
@@ -665,8 +665,8 @@ nav{scrollbar-width:thin}
         <tbody>
 <tr><td><strong>第一道</strong></td><td>油價（WTI/Brent）</td><td class="c cr">🔴 危機</td><td>Brent 突破 $100，WTI ~$92.52；美伊衝突持續升溫（美軍連續空襲、胡塞攻擊沙烏地油輪），通膨預期全面重啟</td></tr>
 <tr><td><strong>第二道</strong></td><td>US10Y</td><td class="c cr">🔴 危機</td><td>4.69%，站上今年高點（≥4.527% 前高門檻），BAR1 第二道得分 0；油價+殖利率雙殺形成估值壓制最惡劣組合</td></tr>
-<tr><td><strong>第三道</strong></td><td>流動性（SOFR-IORB）</td><td class="c cg">🟢 正常</td><td>SOFR 3.62% vs IORB 3.65%，差值 -0.03bp，貨幣市場極度正常，不是流動性危機</td></tr>
-<tr><td><strong>領先指標</strong></td><td>Excess Liquidity</td><td class="c cy">🟡 留意</td><td>Bloomberg Simon White（7/2）確認轉負惡化方向未變，領先未來 3–6 個月股市壓力（定性追蹤，無新數字）</td></tr>
+<tr><td><strong>第三道</strong></td><td>流動性（SOFR-IORB）</td><td class="c cg">🟢 正常</td><td>SOFR 3.62% vs IORB 3.65%，差值 -0.03bp，貨幣市場極度正常‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不是流動性危機</td></tr>
+<tr><td><strong>領先指標</strong></td><td>Excess Liquidity</td><td class="c cy">🟡 留意</td><td>Bloomberg Simon White（7/2）確認轉負惡化方向未變‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，領先未來 3–6 個月股市壓力（定性追蹤，無新數字）</td></tr>
 </tbody>
       </table>
       <div class="det-sub">利率細項</div>
@@ -681,23 +681,23 @@ nav{scrollbar-width:thin}
     </div>
 
     <div class="det" id="dTrg">
-      <div class="sumbox sumbox-r">NAAIM 95.64（7/15）單週由 82.95 跳升，觸發過熱閾值（≥95）。QQQA 近一個月 -13.92% 動能全面退潮。VX1/VX2 正價差極窄（+0.71）。</div>
+      <div class="sumbox sumbox-r">NAAIM 95.64（7/15）單週由 82.95 跳升‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，觸發過熱閾值（≥95）。QQQA 近一個月 -13.92% 動能全面退潮。VX1/VX2 正價差極窄（+0.71）。</div>
       <div class="lyr-hdr">🔴 結構情緒警示（中長期）</div>
       
 <div class="sig-row" style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:calc(var(--fs)*.85);">
   <span style="min-width:120px;font-family:var(--fm);color:var(--yellow)">NAAIM 95.64</span>
   <span style="color:var(--red)">🔴 觸發（≥95）</span>
-  <span style="color:var(--dim)">機構持倉接近滿倉，後續推升力道有限；前週 82.95 → 本週 95.64，單週大幅跳升</span>
+  <span style="color:var(--dim)">機構持倉接近滿倉‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，後續推升力道有限；前週 82.95 → 本週 95.64，單週大幅跳升</span>
 </div>
 <div class="sig-row" style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:calc(var(--fs)*.85);">
   <span style="min-width:120px;font-family:var(--fm);color:var(--yellow)">Excess Liquidity</span>
   <span style="color:var(--yellow)">🟡 留意</span>
-  <span style="color:var(--dim)">轉負惡化持續（Simon White 7/2 確認），領先 3–6 個月壓力，無新方向性轉變</span>
+  <span style="color:var(--dim)">轉負惡化持續（Simon White 7/2 確認），領先 3–6 個月壓力‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，無新方向性轉變</span>
 </div>
 <div class="sig-row" style="display:flex;gap:10px;padding:6px 0;font-size:calc(var(--fs)*.85);">
   <span style="min-width:120px;font-family:var(--fm);color:var(--yellow)">投機客淨持倉</span>
   <span style="color:var(--green)">📈 大幅回補</span>
-  <span style="color:var(--dim)">截至 6/30：淨空由 -22 萬合約壓縮至 -3.7 萬，空單回補燃料已大量消耗，軋空動能顯著減弱</span>
+  <span style="color:var(--dim)">截至 6/30：淨空由 -22 萬合約壓縮至 -3.7 萬‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，空單回補燃料已大量消耗，軋空動能顯著減弱</span>
 </div>
 
       <div class="lyr-hdr" style="margin-top:10px;">🟡 短期情緒警示（即時行為）</div>
@@ -723,7 +723,7 @@ nav{scrollbar-width:thin}
   <span style="color:var(--dim)">大跌中避險需求增加有限，部分資金仍押 Call 反彈，尚未出現「恐慌清場」</span>
 </div>
 
-      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;">NAAIM 單週跳升至 95.64 是過熱訊號，但 P/C Ratio 0.54 與 VIX 18.70 未達恐慌水位，顯示這是「持倉過滿但市場未恐慌」的混合格局——距反向恐慌型低點仍有距離。MOVE 80.07 債券波動率中性，信用市場（HY 2.68%）尚未蔓延。</div>
+      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;">NAAIM 單週跳升至 95.64 是過熱訊號‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但 P/C Ratio 0.54 與 VIX 18.70 未達恐慌水位，顯示這是「持倉過滿但市場未恐慌」的混合格局——距反向恐慌型低點仍有距離。MOVE 80.07 債券波動率中性，信用市場（HY 2.68%）尚未蔓延。</div>
     </div>
 
     <div class="det" id="dRsk">
@@ -746,17 +746,17 @@ nav{scrollbar-width:thin}
 <tr><td>RSP</td><td>S&P 500 等權</td><td class="c">62</td><td class="c cg">+1.71%</td><td class="c cg">+0.06%</td><td class="c cg">+1.84%</td><td>短線 S+：今日相對 SPY +0.86%，但近月幾乎持平，廣度修復有限</td></tr>
 <tr><td>IWM</td><td>小型股 Russell 2000</td><td class="c">53</td><td class="c cg">+0.96%</td><td class="c cr">-2.22%</td><td class="c cg">+2.92%</td><td>短線正 / 中線負 / 長線弱正：三層 S+/M-/L- 框架確認</td></tr>
 <tr><td>MDY</td><td>中型股</td><td class="c">52</td><td class="c cg">+1.98%</td><td class="c cr">-1.13%</td><td class="c cg">+0.80%</td><td>短線最強（+1.98%），中線仍負，廣度改善尚未確立</td></tr>
-<tr><td>MAGS</td><td>Mag-7 ETF</td><td class="c">38</td><td class="c cr">-6.19%</td><td class="c cg">+0.20%</td><td class="c cr">-1.70%</td><td>🔴 七巨頭近一週 -6.19%，系統性退燒，Alphabet/Tesla 財報衝擊延伸</td></tr>
+<tr><td>MAGS</td><td>Mag-7 ETF</td><td class="c">38</td><td class="c cr">-6.19%</td><td class="c cg">+0.20%</td><td class="c cr">-1.70%</td><td>🔴 七巨頭近一週 -6.19%，系統性退燒‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Alphabet/Tesla 財報衝擊延伸</td></tr>
 </tbody>
       </table>
       <div class="det-sub">宏觀背景事件（今日關注）</div>
       <table class="tbl">
         <thead><tr><th>事件</th><th class="c">影響層級</th><th>說明</th></tr></thead>
         <tbody>
-<tr><td>美伊衝突升溫・Brent $100</td><td class="c cy">⭐⭐⭐ 一級</td><td>美軍連續空襲伊朗，胡塞武裝攻擊沙烏地油輪，Brent 突破 $100；通膨預期重啟，第一道防線失守</td></tr>
+<tr><td>美伊衝突升溫・Brent $100</td><td class="c cy">⭐⭐⭐ 一級</td><td>美軍連續空襲伊朗‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，胡塞武裝攻擊沙烏地油輪，Brent 突破 $100；通膨預期重啟，第一道防線失守</td></tr>
 <tr><td>Alphabet Q2 財報 -7%</td><td class="c cy">⭐⭐⭐ 一級</td><td>AI 資本支出上調至 $195–205B，市場重新質疑「AI 投資回報率」，Mag-7 連鎖賣壓觸發</td></tr>
 <tr><td>Tesla Q2 財報 -14%</td><td class="c cy">⭐⭐ 二級</td><td>利潤下滑雖伴隨強勁交付量，股價仍大跌；科技/消費股賣壓加劇</td></tr>
-<tr><td>FOMC（7/29–30）</td><td class="c cr">⭐⭐⭐ 一級</td><td>Warsh 主持，油價 $100 背景下鷹派傾向可能強化；若措辭偏鷹 → US10Y 進一步走高 → 空方邏輯深化</td></tr>
+<tr><td>FOMC（7/29–30）</td><td class="c cr">⭐⭐⭐ 一級</td><td>Warsh 主持‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，油價 $100 背景下鷹派傾向可能強化；若措辭偏鷹 → US10Y 進一步走高 → 空方邏輯深化</td></tr>
 <tr><td>非農 NFP（8/1）</td><td class="c cy">⭐⭐ 二級</td><td>勞動市場強弱決定 Fed 彈性空間</td></tr>
 </tbody>
       </table>
@@ -789,7 +789,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-4.46" data-r20="7.46" data-r60="27.36"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">網路安全主線。近三個月 +27.36% 長線結構居 Industry 榜首；近一週 -4.46% 隨科技整體賣壓降溫，但長線未破。🔥 順勢持有，等短線回落確認再評估。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">網路安全主線。近三個月 +27.36% 長線結構居 Industry 榜首；近一週 -4.46% 隨科技整體賣壓降溫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但長線未破。🔥 順勢持有，等短線回落確認再評估。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-g" style="margin-right:5px;">🔥續強</span>CIBR</span>
@@ -798,7 +798,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-3.57" data-r20="4.00" data-r60="26.91"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">網路安全雙主線之一。近三個月 +26.91%，中線 +4.00% 仍正，短線 -3.57% 隨市回調但結構未破。🔥 與 HACK 形成雙確認。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">網路安全雙主線之一。近三個月 +26.91%，中線 +4.00% 仍正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，短線 -3.57% 隨市回調但結構未破。🔥 與 HACK 形成雙確認。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-g" style="margin-right:5px;">🔥事件驅動</span>XOP</span>
@@ -807,7 +807,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="8.75" data-r20="14.11" data-r60="-1.39"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">能源開採最強子板塊。近一個月 +14.11% 爆發力驚人，事件驅動型（美伊衝突）。近三個月 -1.39% 長線尚未確立趨勢。注意：油價若外交緩和則動能快速衰退。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">能源開採最強子板塊。近一個月 +14.11% 爆發力驚人‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，事件驅動型（美伊衝突）。近三個月 -1.39% 長線尚未確立趨勢。注意：油價若外交緩和則動能快速衰退。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-g" style="margin-right:5px;">🔥防禦強勢</span>XPH</span>
@@ -816,7 +816,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="2.98" data-r20="5.59" data-r60="15.70"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">製藥板塊，三欄全正（+2.98%/+5.59%/+15.70%），今日逆勢 +0.65%。防禦輪動最強子板塊之一。走強為風險偏好降溫訊號，非多方觸發。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">製藥板塊‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，三欄全正（+2.98%/+5.59%/+15.70%），今日逆勢 +0.65%。防禦輪動最強子板塊之一。走強為風險偏好降溫訊號，非多方觸發。</div>
 </div>
 
     </div>
@@ -831,7 +831,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="2.97" data-r20="0.19" data-r60="6.46"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">航空航天與國防，今日 +3.08%（相對 SPY +4.31%），美伊衝突直接催化國防預算預期。短線翻強，中線剛從零翻正，等待 REL20 確認加速。👀 分步建倉，REL20 翻正前輕倉。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">航空航天與國防‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，今日 +3.08%（相對 SPY +4.31%），美伊衝突直接催化國防預算預期。短線翻強，中線剛從零翻正，等待 REL20 確認加速。👀 分步建倉，REL20 翻正前輕倉。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-y" style="margin-right:5px;">👀轉強</span>KIE</span>
@@ -840,7 +840,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="3.23" data-r20="4.43" data-r60="4.35"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">保險 ETF，三欄全正，金融板塊中最穩健的子板塊。利率走升環境下保險公司受益。中線 +4.43% 已確認，可視為金融板塊的精選配置。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">保險 ETF，三欄全正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，金融板塊中最穩健的子板塊。利率走升環境下保險公司受益。中線 +4.43% 已確認，可視為金融板塊的精選配置。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-y" style="margin-right:5px;">👀事件</span>SHLD</span>
@@ -849,7 +849,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="6.34" data-r20="5.90" data-r60="-10.22"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">防禦工業 ETF，今日 +3.33%，近一週 +6.34%、近一個月 +5.90%，短中線快速飆升。長線 -10.22% 顯示本次為事件驅動型轉強，非長線趨勢恢復。注意油價/衝突事件消退風險。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">防禦工業 ETF，今日 +3.33%，近一週 +6.34%、近一個月 +5.90%，短中線快速飆升。長線 -10.22% 顯示本次為事件驅動型轉強‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，非長線趨勢恢復。注意油價/衝突事件消退風險。</div>
 </div>
 
     </div>
@@ -873,7 +873,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-5.08" data-r20="0.41" data-r60="-1.25"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">軟體 ETF，近一週 -5.08% 被 GOOGL/capex 疑慮波及，中線剛剛轉正但岌岌可危，長線微負。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">軟體 ETF，近一週 -5.08% 被 GOOGL/capex 疑慮波及‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，中線剛剛轉正但岌岌可危，長線微負。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-r" style="margin-right:5px;">轉弱</span>QQQA</span>
@@ -882,7 +882,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-2.24" data-r20="-13.92" data-r60="8.29"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">Nasdaq 動能因子，近一個月 -13.92% 是本表最弱的風格因子讀數。第三層動能風格因子全面退潮確認，第四層板塊選股應切換至非動能主線。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">Nasdaq 動能因子‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，近一個月 -13.92% 是本表最弱的風格因子讀數。第三層動能風格因子全面退潮確認，第四層板塊選股應切換至非動能主線。</div>
 </div>
 
     </div>
@@ -897,7 +897,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-4.84" data-r20="-6.16" data-r60="-10.77"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">非核心消費，今日 -4.61%（Tesla -14% 主因），三欄全負，長線 -10.77%。最弱進攻板塊，避免配置。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">非核心消費‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，今日 -4.61%（Tesla -14% 主因），三欄全負，長線 -10.77%。最弱進攻板塊，避免配置。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-r" style="margin-right:5px;">❌弱勢</span>XLC</span>
@@ -906,7 +906,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-4.85" data-r20="-1.76" data-r60="-12.68"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">通訊服務，Alphabet -7% 重創。三欄全負，長線 -12.68% 是大板塊中最弱。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">通訊服務‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Alphabet -7% 重創。三欄全負，長線 -12.68% 是大板塊中最弱。</div>
 </div>
 <div class="sc-item" onclick="this.nextElementSibling.classList.toggle('open');this.classList.toggle('open')">
   <span class="sc-tk"><span class="tag tag-r" style="margin-right:5px;">❌弱勢</span>REMX</span>
@@ -924,7 +924,7 @@ nav{scrollbar-width:thin}
 <div class="sc-det">
   <div class="mini-chart-wrap"><div class="mini-chart-legend"><span><span class="dot-r"></span>短線</span><span><span class="dot-y"></span>中線</span><span><span class="dot-b"></span>長線</span></div>
   <canvas class="mini-chart-canvas" data-r5="-1.27" data-r20="-9.17" data-r60="-7.17"></canvas></div>
-  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">房屋建築，US10Y 4.69% 直接壓制房貸利率，近一個月 -9.17%，持續承壓。</div>
+  <div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">房屋建築‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，US10Y 4.69% 直接壓制房貸利率，近一個月 -9.17%，持續承壓。</div>
 </div>
 
     </div>
@@ -940,7 +940,7 @@ nav{scrollbar-width:thin}
 <div class="snap-row"><span class="snap-etf">XLY/XLC</span><span class="snap-tag snap-tag-fail">出清區</span><span class="snap-desc">三欄全負，Tesla/GOOGL 拖累，規避</span></div>
 </div>
     <div class="rv-divider"></div>
-    <div class="rv-txt">今日輪動由<strong>地緣政治事件</strong>（美伊衝突）與<strong>財報季 AI capex 反噬</strong>雙重驅動。能源板塊爆發屬事件驅動型，非基本面趨勢確立，需密切監控油價與外交進展。Mag-7 的系統性賣壓才是本週最重要的結構訊號，七巨頭近一週集體 -6.19% 代表過去兩年的核心主線正在接受「AI 投資回報率」的重新定價。網路安全（HACK/CIBR）是目前唯一同時具備長線結構優勢且中線尚正的科技子主題，短線回調反而提供更好的評估時機。整體風格由<strong>動能進攻轉向防禦避險</strong>，FOMC（7/29）是近期最關鍵的方向性確認窗口。</div>
+    <div class="rv-txt">今日輪動由<strong>地緣政治事件</strong>（美伊衝突）與<strong>財報季 AI capex 反噬</strong>雙重驅動。能源板塊爆發屬事件驅動型‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，非基本面趨勢確立，需密切監控油價與外交進展。Mag-7 的系統性賣壓才是本週最重要的結構訊號，七巨頭近一週集體 -6.19% 代表過去兩年的核心主線正在接受「AI 投資回報率」的重新定價。網路安全（HACK/CIBR）是目前唯一同時具備長線結構優勢且中線尚正的科技子主題，短線回調反而提供更好的評估時機。整體風格由<strong>動能進攻轉向防禦避險</strong>，FOMC（7/29）是近期最關鍵的方向性確認窗口。</div>
   </div>
 </div>
 </div><!-- /content-section -->
@@ -984,7 +984,7 @@ nav{scrollbar-width:thin}
     </div>
 
     <div class="bc-det" id="dNQ20">
-      <div class="bc-sum">NQ 20MA% 僅 32%，超過六成 Nasdaq 成分股跌破 20 日均線，與 Mag-7 系統性賣壓直接相關。Nasdaq 廣度為四項廣度指標中最弱的讀數。</div>
+      <div class="bc-sum">NQ 20MA% 僅 32%，超過六成 Nasdaq 成分股跌破 20 日均線‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，與 Mag-7 系統性賣壓直接相關。Nasdaq 廣度為四項廣度指標中最弱的讀數。</div>
       <table class="tbl"><thead><tr><th>日期</th><th class="c">NQ 20MA%</th><th>狀態判讀</th></tr></thead>
       <tbody>
 <tr><td class="cd">06/26</td><td class="c cy">44.6%</td><td class="cd">中性</td></tr>
@@ -999,7 +999,7 @@ nav{scrollbar-width:thin}
     </div>
 
     <div class="bc-det" id="dSP20">
-      <div class="bc-sum">SP 20MA% 45.5%，S&P 500 廣度受損幅度小於 Nasdaq，顯示賣壓高度集中在大市值科技，其他板塊相對受益。廣度分裂格局明顯。</div>
+      <div class="bc-sum">SP 20MA% 45.5%，S&P 500 廣度受損幅度小於 Nasdaq，顯示賣壓高度集中在大市值科技‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，其他板塊相對受益。廣度分裂格局明顯。</div>
       <table class="tbl"><thead><tr><th>日期</th><th class="c">SP 20MA%</th><th>狀態判讀</th></tr></thead>
       <tbody>
 <tr><td class="cd">06/26</td><td class="c cg">60.2%</td><td class="cg">健康</td></tr>
@@ -1014,7 +1014,7 @@ nav{scrollbar-width:thin}
     </div>
 
     <div class="bc-det" id="dNQ50">
-      <div class="bc-sum">NQ 50MA% 46.6%，Nasdaq 成分股中約半數仍在 50 日均線之上，中期結構相對 20MA 更穩健，顯示跌破 50MA 的程度尚未失控。</div>
+      <div class="bc-sum">NQ 50MA% 46.6%，Nasdaq 成分股中約半數仍在 50 日均線之上‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，中期結構相對 20MA 更穩健，顯示跌破 50MA 的程度尚未失控。</div>
       <table class="tbl"><thead><tr><th>日期</th><th class="c">NQ 50MA%</th><th>狀態判讀</th></tr></thead>
       <tbody>
 <tr><td class="cd">06/26</td><td class="c cy">56.4%</td><td class="cd">中性偏健康</td></tr>
@@ -1029,7 +1029,7 @@ nav{scrollbar-width:thin}
     </div>
 
     <div class="bc-det" id="dSP50">
-      <div class="bc-sum">SP 50MA% 62.2% 是四項廣度中唯一仍在健康區的指標，顯示 S&P 500 整體中線結構尚未破壞，非 2022 年式全面崩塌。</div>
+      <div class="bc-sum">SP 50MA% 62.2% 是四項廣度中唯一仍在健康區的指標‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，顯示 S&P 500 整體中線結構尚未破壞，非 2022 年式全面崩塌。</div>
       <table class="tbl"><thead><tr><th>日期</th><th class="c">SP 50MA%</th><th>狀態判讀</th></tr></thead>
       <tbody>
 <tr><td class="cd">06/26</td><td class="c cg">62.7%</td><td class="cg">健康</td></tr>
@@ -1044,7 +1044,7 @@ nav{scrollbar-width:thin}
     </div>
   </div>
 
-  <div class="breadth-verdict"><strong>廣度框架結論：S+（短線廣度正）/ M-（中線廣度負）/ L-（長線廣度偏弱）</strong>——對應操作情境：長線廣度結構偏弱，主動降低多頭配置，等待 IWM REL20 重新翻正後再評估。NQ 20MA 32% 已進入偏弱區（Nasdaq 六成成分股跌破短均），SP 50MA 62.2% 尚在健康區是最後一道緩衝。今日等權（RSP）與中小型股逆勢跑贏 SPY 是「集中式賣壓下的相對避難」，不代表廣度積極修復。</div>
+  <div class="breadth-verdict"><strong>廣度框架結論：S+（短線廣度正）/ M-（中線廣度負）/ L-（長線廣度偏弱）</strong>——對應操作情境：長線廣度結構偏弱‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，主動降低多頭配置，等待 IWM REL20 重新翻正後再評估。NQ 20MA 32% 已進入偏弱區（Nasdaq 六成成分股跌破短均），SP 50MA 62.2% 尚在健康區是最後一道緩衝。今日等權（RSP）與中小型股逆勢跑贏 SPY 是「集中式賣壓下的相對避難」，不代表廣度積極修復。</div>
 </div>
 </div><!-- /content-section -->
 <!-- /市場廣度 -->
@@ -1087,11 +1087,11 @@ nav{scrollbar-width:thin}
     </table>
     <div class="g-mech" style="margin-bottom:10px">
       <div class="g-mech-title">做市商行為機制（多空情境）</div>
-      <div class="g-mech-txt"><strong>靜態 Put 主導結構：</strong>Puts $29.12B >> Calls $1.45M，做市商持有大量 Short Put，Delta 對沖需持有多單（被動向上托底）。<br><br><strong>動態風險：</strong>若現價跌破 $690 Put 牆，做市商需<em>加速賣出</em>對沖 Delta，可能引發「跌穿支撐 → 做市商拋壓 → 加速下跌」的負反饋迴圈。<br><br><strong>上方無 Call 壓制：</strong>最大 Call 牆 $685 已在現價之下，理論上反彈路徑相對自由，但 Mag-7 賣壓才是真正的天花板。</div>
+      <div class="g-mech-txt"><strong>靜態 Put 主導結構：</strong>Puts $29.12B >> Calls $1.45M，做市商持有大量 Short Put，Delta 對沖需持有多單（被動向上托底）。<br><br><strong>動態風險：</strong>若現價跌破 $690 Put 牆，做市商需<em>加速賣出</em>對沖 Delta，可能引發「跌穿支撐 → 做市商拋壓 → 加速下跌」的負反饋迴圈。<br><br><strong>上方無 Call 壓制：</strong>最大 Call 牆 $685 已在現價之下‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，理論上反彈路徑相對自由，但 Mag-7 賣壓才是真正的天花板。</div>
     </div>
     <div class="g-mech yel" style="margin-bottom:0">
       <div class="g-mech-title">Max Pain 重力場機制</div>
-      <div class="g-mech-txt">Sep 18 到期合約 Max Pain = <em>$680</em>，距現價 -1.81%。Max Pain 機制是隱性引力場——做市商傾向讓到期日盡量靠近此點以最小化賠付。<br><br>現在距到期仍有近兩個月，<strong>引力程度：中等</strong>。短期宏觀事件（FOMC、油價、財報）對方向的影響力遠大於 Max Pain 引力。<br><br>操作含意：目前 $680 是中期磁力點，若無重大宏觀干擾，市場可能在到期日前逐步向此靠攏；但 Brent $100 與 US10Y 4.69% 的雙重壓制可能將實際磁力點壓低至 $670–$675 Put 牆區間。</div>
+      <div class="g-mech-txt">Sep 18 到期合約 Max Pain = <em>$680</em>，距現價 -1.81%。Max Pain 機制是隱性引力場——做市商傾向讓到期日盡量靠近此點以最小化賠付。<br><br>現在距到期仍有近兩個月，<strong>引力程度：中等</strong>。短期宏觀事件（FOMC、油價、財報）對方向的影響力遠大於 Max Pain 引力。<br><br>操作含意：目前 $680 是中期磁力點‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，若無重大宏觀干擾，市場可能在到期日前逐步向此靠攏；但 Brent $100 與 US10Y 4.69% 的雙重壓制可能將實際磁力點壓低至 $670–$675 Put 牆區間。</div>
     </div>
   </div>
 </div>
@@ -1121,7 +1121,7 @@ nav{scrollbar-width:thin}
   </div>
   <div class="ev-det" id="ev1">
     <div class="ev-bull">多方：維持利率不變 + 措辭偏鴿（提及油價是「供給衝擊」非結構通膨）→ US10Y 回落 → 科技估值修復</div>
-    <div class="ev-bear">空方：鷹派措辭（拒絕降息預期，油價上行風險優先）→ US10Y 繼續走高 → 第二道防線進一步惡化</div>
+    <div class="ev-bear">空方：鷹派措辭（拒絕降息預期‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，油價上行風險優先）→ US10Y 繼續走高 → 第二道防線進一步惡化</div>
     <div class="ev-rule">操作原則：FOMC 前不追高；若鷹派結果出現（US10Y > 4.80%），減少多頭敞口</div>
   </div>
 </div>
@@ -1179,7 +1179,7 @@ nav{scrollbar-width:thin}
 </div>
 </div>
 
-  <div class="ev-note">本月關鍵風險視窗：<strong>FOMC（7/29–30）為最高優先</strong>。Warsh 在 Brent $100 與 US10Y 4.69% 背景下的政策立場，將決定第二道防線能否企穩。油價與中東外交進展是每日追蹤的最大外生變數——若停火成真，通膨敘事可能在 48 小時內快速逆轉。</div>
+  <div class="ev-note">本月關鍵風險視窗：<strong>FOMC（7/29–30）為最高優先</strong>。Warsh 在 Brent $100 與 US10Y 4.69% 背景下的政策立場‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，將決定第二道防線能否企穩。油價與中東外交進展是每日追蹤的最大外生變數——若停火成真，通膨敘事可能在 48 小時內快速逆轉。</div>
 </div>
 </div><!-- /未來一個月事件 -->
 
@@ -1200,29 +1200,29 @@ nav{scrollbar-width:thin}
     <div class="syn-blk">
       <div class="syn-h">一、核心要點</div>
       <div class="syn-txt">
-<p style="margin:0 0 14px;"><strong>📌 第一道+第二道防線雙紅：</strong>Brent 突破 $100 重燃通膨恐慌，US10Y 4.69% 站上今年高點；兩者形成估值壓制雙殺，BAR1=38 進入警戒區。歷史上油價+殖利率同步走高是股市最困難的承壓組合。</p>
-<p style="margin:0 0 14px;"><strong>📌 Mag-7 系統性退燒：</strong>近一週七巨頭集體落後大盤 -6.19%，Alphabet AI capex 上調至 $195–205B 引發市場對「AI 投資回報率」的重新定價，Tesla -14% 加劇賣壓；這是過去兩年核心主線的結構性重估。</p>
-<p style="margin:0 0 14px;"><strong>📌 NAAIM 95.64 機構持倉過熱：</strong>單週由 82.95 跳升至 95.64，觸發過熱閾值；機構倉位逼近滿倉，後續推升力道受限，若市場繼續下跌將面臨籌碼解套壓力。</p>
-<p style="margin:0;"><strong>📌 流動性與信用市場尚未恐慌：</strong>SOFR-IORB 正常、HY OAS 2.68% 健康，不是 2022 年式全面風險厭惡；尚不構成流動性危機，FOMC（7/29）是近期最關鍵轉折窗口。</p>
+<p style="margin:0 0 14px;"><strong>📌 第一道+第二道防線雙紅：</strong>Brent 突破 $100 重燃通膨恐慌‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，US10Y 4.69% 站上今年高點；兩者形成估值壓制雙殺，BAR1=38 進入警戒區。歷史上油價+殖利率同步走高是股市最困難的承壓組合。</p>
+<p style="margin:0 0 14px;"><strong>📌 Mag-7 系統性退燒：</strong>近一週七巨頭集體落後大盤 -6.19%，Alphabet AI capex 上調至 $195–205B 引發市場對「AI 投資回報率」的重新定價‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Tesla -14% 加劇賣壓；這是過去兩年核心主線的結構性重估。</p>
+<p style="margin:0 0 14px;"><strong>📌 NAAIM 95.64 機構持倉過熱：</strong>單週由 82.95 跳升至 95.64，觸發過熱閾值；機構倉位逼近滿倉‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，後續推升力道受限，若市場繼續下跌將面臨籌碼解套壓力。</p>
+<p style="margin:0;"><strong>📌 流動性與信用市場尚未恐慌：</strong>SOFR-IORB 正常、HY OAS 2.68% 健康‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不是 2022 年式全面風險厭惡；尚不構成流動性危機，FOMC（7/29）是近期最關鍵轉折窗口。</p>
 </div>
     </div>
 
     <div class="syn-blk">
       <div class="syn-h">二、大盤驅動力分解｜MAGS × 廣度 × 主線聚焦</div>
       <div class="syn-txt">
-<p style="margin:0 0 14px;"><strong>MAGS vs QQQ vs RSP——今日分歧解讀：</strong>MAGS 今日 -4.63%（相對 SPY -3.40%）vs RSP +0.86%，形成強烈對比。這不是廣度修復，而是「頭部集中式潰退、其他板塊相對避難」——資金從七巨頭撤出，但並未積極流入中小型股，而是分散至防禦板塊（XLV、XLU）與能源（XLE）。</p>
-<p style="margin:0 0 14px;"><strong>AI capex 反噬機制：</strong>Alphabet 將 2026 年 AI 資本支出上調至 $195–205B，市場解讀為「AI 投資已進入邊際報酬遞減疑慮」，從「AI 是護城河」切換為「AI 是成本黑洞」的敘事重塑。此轉換若持續，對 MAGS 的估值溢價具有中期打壓效果。</p>
-<p style="margin:0;"><strong>主線聚焦：</strong>網路安全（HACK/CIBR Rank 98/92）是目前唯一未受 AI capex 疑慮波及、且長線結構最完整的科技子主題。ITA/SHLD 受益於地緣政治事件但屬短線事件驅動，需等待 REL20 確認趨勢持續性。</p>
+<p style="margin:0 0 14px;"><strong>MAGS vs QQQ vs RSP——今日分歧解讀：</strong>MAGS 今日 -4.63%（相對 SPY -3.40%）vs RSP +0.86%，形成強烈對比。這不是廣度修復‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，而是「頭部集中式潰退、其他板塊相對避難」——資金從七巨頭撤出，但並未積極流入中小型股，而是分散至防禦板塊（XLV、XLU）與能源（XLE）。</p>
+<p style="margin:0 0 14px;"><strong>AI capex 反噬機制：</strong>Alphabet 將 2026 年 AI 資本支出上調至 $195–205B，市場解讀為「AI 投資已進入邊際報酬遞減疑慮」，從「AI 是護城河」切換為「AI 是成本黑洞」的敘事重塑。此轉換若持續‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，對 MAGS 的估值溢價具有中期打壓效果。</p>
+<p style="margin:0;"><strong>主線聚焦：</strong>網路安全（HACK/CIBR Rank 98/92）是目前唯一未受 AI capex 疑慮波及、且長線結構最完整的科技子主題。ITA/SHLD 受益於地緣政治事件但屬短線事件驅動‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，需等待 REL20 確認趨勢持續性。</p>
 </div>
     </div>
 
     <div class="syn-blk">
       <div class="syn-h">三、市場結構快照｜廣度拉鋸動態分析</div>
       <div class="syn-txt">
-<p style="margin:0 0 14px;"><strong>第一層・全球：</strong>資金版圖出現轉折跡象——能源/大宗商品（USO +5.93%、DBC +7.48% 近週）強勢，台灣（EWT 近月 -5.33%）、韓國（EWY 近月 -12.54%）科技敞口較重市場中線降溫；新加坡（EWS Rank93）逆勢稱霸。</p>
+<p style="margin:0 0 14px;"><strong>第一層・全球：</strong>資金版圖出現轉折跡象——能源/大宗商品（USO +5.93%、DBC +7.48% 近週）強勢‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，台灣（EWT 近月 -5.33%）、韓國（EWY 近月 -12.54%）科技敞口較重市場中線降溫；新加坡（EWS Rank93）逆勢稱霸。</p>
 <p style="margin:0 0 14px;"><strong>第二層・美股結構：</strong>RSP 近一週 +1.71%、MDY +1.98%、IWM +0.96% 三者短線正值（S+），但 IWM 近一個月 -2.22%（M-）、近三個月仍偏弱（L-）；廣度框架 S+/M-/L-，屬長線結構偏弱中的短線技術性反彈。</p>
 <p style="margin:0 0 14px;"><strong>第三層・風格因子：</strong>QQQA 全面退潮（近月 -13.92%），SPLV 低波動短中線雙正（+3.38%/+1.56%），防禦因子接棒動能因子；SPMO S&P 動能短線仍有韌性（近週 +2.09%）但中線已破（-3.25%）。</p>
-<p style="margin:0;"><strong>三層框架結論：</strong>更新為 <em>S+（短線正）/ M-（中線負）/ L-（長線偏弱）</em>，對應操作：主動降低多頭配置，等待 IWM REL20 重新翻正為中線修復確認訊號。</p>
+<p style="margin:0;"><strong>三層框架結論：</strong>更新為 <em>S+（短線正）/ M-（中線負）/ L-（長線偏弱）</em>，對應操作：主動降低多頭配置‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，等待 IWM REL20 重新翻正為中線修復確認訊號。</p>
 </div>
     </div>
 
@@ -1236,7 +1236,7 @@ nav{scrollbar-width:thin}
             <strong>觸發條件（觀察以下何時成立）：</strong><br><br>
             
 <span class="trig-num">①</span> <span class="trigger">油價（Brent）回落至 $95 以下</span> ❌ 未觸發<br>
-→ 第一道防線壓力緩解，通膨預期降溫，BAR1 快速改善；中東外交緩和（10天停火）是最快觸發路徑<br><br>
+→ 第一道防線壓力緩解‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，通膨預期降溫，BAR1 快速改善；中東外交緩和（10天停火）是最快觸發路徑<br><br>
 <span class="trig-num">②</span> <span class="trigger">US10Y 回落至 4.45% 以下</span> ❌ 未觸發<br>
 → 第二道防線脫離壓制區，科技估值修復空間打開<br><br>
 <span class="trig-num">③</span> <span class="trigger">FOMC（7/29）鴿派訊號（承認供給衝擊性質）</span> ❌ 待觀察<br>
@@ -1244,7 +1244,7 @@ nav{scrollbar-width:thin}
 <span class="trig-num">④</span> <span class="trigger">QQQ 收復 $700 且 MAGS 近一週跌幅收斂至 -2% 以內</span> ❌ 未觸發<br>
 → 七巨頭賣壓止穩訊號，Mag-7 主線修復啟動<br><br>
 <span class="trig-num">⑤</span> <span class="trigger">IWM REL20 翻正（近一個月由 -2.22% 轉正）</span> ❌ 未觸發<br>
-→ 廣度中線修復確認，S+/M+/L- 情境升格，廣度支撐出現
+→ 廣度中線修復確認‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，S+/M+/L- 情境升格，廣度支撐出現
 
           </div>
         </div>
@@ -1257,13 +1257,13 @@ nav{scrollbar-width:thin}
 <span class="trig-num trig-bear">①</span> <span class="trigger">Brent 站穩 $100 且繼續走高</span> ✅ 已觸發<br>
 → 通膨預期持續重啟，US10Y 繼續上行，油價-殖利率雙殺深化<br><br>
 <span class="trig-num trig-bear">②</span> <span class="trigger">FOMC 鷹派（拒絕降息預期）且 US10Y > 4.80%</span><br>
-→ 第二道防線進一步惡化，空方邏輯加深；NQ 下方支撐 $675–$670 受測<br><br>
+→ 第二道防線進一步惡化‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，空方邏輯加深；NQ 下方支撐 $675–$670 受測<br><br>
 <span class="trig-num trig-bear">③</span> <span class="trigger">QQQ 跌破 $690 且無法收復</span><br>
-→ Put 牆失守，做市商 Delta 對沖反轉加速跌勢，下一目標 $675→$670<br><br>
+→ Put 牆失守‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，做市商 Delta 對沖反轉加速跌勢，下一目標 $675→$670<br><br>
 <span class="trig-num trig-bear">④</span> <span class="trigger">NAAIM 下週繼續走高至 100+</span><br>
 → 機構滿倉下市場繼續下跌 = 強制去槓桿風險<br><br>
 <span class="trig-num trig-bear">⑤</span> <span class="trigger">HY OAS 突破 3.2%</span><br>
-→ 信用市場開始恐慌，風險厭惡全面蔓延，第三道防線失守
+→ 信用市場開始恐慌‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，風險厭惡全面蔓延，第三道防線失守
 
           </div>
         </div>
@@ -1272,7 +1272,7 @@ nav{scrollbar-width:thin}
 
       <div style="background:rgba(0,200,240,.04);border:1px solid rgba(0,200,240,.2);border-radius:3px;padding:14px 16px;margin-top:16px;">
         <div style="font-size:calc(var(--fs)*.77);letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">當前多空拉鋸焦點</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">本次下跌的核心矛盾是：<strong>第一道（油價）與第二道（US10Y）防線同時失守</strong>，但第三道（流動性）與信用市場尚未恐慌——這是「通膨衝擊型壓制」而非「流動性危機型崩潰」。前者通常導致市場在高位震盪承壓，後者才會快速崩盤。<br><br>多空分水嶺在於：<em>油價能否快速回落</em>（取決於中東外交）與 <em>FOMC 是否承認油價為供給衝擊</em>（取決於 Warsh 的政策框架）。兩者同時失敗則 BAR1 持續在 38 以下，市場難以有效反彈；任一出現轉機則防禦輪動將快速退場，科技主線有反彈條件。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">本次下跌的核心矛盾是：<strong>第一道（油價）與第二道（US10Y）防線同時失守</strong>，但第三道（流動性）與信用市場尚未恐慌——這是「通膨衝擊型壓制」而非「流動性危機型崩潰」。前者通常導致市場在高位震盪承壓‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，後者才會快速崩盤。<br><br>多空分水嶺在於：<em>油價能否快速回落</em>（取決於中東外交）與 <em>FOMC 是否承認油價為供給衝擊</em>（取決於 Warsh 的政策框架）。兩者同時失敗則 BAR1 持續在 38 以下‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，市場難以有效反彈；任一出現轉機則防禦輪動將快速退場，科技主線有反彈條件。</div>
       </div>
     </div>
   </div>
@@ -1284,7 +1284,7 @@ nav{scrollbar-width:thin}
 
 <!-- 頁尾 -->
 <div class="ftr">
-  <div class="disc">本報告僅供研究參考，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
+  <div class="disc">本報告僅供研究參考‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
   <div class="brand">Yoda Research｜Market Watch v1</div>
 </div>
 
@@ -1515,6 +1515,6 @@ function setTheme(t){
   });
 })();
 </script>
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

@@ -235,7 +235,7 @@ main{max-width:720px;margin:0 auto;padding:86px 26px 70px}
 .tts-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border,rgba(255,255,255,.15));border-radius:9999px;padding:3px 10px;font-size:calc(12px*var(--fs-scale,1));color:var(--text3,#a1a1a6);cursor:pointer;transition:border-color .15s,color .15s;font-family:inherit}
 .tts-btn:hover{border-color:var(--gold,#e0a526);color:var(--gold,#e0a526)}
 .reading-body{font-size:calc(15px*var(--fs-scale,1));line-height:1.85;color:var(--text,#f5f5f7);margin-top:14px;white-space:pre-wrap}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -257,7 +257,7 @@ nav{scrollbar-width:thin}
 <!-- 頂部控制列 -->
 <div class="fc">
   <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <button class="fb" id="fs-small" onclick="setSize('sm')">小</button>
@@ -286,7 +286,7 @@ nav{scrollbar-width:thin}
   <!-- 1. 市場天氣 -->
   <div class="weather w-yellow">
     <div class="weather-light">🟡</div>
-    <div class="weather-text">指數表面持平，底下卻在大換血——半導體領跌、資金換手到金融醫療。是換手不是崩盤，但科技端波動還沒收斂。</div>
+    <div class="weather-text">指數表面持平‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，底下卻在大換血——半導體領跌、資金換手到金融醫療。是換手不是崩盤，但科技端波動還沒收斂。</div>
   </div>
 
   <!-- 1.5 今日小遊戲（選用） -->
@@ -297,11 +297,11 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">本週兩件事</span></div>
     <div class="event-card">
       <div class="event-title">半導體被全球倒貨，資金整批換到金融醫療</div>
-      <div class="event-body">SOXX 一天跌掉 4.8%，AI 硬體三圈（算力／傳輸／設備）48 支個股 3 個月新高掛零，NVDA、AVGO 全不在榜。但錢沒跑掉，是換邊——金融、醫療、必需消費、等權指數同步走強，金融這個月全類最強。對散戶的意義：這是有紀律的調倉，不是崩盤，別急著接半導體的刀。</div>
+      <div class="event-body">SOXX 一天跌掉 4.8%，AI 硬體三圈（算力／傳輸／設備）48 支個股 3 個月新高掛零‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，NVDA、AVGO 全不在榜。但錢沒跑掉，是換邊——金融、醫療、必需消費、等權指數同步走強，金融這個月全類最強。對散戶的意義：這是有紀律的調倉，不是崩盤，別急著接半導體的刀。</div>
     </div>
     <div class="event-card">
       <div class="event-title">FOMC 今晚決議，利率是唯一破口</div>
-      <div class="event-body">美 10 年期公債殖利率破前高到 4.62%，是今天資金面唯一的裂縫，長端利率升會壓估值。但油價走弱、信用利差健康、銀行體系資金充裕，屬單點壓力而非系統性收緊。今晚 2:00（美東）FOMC 利率決議，市場普遍預期按兵不動，重點在會後語氣。</div>
+      <div class="event-body">美 10 年期公債殖利率破前高到 4.62%，是今天資金面唯一的裂縫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，長端利率升會壓估值。但油價走弱、信用利差健康、銀行體系資金充裕，屬單點壓力而非系統性收緊。今晚 2:00（美東）FOMC 利率決議，市場普遍預期按兵不動，重點在會後語氣。</div>
     </div>
   </div>
 
@@ -311,15 +311,15 @@ nav{scrollbar-width:thin}
     <div class="facet-list">
       <div class="facet-item">
         <span class="facet-label">強勢股</span>
-        <span class="facet-text">AI 三圈 48 支全熄、NVDA／AVGO 掛零；當日 A 級強勢股多是 FBRX 這類小型單日爆衝，報告明講別追高、別當主升龍頭。真正有廣度撐的是<strong>金融、醫療、必需消費</strong>這些板塊，個股不點名。</span>
+        <span class="facet-text">AI 三圈 48 支全熄、NVDA／AVGO 掛零；當日 A 級強勢股多是 FBRX 這類小型單日爆衝‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，報告明講別追高、別當主升龍頭。真正有廣度撐的是<strong>金融、醫療、必需消費</strong>這些板塊，個股不點名。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">板塊輪動</span>
-        <span class="facet-text">半導體（SOXX −4.8%）、動能因子（QQQA 中線相對 −17%）領頭殞落；金融（XLF 中線相對 +7%、月線 +8.6% 全類最強）、醫療、必需消費、等權接棒。換邊，不是崩盤。</span>
+        <span class="facet-text">半導體（SOXX −4.8%）、動能因子（QQQA 中線相對 −17%）領頭殞落；金融（XLF 中線相對 +7%、月線 +8.6% 全類最強）、醫療、必需消費、等權接棒。換邊‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不是崩盤。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">結構廣度</span>
-        <span class="facet-text">廣度＝有多少股票在漲。S&P 健康（近七成個股站上均線）、那斯達克轉弱（約 48%），錢從那斯達克搬向大盤，屬廣度換邊、不是全面崩壞。</span>
+        <span class="facet-text">廣度＝有多少股票在漲。S&P 健康（近七成個股站上均線）、那斯達克轉弱（約 48%），錢從那斯達克搬向大盤‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，屬廣度換邊、不是全面崩壞。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">AI 泡沫</span>
@@ -327,7 +327,7 @@ nav{scrollbar-width:thin}
       </div>
       <div class="facet-item">
         <span class="facet-label">總經</span>
-        <span class="facet-text">美 10 年期公債殖利率 4.62% 突破前高，長端利率回升、估值端逆風，是今天資金面唯一破口；油價、信用、流動性全數健康。<span class="facet-stale">（正式總經報告沿用 7/06）</span></span>
+        <span class="facet-text">美 10 年期公債殖利率 4.62% 突破前高‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，長端利率回升、估值端逆風，是今天資金面唯一破口；油價、信用、流動性全數健康。<span class="facet-stale">（正式總經報告沿用 7/06）</span></span>
       </div>
     </div>
   </div>
@@ -337,7 +337,7 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">關鍵價位</span></div>
     <div class="key-level">
       <div class="key-level-num">QQQ 675</div>
-      <div class="key-level-text">675 是多空分水嶺——站穩，換血輪動繼續走；真正轉弱要看跌破 650（下方有大量 Put 支撐牆）。上方 700 有密集 Call 牆＋Max Pain 685，675→700 之間追高的性價比很低。</div>
+      <div class="key-level-text">675 是多空分水嶺——站穩‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，換血輪動繼續走；真正轉弱要看跌破 650（下方有大量 Put 支撐牆）。上方 700 有密集 Call 牆＋Max Pain 685，675→700 之間追高的性價比很低。</div>
     </div>
   </div>
 
@@ -347,7 +347,7 @@ nav{scrollbar-width:thin}
     <div class="cal-list">
       <div class="cal-item">
         <span class="cal-date">7/29 今晚</span>
-        <span class="cal-text"><b>FOMC 利率決議</b>（美東 14:00，記者會 14:30）。市場預期維持 3.50–3.75%，重點在會後語氣偏鷹或偏鴿，牽動長端利率與估值。晚間會有 PCE 物價指數與初領失業救濟金：這兩項數據同時登場，直接左右對景氣與通膨的解讀。 </span>
+        <span class="cal-text"><b>FOMC 利率決議</b>（美東 14:00，記者會 14:30）。市場預期維持 3.50–3.75%，重點在會後語氣偏鷹或偏鴿‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，牽動長端利率與估值。晚間會有 PCE 物價指數與初領失業救濟金：這兩項數據同時登場，直接左右對景氣與通膨的解讀。 </span>
       </div>
       <div class="cal-item">
         <span class="cal-date">8/07 週五</span>
@@ -355,7 +355,7 @@ nav{scrollbar-width:thin}
       </div>
       <div class="cal-item">
         <span class="cal-date">8/12 週三</span>
-        <span class="cal-text"><b>7 月 CPI 通膨數據</b>（美東 08:30）。9 月 FOMC 前兩次 CPI 之一，數字牽動降息路徑與這波利率破口會不會擴大。</span>
+        <span class="cal-text"><b>7 月 CPI 通膨數據</b>（美東 08:30）。9 月 FOMC 前兩次 CPI 之一‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，數字牽動降息路徑與這波利率破口會不會擴大。</span>
       </div>
     </div>
   </div>
@@ -363,7 +363,7 @@ nav{scrollbar-width:thin}
   <!-- 結論 -->
   <div class="section reading-section">
   <div class="sec-head"><span class="sec-title">內容判讀</span><button class="tts-btn" id="tts-btn"><span class="tts-icon">🔊</span><span id="tts-label">朗讀</span></button></div>
-  <div class="reading-body" id="reading-text">今天標普收平是張假臉。指數看起來沒事，底下卻在大搬風：半導體、AI 硬體、動能股被整批倒貨，SOXX 一天跌掉近 5%，連台、韓亞洲科技一起被砍。錢沒離場，是換邊——同一時間金融、醫療、必需消費、等權指數全面走強，金融這個月更是全類最強。這種攻守對調、兩邊都排得出隊形，是有紀律的資金調倉，不只是表面上的散戶恐慌殺盤。
+  <div class="reading-body" id="reading-text">今天標普收平是張假臉。指數看起來沒事‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，底下卻在大搬風：半導體、AI 硬體、動能股被整批倒貨，SOXX 一天跌掉近 5%，連台、韓亞洲科技一起被砍。錢沒離場，是換邊——同一時間金融、醫療、必需消費、等權指數全面走強，金融這個月更是全類最強。這種攻守對調、兩邊都排得出隊形，是有紀律的資金調倉，不只是表面上的散戶恐慌殺盤。
 
 唯一要盯的破口是利率：美國 10 年期公債殖利率（長天期借錢的成本）破了前高、來到 4.62%，長端利率一升會壓到估值；但油價、信用、銀行體系流動性都健康，所以這是單點壓力，不是全面性的資金收緊。恐慌也只集中在科技（那斯達克波動率偏高），大盤本身很冷靜。
 
@@ -373,7 +373,7 @@ nav{scrollbar-width:thin}
 <!-- 5. 深入閱讀 -->
   <div class="section reports-section">
     <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">深入閱讀</span></div>
-    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
+    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
     <div class="reports-grid">
       <a class="report-card" href="https://yoda-wcyc.github.io/-/市場觀察_20260729.html" target="_blank">
         <div class="report-card-info"><div class="report-card-name">市場觀察</div><div class="report-card-date">2026-07-29</div></div>
@@ -566,6 +566,6 @@ function setTheme(th){
 </script>
 <script>(function(){try{var K='yr_vid',v=localStorage.getItem(K);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(K,v);}var seg=location.pathname.split('/').filter(Boolean).pop()||'home';fetch('https://script.google.com/macros/s/AKfycbwQQ02EzseXtzvHxH3yegvgvQKncv7ReoGaqqsVxzco6cdagOCW13Tr7KlwX2UJtPc7/exec',{method:'POST',body:JSON.stringify({action:'hit',page:decodeURIComponent(seg),path:location.pathname,host:location.hostname,ref:document.referrer,vid:v})});}catch(e){}})();</script>
 <img alt="Yoda" src="https://yoda-research-next.vercel.app/yoda-logo.png" style="position:fixed;right:14px;bottom:12px;height:52px;width:auto;opacity:.5;z-index:9990;pointer-events:none">
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

@@ -224,7 +224,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fm);font-size:var(
 /* ── 深/淺色 ── */
 body.light{--bg:#f2f5f9;--surface:#ffffff;--surface2:#e8eef5;--border:#ccd6e2;--text:#1a2535;--dim:#6080a0;--accent:#0070a0;--green:#006e4a;--red:#c00030;--yellow:#7a5500;--orange:#a03800;}
 body.light .tbl tr.hl td{background:rgba(0,130,100,.08);}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style id="mobile-nav-fix">
 @media(max-width:700px){
  body{grid-template-columns:1fr!important;}
@@ -330,7 +330,7 @@ nav{scrollbar-width:thin}
         <div class="temp-dot temp-pulse" style="border-color:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.6);"></div>
       </div>
     </div>
-    <div class="temp-note">▸ P/C 0.62（昨0.23→今0.62，CPI後市場開始買Put，回到正常值域0.6–0.9✅）· VX Contango +0.36（極度收窄，幾近Backwardation）· VIX 22.23（↑ 昨19.88）· MOVE 73.9（↓ 昨77.03）· HY OAS 2.78%🔴</div>
+    <div class="temp-note">▸ P/C 0.62（昨0.23→今0.62，CPI後市場開始買Put，回到正常值域0.6–0.9✅）· VX Contango +0.36（極度收窄‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，幾近Backwardation）· VIX 22.23（↑ 昨19.88）· MOVE 73.9（↓ 昨77.03）· HY OAS 2.78%🔴</div>
   </div>
 
   <!-- 溫度條③：Risk-on/off（青針） -->
@@ -393,7 +393,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cSit" onclick="tog('dSit','cSit')">
         <div class="c-lbl">資金流判定 <span class="arr">▼</span></div>
         <div class="sit sit-bad" style="margin-bottom:10px;">US10Y🔴持續高位・VX Contango +0.36幾乎翻轉・FOMC倒數6天</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">CPI公布後三道防線格局未變：前兩道仍告警。US10Y雖較NFP後略降，但仍在4.5%關卡附近壓制。最值得警惕的是VX Contango僅剩+0.36——距翻轉為Backwardation（波動率市場進入恐慌模式）只差0.36點。MOVE 73.9略降是唯一正面訊號，代表債市短線壓力稍緩。FOMC 6/17倒數6天，是本輪最終引爆點。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">CPI公布後三道防線格局未變：前兩道仍告警。US10Y雖較NFP後略降‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但仍在4.5%關卡附近壓制。最值得警惕的是VX Contango僅剩+0.36——距翻轉為Backwardation（波動率市場進入恐慌模式）只差0.36點。MOVE 73.9略降是唯一正面訊號，代表債市短線壓力稍緩。FOMC 6/17倒數6天，是本輪最終引爆點。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">US10Y</span><span class="irow-val r">🔴 CPI後仍在高位，4.5%關卡壓制</span></div>
 <div class="irow"><span class="irow-name">SOFR / IORB</span><span class="irow-val g">3.60% / 3.65%（−5bp，流動性正常🟢）</span></div>
@@ -408,8 +408,8 @@ nav{scrollbar-width:thin}
       <!-- 卡②：情緒過熱觸發 -->
       <div class="card clk" id="cTrg" onclick="tog('dTrg','cTrg')">
         <div class="c-lbl">情緒過熱觸發 <span class="arr">▼</span></div>
-        <div class="sit sit-wn" style="margin-bottom:10px;">P/C 0.62✅終於正常化｜但VX Contango +0.36臨界，雙向警示並存</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">P/C從昨日歷史極端0.23大幅跳升至0.62，終於回到正常值域（0.6–0.9）——CPI公布後市場開始認真買Put保護，Gamma陷阱最高警戒解除。但VX Contango僅剩+0.36，VIX從19.88跳升至22.23，代表恐慌情緒正在升溫。P/C正常化是結構改善，但Contango臨界是新的警示——兩者並存，情緒處於「開始恐慌但尚未崩潰」的過渡帶。</div>
+        <div class="sit sit-wn" style="margin-bottom:10px;">P/C 0.62✅終於正常化｜但VX Contango +0.36臨界‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，雙向警示並存</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">P/C從昨日歷史極端0.23大幅跳升至0.62，終於回到正常值域（0.6–0.9）——CPI公布後市場開始認真買Put保護‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Gamma陷阱最高警戒解除。但VX Contango僅剩+0.36，VIX從19.88跳升至22.23，代表恐慌情緒正在升溫。P/C正常化是結構改善，但Contango臨界是新的警示——兩者並存，情緒處於「開始恐慌但尚未崩潰」的過渡帶。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">P/C Ratio</span><span class="irow-val g">0.62✅（昨0.23→今0.62，終於正常化）</span></div>
 <div class="irow"><span class="irow-name">VIX</span><span class="irow-val r">22.23（↑ 昨19.88，CPI後跳升）</span></div>
@@ -425,7 +425,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cRsk" onclick="tog('dRsk','cRsk')">
         <div class="c-lbl">Risk-on / Risk-off <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">Risk-off持續強化｜防禦連日領跑・非科技廣度相對撐住</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">SPLV REL5 +4.98%、SPHD REL5 +5.27%連日跑贏SPHB REL5 −2.49%，Risk-off框架已連續五日主導。RSP +0.76%、MDY +0.80%、IWM +0.32% 逆市正收，非科技廣度相對撐住；但SP_20MA%從63.2%下滑至56.5%，防禦撐不住的跡象開始浮現。NQ vs SP廣度分歧18.9%再創新高。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">SPLV REL5 +4.98%、SPHD REL5 +5.27%連日跑贏SPHB REL5 −2.49%，Risk-off框架已連續五日主導。RSP +0.76%、MDY +0.80%、IWM +0.32% 逆市正收‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，非科技廣度相對撐住；但SP_20MA%從63.2%下滑至56.5%，防禦撐不住的跡象開始浮現。NQ vs SP廣度分歧18.9%再創新高。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">SPMO Rank</span><span class="irow-val y">83｜REL5 −2.61%（動量短線持續弱）</span></div>
 <div class="irow"><span class="irow-name">SPHB Rank</span><span class="irow-val y">87｜REL5 −2.49%（高Beta短線弱）</span></div>
@@ -440,14 +440,14 @@ nav{scrollbar-width:thin}
 
     <!-- 展開①：資金流細節 -->
     <div class="det" id="dSit">
-      <div class="sumbox sumbox-g">CPI公布後三道防線格局維持：US10Y🔴仍在高位（第二道持續告警），油價🔴中東風險仍存，SOFR/IORB🟢流動性正常。最大警示是VX Contango僅+0.36，距Backwardation僅一步之遙——若明日繼續收窄翻轉，波動率市場將進入恐慌模式，與FOMC 6/17倒數6天高度重疊。MOVE 73.9略降是本日唯一防線改善訊號。</div>
+      <div class="sumbox sumbox-g">CPI公布後三道防線格局維持：US10Y🔴仍在高位（第二道持續告警），油價🔴中東風險仍存‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SOFR/IORB🟢流動性正常。最大警示是VX Contango僅+0.36，距Backwardation僅一步之遙——若明日繼續收窄翻轉，波動率市場將進入恐慌模式，與FOMC 6/17倒數6天高度重疊。MOVE 73.9略降是本日唯一防線改善訊號。</div>
       <div class="det-sub">三道防線</div>
       <table class="tbl">
         <thead><tr><th>防線</th><th>指標</th><th class="c">狀態</th><th>說明</th></tr></thead>
         <tbody>
-<tr><td><strong>第一道</strong></td><td>油價</td><td class="c cr">🔴 持續告警</td><td>USO 1D −2.85%（油價CPI後下跌），REL60 −3.52%（中期動能轉負）；中東風險仍存，但短線油價回落，通膨外生衝擊略緩</td></tr>
+<tr><td><strong>第一道</strong></td><td>油價</td><td class="c cr">🔴 持續告警</td><td>USO 1D −2.85%（油價CPI後下跌），REL60 −3.52%（中期動能轉負）；中東風險仍存‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但短線油價回落，通膨外生衝擊略緩</td></tr>
 <tr><td><strong>第二道</strong></td><td>US10Y</td><td class="c cr">🔴 持續告警</td><td>CPI公布後US10Y仍維持高位；TLT 1D +0.59%（債市略穩），但4.5%關卡壓制未解；FOMC 6/17前不確定性最高</td></tr>
-<tr><td><strong>第三道</strong></td><td>流動性</td><td class="c cg">🟢 正常</td><td>SOFR 3.60% / IORB 3.65%（−5bp）；VX Contango +0.36（仍正，但幾乎翻轉），貨幣市場未見系統性緊縮</td></tr>
+<tr><td><strong>第三道</strong></td><td>流動性</td><td class="c cg">🟢 正常</td><td>SOFR 3.60% / IORB 3.65%（−5bp）；VX Contango +0.36（仍正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但幾乎翻轉），貨幣市場未見系統性緊縮</td></tr>
 </tbody>
       </table>
       <div class="det-sub">利率細項</div>
@@ -464,12 +464,12 @@ nav{scrollbar-width:thin}
 
     <!-- 展開②：情緒細節 -->
     <div class="det" id="dTrg">
-      <div class="sumbox sumbox-r">P/C 0.62是今日最大結構改善——從昨日歷史極端0.23回到正常值域，代表CPI後市場開始認真購買Put保護，Gamma陷阱最高警戒解除。但VX Contango +0.36幾乎翻轉、VIX跳升至22.23，情緒處於「開始恐慌但尚未崩潰」的過渡帶。兩個訊號並存，代表市場正在從「過度樂觀裸奔」轉向「正常謹慎」，這是結構性正面的，但過渡期本身充滿波動。</div>
+      <div class="sumbox sumbox-r">P/C 0.62是今日最大結構改善——從昨日歷史極端0.23回到正常值域‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，代表CPI後市場開始認真購買Put保護，Gamma陷阱最高警戒解除。但VX Contango +0.36幾乎翻轉、VIX跳升至22.23，情緒處於「開始恐慌但尚未崩潰」的過渡帶。兩個訊號並存，代表市場正在從「過度樂觀裸奔」轉向「正常謹慎」，這是結構性正面的，但過渡期本身充滿波動。</div>
       <div class="lyr-hdr">🔴 結構情緒警示（中長期）</div>
       
 <div class="sig-row"><span class="sig-dot">🟢</span><span class="sig-name">S-① P/C Ratio 正常化</span><span class="sig-val" style="color:var(--green)">0.62✅</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨0.23→今0.62，CPI後市場買Put，回到正常值域（0.6–0.9）；Gamma陷阱最高警戒解除</span></div>
-<div class="sig-row"><span class="sig-dot">🔴</span><span class="sig-name">S-② VX Contango 臨界</span><span class="sig-val" style="color:var(--red)">+0.36</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨+0.63→今+0.36，持續收窄；翻轉Backwardation即進入恐慌模式，距此僅0.36點</span></div>
-<div class="sig-row"><span class="sig-dot">🔴</span><span class="sig-name">S-③ VIX 跳升</span><span class="sig-val" style="color:var(--red)">22.23</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨19.88→今22.23，CPI後恐慌情緒升溫；距恐慌閾值30仍有距離，但方向向上</span></div>
+<div class="sig-row"><span class="sig-dot">🔴</span><span class="sig-name">S-② VX Contango 臨界</span><span class="sig-val" style="color:var(--red)">+0.36</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨+0.63→今+0.36，持續收窄；翻轉Backwardation即進入恐慌模式‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，距此僅0.36點</span></div>
+<div class="sig-row"><span class="sig-dot">🔴</span><span class="sig-name">S-③ VIX 跳升</span><span class="sig-val" style="color:var(--red)">22.23</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨19.88→今22.23，CPI後恐慌情緒升溫；距恐慌閾值30仍有距離‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但方向向上</span></div>
 <div class="sig-row" style="margin-bottom:12px"><span class="sig-dot">🔴</span><span class="sig-name">S-④ HY OAS 微幅擴大</span><span class="sig-val" style="color:var(--red)">2.78%</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨2.75%→今2.78%，信用利差緩慢擴大中；仍偏緊，但方向值得追蹤</span></div>
 
       <div class="lyr-hdr" style="margin-top:10px;">🟡 短期情緒警示（即時行為）</div>
@@ -478,12 +478,12 @@ nav{scrollbar-width:thin}
 <div class="sig-row"><span class="sig-dot">🔴</span><span class="sig-name">T-② MEME 散戶繼續殺跌</span><span class="sig-val" style="color:var(--red)">1D −5.25%</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">REL5 −11.59%，散戶情緒持續惡化；投機情緒清洗尚未完成</span></div>
 <div class="sig-row"><span class="sig-dot">🟢</span><span class="sig-name">T-③ MOVE 略降</span><span class="sig-val" style="color:var(--green)">73.9</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨77.03→今73.9，債市波動略降；CPI靴子落地後短線債市壓力緩解</span></div>
 
-      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;"><strong>P/C 0.62正常化的意義：</strong>從昨日0.23到今日0.62是本輪最重要的情緒結構改善。正常的市場恐慌過程需要P/C升高——投資人開始認知風險並購買保護。這代表Gamma陷阱最惡劣的條件（做市商Short Put敞口極端龐大）正在緩解。然而P/C從0.23跳至0.62只是「回到正常」，並非「轉為樂觀」。配合VX Contango +0.36臨界，市場仍處於高度緊張但結構更健康的過渡帶。</div>
+      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;"><strong>P/C 0.62正常化的意義：</strong>從昨日0.23到今日0.62是本輪最重要的情緒結構改善。正常的市場恐慌過程需要P/C升高——投資人開始認知風險並購買保護。這代表Gamma陷阱最惡劣的條件（做市商Short Put敞口極端龐大）正在緩解。然而P/C從0.23跳至0.62只是「回到正常」，並非「轉為樂觀」。配合VX Contango +0.36臨界‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，市場仍處於高度緊張但結構更健康的過渡帶。</div>
     </div>
 
     <!-- 展開③：Risk-on/off 細節 -->
     <div class="det" id="dRsk">
-      <div class="sumbox sumbox-g">Risk-off框架連續五日主導，今日進一步強化。SPLV REL5 +4.98%、SPHQ REL5 +1.38%——防禦與品質因子雙雙跑贏。RSP/MDY/IWM逆市正收，非科技廣度相對健康。但SP_20MA%從63.2%下滑至56.5%（−6.7%），防禦板塊支撐開始出現疲態，若繼續下滑至50%則廣度全面惡化警示。</div>
+      <div class="sumbox sumbox-g">Risk-off框架連續五日主導‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，今日進一步強化。SPLV REL5 +4.98%、SPHQ REL5 +1.38%——防禦與品質因子雙雙跑贏。RSP/MDY/IWM逆市正收，非科技廣度相對健康。但SP_20MA%從63.2%下滑至56.5%（−6.7%），防禦板塊支撐開始出現疲態，若繼續下滑至50%則廣度全面惡化警示。</div>
       <div class="det-sub">第三層｜風格因子驗證（Top-Down 框架）</div>
       <table class="tbl">
         <thead><tr><th>ETF</th><th>中文名稱</th><th class="c">Rank</th><th class="c">REL5</th><th class="c">REL20</th><th class="c">REL60</th><th>判讀</th></tr></thead>
@@ -491,7 +491,7 @@ nav{scrollbar-width:thin}
 <tr><td>SPMO</td><td>S&P500 動量因子</td><td class="c cg">83</td><td class="c cr">−2.61%</td><td class="c cg">+1.54%</td><td class="c cg">+15.67%</td><td>REL5持續負值，動量短線全面轉弱；REL60仍強，中期結構待觀察</td></tr>
 <tr><td>SPHB</td><td>S&P500 高Beta因子</td><td class="c cg">87</td><td class="c cr">−2.49%</td><td class="c cg">+4.11%</td><td class="c cg">+11.06%</td><td>高Beta連日弱於防禦；REL20/60仍正，中期Risk-on框架尚存</td></tr>
 <tr class="hl"><td>SPHQ</td><td>S&P500 品質因子</td><td class="c cg">76</td><td class="c cg">+1.38%</td><td class="c cg">+4.56%</td><td class="c cg">+1.24%</td><td>三欄全正，今日最穩健因子；品質防禦持續在不確定環境中領跑</td></tr>
-<tr class="hl"><td>SPLV</td><td>S&P500 低波動因子</td><td class="c cy">27</td><td class="c cg">+4.98%</td><td class="c cg">+1.97%</td><td class="c cr">−11.60%</td><td>REL5連日領跑全市場，Risk-off主線；REL60仍大幅落後代表長線結構未修復</td></tr>
+<tr class="hl"><td>SPLV</td><td>S&P500 低波動因子</td><td class="c cy">27</td><td class="c cg">+4.98%</td><td class="c cg">+1.97%</td><td class="c cr">−11.60%</td><td>REL5連日領跑全市場‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Risk-off主線；REL60仍大幅落後代表長線結構未修復</td></tr>
 <tr><td>SPHD</td><td>S&P500 高息低波動</td><td class="c cy">37</td><td class="c cg">+5.27%</td><td class="c cg">+2.87%</td><td class="c cr">−9.06%</td><td>REL5 +5.27%今日最強因子，防禦高息吸引避險資金</td></tr>
 </tbody>
       </table>
@@ -510,10 +510,10 @@ nav{scrollbar-width:thin}
       <table class="tbl">
         <thead><tr><th>事件</th><th class="c">影響層級</th><th>說明</th></tr></thead>
         <tbody>
-<tr class="hl"><td>CPI（今日公布）</td><td class="c cy">🟡 靴子落地</td><td>CPI公布後市場開始買Put（P/C 0.23→0.62），短線恐慌情緒正常化；但US10Y仍高，升息定價未消</td></tr>
-<tr class="hl"><td>FOMC 6/17</td><td class="c cr">🔴 倒數6天</td><td>本輪最終引爆點；VX Contango +0.36臨界翻轉，FOMC前任何負面衝擊都可能觸發Backwardation</td></tr>
-<tr><td>VX Contango +0.36</td><td class="c cr">🔴 最高警示</td><td>一週內從+2.67→+1.10→+0.63→+0.36，快速收窄；翻轉即進入恐慌模式，與FOMC 6/17倒數重疊</td></tr>
-<tr><td>NQ_20MA% 37.6%</td><td class="c cr">🔴 本輪新低</td><td>從6/5高點58.4%連跌至37.6%，累計跌20.8個百分點；科技廣度全面崩退，無改善跡象</td></tr>
+<tr class="hl"><td>CPI（今日公布）</td><td class="c cy">🟡 靴子落地</td><td>CPI公布後市場開始買Put（P/C 0.23→0.62），短線恐慌情緒正常化；但US10Y仍高‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，升息定價未消</td></tr>
+<tr class="hl"><td>FOMC 6/17</td><td class="c cr">🔴 倒數6天</td><td>本輪最終引爆點；VX Contango +0.36臨界翻轉‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，FOMC前任何負面衝擊都可能觸發Backwardation</td></tr>
+<tr><td>VX Contango +0.36</td><td class="c cr">🔴 最高警示</td><td>一週內從+2.67→+1.10→+0.63→+0.36，快速收窄；翻轉即進入恐慌模式‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，與FOMC 6/17倒數重疊</td></tr>
+<tr><td>NQ_20MA% 37.6%</td><td class="c cr">🔴 本輪新低</td><td>從6/5高點58.4%連跌至37.6%，累計跌20.8個百分點；科技廣度全面崩退‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，無改善跡象</td></tr>
 </tbody>
       </table>
     </div>
@@ -533,22 +533,22 @@ nav{scrollbar-width:thin}
     <div class="sc-hdr">▲ 強勢（三欄同向確立）</div>
     
 <div class="sc-item" onclick="togSC('sd1',this)"><span class="sc-tk">DRAM 🔥老龍頭廣度待修復</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">半導體記憶體｜Rank99</span><span class="sc-arr">▼</span></span></div>
-<div id="sd1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −1.09%，REL5 −11.85%（本週仍大幅負值）；REL20 +10.46% / REL60 +104.20%中長線結構完整，YTD +115.63%。REL5距翻正還需本週持續反彈，是主線動能修復的先行指標</div></div>
+<div id="sd1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −1.09%，REL5 −11.85%（本週仍大幅負值）；REL20 +10.46% / REL60 +104.20%中長線結構完整‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，YTD +115.63%。REL5距翻正還需本週持續反彈，是主線動能修復的先行指標</div></div>
 
 <div class="sc-item" onclick="togSC('sd2',this)"><span class="sc-tk">SOXX 🔥老龍頭廣度待修復</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">費城半導體｜Rank96</span><span class="sc-arr">▼</span></span></div>
-<div id="sd2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −1.63%，REL5 −6.42%；REL20 +7.12% / REL60 +54.74%，YTD +86.66%。中長線結構仍正，REL5待翻正</div></div>
+<div id="sd2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −1.63%，REL5 −6.42%；REL20 +7.12% / REL60 +54.74%，YTD +86.66%。中長線結構仍正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，REL5待翻正</div></div>
 
 <div class="sc-item" onclick="togSC('sd3',this)"><span class="sc-tk">CIBR 資安 👀相對最抗跌</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">網路資安｜Rank82</span><span class="sc-arr">▼</span></span></div>
-<div id="sd3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −2.08%，REL5 −5.72%；REL20 +11.90% / REL60 +18.40%，YTD +18.04%。本波修正中REL20最強的科技子板塊，韌性持續</div></div>
+<div id="sd3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −2.08%，REL5 −5.72%；REL20 +11.90% / REL60 +18.40%，YTD +18.04%。本波修正中REL20最強的科技子板塊‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，韌性持續</div></div>
 
 <div class="sc-item" onclick="togSC('sd4',this)"><span class="sc-tk">QTUM / SNSR AI周邊</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">量子/IoT｜Rank92/89</span><span class="sc-arr">▼</span></span></div>
-<div id="sd4" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">QTUM REL20 +6.13% / REL60 +28.18%；SNSR REL20 +5.94% / REL60 +20.45%——兩者中長線結構均完整，REL5待修復</div></div>
+<div id="sd4" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">QTUM REL20 +6.13% / REL60 +28.18%；SNSR REL20 +5.94% / REL60 +20.45%——兩者中長線結構均完整‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，REL5待修復</div></div>
 
 <div class="sc-item" onclick="togSC('sd5',this)"><span class="sc-tk">IHI / XHE 醫療設備 🔄Risk-off強勢</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">醫療器械｜Rank20/35</span><span class="sc-arr">▼</span></span></div>
-<div id="sd5" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">IHI 1D +2.17%，REL5 +7.25% / REL20 +5.72%（雙正）；XHE 1D +2.52%，REL5 +8.75% / REL20 +7.42%（雙正）——Risk-off環境下醫療設備短中線強勢持續，是本波修正中最突出的防禦輪動受益板塊</div></div>
+<div id="sd5" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">IHI 1D +2.17%，REL5 +7.25% / REL20 +5.72%（雙正）；XHE 1D +2.52%，REL5 +8.75% / REL20 +7.42%（雙正）——Risk-off環境下醫療設備短中線強勢持續‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是本波修正中最突出的防禦輪動受益板塊</div></div>
 
 <div class="sc-item" onclick="togSC('sd6',this)"><span class="sc-tk">MJ 大麻股 👀政策主題</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">大麻ETF｜Rank44</span><span class="sc-arr">▼</span></span></div>
-<div id="sd6" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">REL5 +8.53% / REL20 +4.41% / REL60 +1.10%，三欄逐步正向——政策受益主題，連日逆市走強，但1D −2.05%今日轉弱；動能方向待觀察</div></div>
+<div id="sd6" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">REL5 +8.53% / REL20 +4.41% / REL60 +1.10%，三欄逐步正向——政策受益主題‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，連日逆市走強，但1D −2.05%今日轉弱；動能方向待觀察</div></div>
 
   </div>
 
@@ -557,10 +557,10 @@ nav{scrollbar-width:thin}
     <div class="sc-hdr">◎ 轉強觀察（REL5翻正，REL20待確認）</div>
     
 <div class="sc-item" onclick="togSC('sw1',this)"><span class="sc-tk">TLT 長債 🔄CPI後避險</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">長期國債ETF｜Rank29</span><span class="sc-arr">▼</span></span></div>
-<div id="sw1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D +0.59%，REL5 +2.06% / REL20 +1.09%（雙正）——CPI公布後債市略避險，短中線轉正；REL60 −13.55%長線仍落後，避險需求短線啟動但非趨勢性轉向</div></div>
+<div id="sw1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D +0.59%，REL5 +2.06% / REL20 +1.09%（雙正）——CPI公布後債市略避險‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，短中線轉正；REL60 −13.55%長線仍落後，避險需求短線啟動但非趨勢性轉向</div></div>
 
 <div class="sc-item" onclick="togSC('sw2',this)"><span class="sc-tk">RSP / IWM 廣度韌性持續</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">等權/小型股｜Rank57/75</span><span class="sc-arr">▼</span></span></div>
-<div id="sw2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">RSP REL5 +2.25% / REL20 +3.80%（雙正），1D +0.76%；IWM REL5 +1.36% / REL20 +1.54% / REL60 +4.42%（三欄全正），1D +0.32%——非科技廣度連日逆市正收，是SP_20MA% 56.5%仍撐住的主因</div></div>
+<div id="sw2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">RSP REL5 +2.25% / REL20 +3.80%（雙正），1D +0.76%；IWM REL5 +1.36% / REL20 +1.54% / REL60 +4.42%（三欄全正），1D +0.32%——非科技廣度連日逆市正收‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是SP_20MA% 56.5%仍撐住的主因</div></div>
 
   </div>
 
@@ -569,13 +569,13 @@ nav{scrollbar-width:thin}
     <div class="sc-hdr">△ 轉弱（REL5惡化，投機退潮）</div>
     
 <div class="sc-item" onclick="togSC('st1',this)"><span class="sc-tk">QCLN / TAN 清潔能源 🔴主線回落</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">清潔/太陽能｜Rank73/60</span><span class="sc-arr">▼</span></span></div>
-<div id="st1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">QCLN REL5 −9.53% / REL20 −3.28%（短中線雙負），1D −2.26%；TAN REL5 −9.76% / REL20 −2.39%——清潔能源本波修正中跌幅加深，REL20已翻負，中線動能轉弱</div></div>
+<div id="st1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">QCLN REL5 −9.53% / REL20 −3.28%（短中線雙負），1D −2.26%；TAN REL5 −9.76% / REL20 −2.39%——清潔能源本波修正中跌幅加深‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，REL20已翻負，中線動能轉弱</div></div>
 
 <div class="sc-item" onclick="togSC('st2',this)"><span class="sc-tk">DXYZ 🔴投機清洗加速</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">私募科技百強｜Rank61</span><span class="sc-arr">▼</span></span></div>
-<div id="st2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −11.55%，REL5 −11.89% / REL20 −32.82%——投機尾端連續重挫加速，清洗動作強烈；REL60 +22.23%長線結構仍存，但短中線動能徹底斷裂</div></div>
+<div id="st2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −11.55%，REL5 −11.89% / REL20 −32.82%——投機尾端連續重挫加速‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，清洗動作強烈；REL60 +22.23%長線結構仍存，但短中線動能徹底斷裂</div></div>
 
 <div class="sc-item" onclick="togSC('st3',this)"><span class="sc-tk">MEME 🔴散戶情緒繼續出清</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">迷因股ETF｜Rank78</span><span class="sc-arr">▼</span></span></div>
-<div id="st3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −5.25%，REL5 −11.59% / REL20 −6.66%——散戶持倉持續清洗；REL60 +27.93%長線仍正，但短中線情緒出清尚未完成</div></div>
+<div id="st3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">1D −5.25%，REL5 −11.59% / REL20 −6.66%——散戶持倉持續清洗；REL60 +27.93%長線仍正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但短中線情緒出清尚未完成</div></div>
 
   </div>
 
@@ -584,16 +584,16 @@ nav{scrollbar-width:thin}
     <div class="sc-hdr">▼ 弱勢（三欄全負，出清區）</div>
     
 <div class="sc-item" onclick="togSC('sx1',this)"><span class="sc-tk">GDX / SIL 金銀礦 避險失效</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">金礦/銀礦｜Rank5/6</span><span class="sc-arr">▼</span></span></div>
-<div id="sx1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 GDX REL5 −6.44% / REL20 −18.66% / REL60 −23.37%；SIL REL5 −8.81% / REL20 −23.49%——三欄全負，GLD 1D −1.63%，CPI後黃金繼續下跌，避險資產失效格局持續</div></div>
+<div id="sx1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 GDX REL5 −6.44% / REL20 −18.66% / REL60 −23.37%；SIL REL5 −8.81% / REL20 −23.49%——三欄全負‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，GLD 1D −1.63%，CPI後黃金繼續下跌，避險資產失效格局持續</div></div>
 
 <div class="sc-item" onclick="togSC('sx2',this)"><span class="sc-tk">KWEB 中概</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">中概ETF｜Rank3</span><span class="sc-arr">▼</span></span></div>
-<div id="sx2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −1.47% / REL20 −13.64% / REL60 −22.47%，YTD −23.05%——三欄全負，全市場最弱之一，規避</div></div>
+<div id="sx2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −1.47% / REL20 −13.64% / REL60 −22.47%，YTD −23.05%——三欄全負‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，全市場最弱之一，規避</div></div>
 
 <div class="sc-item" onclick="togSC('sx3',this)"><span class="sc-tk">URA 鈾礦</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">鈾礦ETF｜Rank13</span><span class="sc-arr">▼</span></span></div>
-<div id="sx3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −10.16% / REL20 −16.53% / REL60 −21.52%，1D −3.92%——三欄全負加速，規避</div></div>
+<div id="sx3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −10.16% / REL20 −16.53% / REL60 −21.52%，1D −3.92%——三欄全負加速‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，規避</div></div>
 
 <div class="sc-item" onclick="togSC('sx4',this)"><span class="sc-tk">FINX 金融科技</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">金融科技ETF｜Rank12</span><span class="sc-arr">▼</span></span></div>
-<div id="sx4" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −1.09% / REL20 −4.17% / REL60 −13.25%，YTD −19.10%——三欄全負，持續出清區</div></div>
+<div id="sx4" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −1.09% / REL20 −4.17% / REL60 −13.25%，YTD −19.10%——三欄全負‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，持續出清區</div></div>
 
   </div>
 </div>
@@ -602,9 +602,9 @@ nav{scrollbar-width:thin}
 <div class="rotation-verdict">
   <div class="rv-title">⚡ 板塊強弱對位小結：<strong>P/C正常化是最大改善・NQ廣度37.6%創新低・IHI/XHE醫療設備Risk-off主線確立</strong></div>
   <div class="rv-txt">
-<span style="color:var(--green);font-weight:700;">• 最大改善——P/C 0.62正常化：</span>從昨日歷史極端0.23回到正常值域，是本輪情緒結構最重要的改善。Gamma陷阱最高警戒解除，做市商Short Put敞口開始正常化。這是市場恐慌過程中的「第一步確認」——不代表底部，但代表最危險的Gamma結構已開始修復。<br><br>
-<span style="color:var(--red);font-weight:700;">• 廣度惡化——NQ_20MA% 37.6%創本輪新低：</span>從6/5高點58.4%連跌至37.6%，累計跌20.8個百分點。科技廣度全面崩退，超過六成那斯達克個股在20MA以下。IWM三欄全正、RSP雙正是廣度版圖中唯一亮點，代表非科技板塊仍相對健康。<br><br>
-<span style="color:var(--yellow);font-weight:700;">• Risk-off新主線——IHI/XHE醫療設備：</span><em>IHI REL5 +7.25% / REL20 +5.72%，XHE REL5 +8.75% / REL20 +7.42%——短中線雙正且連日走強，是本波修正中最清晰的防禦輪動主線，取代COPX/XME（已確認失敗）成為新的輪動觀察焦點。</em>
+<span style="color:var(--green);font-weight:700;">• 最大改善——P/C 0.62正常化：</span>從昨日歷史極端0.23回到正常值域‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是本輪情緒結構最重要的改善。Gamma陷阱最高警戒解除，做市商Short Put敞口開始正常化。這是市場恐慌過程中的「第一步確認」——不代表底部，但代表最危險的Gamma結構已開始修復。<br><br>
+<span style="color:var(--red);font-weight:700;">• 廣度惡化——NQ_20MA% 37.6%創本輪新低：</span>從6/5高點58.4%連跌至37.6%，累計跌20.8個百分點。科技廣度全面崩退‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，超過六成那斯達克個股在20MA以下。IWM三欄全正、RSP雙正是廣度版圖中唯一亮點，代表非科技板塊仍相對健康。<br><br>
+<span style="color:var(--yellow);font-weight:700;">• Risk-off新主線——IHI/XHE醫療設備：</span><em>IHI REL5 +7.25% / REL20 +5.72%，XHE REL5 +8.75% / REL20 +7.42%——短中線雙正且連日走強‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是本波修正中最清晰的防禦輪動主線，取代COPX/XME（已確認失敗）成為新的輪動觀察焦點。</em>
 </div>
 </div>
 <!-- /板塊強弱對位 -->
@@ -646,7 +646,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：NQ20 -->
   <div class="bc-det" id="dNQ20">
-    <div class="bc-sum">🔍 NQ 20MA% 37.6%，從6/5高點58.4%連跌至今，累計跌20.8個百分點，創本輪最低。超過六成那斯達克個股在20MA以下且無改善跡象。科技廣度回到50%是最低修復確認門檻，目前距此還有12.4個百分點。</div>
+    <div class="bc-sum">🔍 NQ 20MA% 37.6%，從6/5高點58.4%連跌至今‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，累計跌20.8個百分點，創本輪最低。超過六成那斯達克個股在20MA以下且無改善跡象。科技廣度回到50%是最低修復確認門檻，目前距此還有12.4個百分點。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">NQ 20MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/11（今）</td><td class="c cr">37.6%</td><td>↓↓ 創本輪新低，S−加速惡化</td></tr>
@@ -658,7 +658,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：SP20 -->
   <div class="bc-det" id="dSP20">
-    <div class="bc-sum">🔍 SP 20MA% 56.5%，昨63.2%→今56.5%（−6.7%），防禦板塊支撐開始出現疲態。雖仍在50%以上健康區間，但下滑速度加快。若繼續跌至50%以下，廣度全面告警。</div>
+    <div class="bc-sum">🔍 SP 20MA% 56.5%，昨63.2%→今56.5%（−6.7%），防禦板塊支撐開始出現疲態。雖仍在50%以上健康區間‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但下滑速度加快。若繼續跌至50%以下，廣度全面告警。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">SP 20MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/11（今）</td><td class="c cg">56.5%</td><td>↓ −6.7%，防禦開始撐不住</td></tr>
@@ -670,7 +670,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：NQ50 -->
   <div class="bc-det" id="dNQ50">
-    <div class="bc-sum">🔍 NQ 50MA% 44.6%，昨51.5%→今44.6%（−6.9%），正式跌破50%確認L−。科技中期廣度全面告警，中期趨勢結構惡化確認。修復門檻：重新站回50%且持續。</div>
+    <div class="bc-sum">🔍 NQ 50MA% 44.6%，昨51.5%→今44.6%（−6.9%），正式跌破50%確認L−。科技中期廣度全面告警‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，中期趨勢結構惡化確認。修復門檻：重新站回50%且持續。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">NQ 50MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/11（今）</td><td class="c cr">44.6%</td><td>↓↓ 跌破50%，L−確認</td></tr>
@@ -682,7 +682,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：SP50 -->
   <div class="bc-det" id="dSP50">
-    <div class="bc-sum">🔍 SP 50MA% 51.5%，昨57.7%→今51.5%（−6.2%），接近50%臨界，情境L±。若跌破50%則大盤中期廣度全面惡化，是最後一道廣度防線。</div>
+    <div class="bc-sum">🔍 SP 50MA% 51.5%，昨57.7%→今51.5%（−6.2%），接近50%臨界‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，情境L±。若跌破50%則大盤中期廣度全面惡化，是最後一道廣度防線。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">SP 50MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/11（今）</td><td class="c cy">51.5%</td><td>↓ −6.2%，接近50%臨界，L±</td></tr>
@@ -694,7 +694,7 @@ nav{scrollbar-width:thin}
 </div>
 
 <!-- 廣度總結 -->
-<div class="breadth-verdict"><strong>廣度框架全面惡化：S−（NQ_20MA% 37.6%，創本輪新低）/ M+（SP_20MA% 56.5%，防禦開始撐不住）/ L−（NQ_50MA% 44.6%，跌破50%確認）/ L±（SP_50MA% 51.5%，最後防線臨界）。</strong>NQ vs SP廣度分歧18.9%再創新高。最後一道廣度防線：SP_50MA% 51.5%——若跌破50%，廣度全面崩退，多方廣度基礎完全消失。IWM三欄全正是廣度版圖中唯一亮點，代表非科技小型股仍相對健康，是SP廣度的最後緩衝。<em>廣度修復最低確認門檻：NQ_20MA%回到45%+且SP_50MA%守住50%——兩者同時成立才代表廣度止跌。</em></div>
+<div class="breadth-verdict"><strong>廣度框架全面惡化：S−（NQ_20MA% 37.6%，創本輪新低）/ M+（SP_20MA% 56.5%，防禦開始撐不住）/ L−（NQ_50MA% 44.6%，跌破50%確認）/ L±（SP_50MA% 51.5%，最後防線臨界）。</strong>NQ vs SP廣度分歧18.9%再創新高。最後一道廣度防線：SP_50MA% 51.5%——若跌破50%，廣度全面崩退‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，多方廣度基礎完全消失。IWM三欄全正是廣度版圖中唯一亮點，代表非科技小型股仍相對健康，是SP廣度的最後緩衝。<em>廣度修復最低確認門檻：NQ_20MA%回到45%+且SP_50MA%守住50%——兩者同時成立才代表廣度止跌。</em></div>
 <!-- /市場廣度 -->
 
 
@@ -715,7 +715,7 @@ nav{scrollbar-width:thin}
 
 <!-- 展開區 -->
 <div id="gammaDet" class="gamma-det">
-  <div class="gamma-det-note">QQQ ~$720（NQ 28,635換算）｜Max Pain $684（不變，到期日6/18，距今7天）｜現價溢價~$36（+~5.3%）｜Gamma Flip帶 $700–720（現價在Gamma Flip帶上緣）｜P/C 0.62✅正常化｜VX Contango +0.36臨界</div>
+  <div class="gamma-det-note">QQQ ~$720（NQ 28,635換算）｜Max Pain $684（不變‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，到期日6/18，距今7天）｜現價溢價~$36（+~5.3%）｜Gamma Flip帶 $700–720（現價在Gamma Flip帶上緣）｜P/C 0.62✅正常化｜VX Contango +0.36臨界</div>
   <table class="gtbl" style="margin-bottom:14px">
     <thead>
       <tr><th>層級</th><th>QQQ</th><th style="color:var(--orange)">NQ! 等效</th><th>判讀</th><th>OI依據</th></tr>
@@ -730,11 +730,11 @@ nav{scrollbar-width:thin}
   </table>
   <div class="g-mech" style="margin-bottom:10px">
     <div class="g-mech-title">做市商行為機制（多空情境）</div>
-    <div class="g-mech-txt"><span style="color:var(--green);font-weight:700;">• P/C 0.62正常化改善Gamma結構：</span>昨日0.23歷史極端→今日0.62正常值域，做市商Short Put敞口開始正常化，最惡劣的Gamma陷阱條件緩解。<strong>QQQ ~$720恰在Gamma Flip帶上緣，是今日最關鍵的多空臨界位。</strong><br><br><span style="color:var(--green);font-weight:700;">• 對多方有利：</span>守住$720並逐步向$750靠攏→做市商Delta方向維持多性，P/C正常化後助漲機制恢復；FOMC 6/17鴿派→Gamma助漲至$750+。<br><br><span style="color:var(--red);font-weight:700;">• 對空方有利：</span>跌破$700 Gamma Flip下緣→即使P/C已正常化，跌破關鍵支撐仍會觸發止損賣壓；VX Contango翻轉Backwardation疊加是最大放大器。</div>
+    <div class="g-mech-txt"><span style="color:var(--green);font-weight:700;">• P/C 0.62正常化改善Gamma結構：</span>昨日0.23歷史極端→今日0.62正常值域‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，做市商Short Put敞口開始正常化，最惡劣的Gamma陷阱條件緩解。<strong>QQQ ~$720恰在Gamma Flip帶上緣，是今日最關鍵的多空臨界位。</strong><br><br><span style="color:var(--green);font-weight:700;">• 對多方有利：</span>守住$720並逐步向$750靠攏→做市商Delta方向維持多性‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，P/C正常化後助漲機制恢復；FOMC 6/17鴿派→Gamma助漲至$750+。<br><br><span style="color:var(--red);font-weight:700;">• 對空方有利：</span>跌破$700 Gamma Flip下緣→即使P/C已正常化‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，跌破關鍵支撐仍會觸發止損賣壓；VX Contango翻轉Backwardation疊加是最大放大器。</div>
   </div>
   <div class="g-mech yel" style="margin-bottom:0">
     <div class="g-mech-title">Max Pain 重力場機制</div>
-    <div class="g-mech-txt"><span style="color:var(--yellow);font-weight:700;">• Max Pain $684 引力持續：</span>到期日6/18距今7天，Max Pain引力已達最強水位。現價~$720距Max Pain $684約$36（+5.3%），引力相當強烈。P/C 0.62正常化代表Put保護增加，做市商Short Put敞口降低，Max Pain引力的「強制下拉」效應略緩。<br><br><span style="color:var(--accent);font-weight:700;">• 最終引爆序列：</span><em>FOMC 6/17（倒數6天）→ 期權到期 6/18（倒數7天）。P/C 0.62正常化改善了最壞情境，但VX Contango +0.36臨界翻轉是新的不確定性。FOMC措辭決定Gamma最終方向：鴿派→助漲至$750；鷹派→跌破$700，VX Backwardation觸發，速跌至$684。</em></div>
+    <div class="g-mech-txt"><span style="color:var(--yellow);font-weight:700;">• Max Pain $684 引力持續：</span>到期日6/18距今7天‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Max Pain引力已達最強水位。現價~$720距Max Pain $684約$36（+5.3%），引力相當強烈。P/C 0.62正常化代表Put保護增加，做市商Short Put敞口降低，Max Pain引力的「強制下拉」效應略緩。<br><br><span style="color:var(--accent);font-weight:700;">• 最終引爆序列：</span><em>FOMC 6/17（倒數6天）→ 期權到期 6/18（倒數7天）。P/C 0.62正常化改善了最壞情境‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但VX Contango +0.36臨界翻轉是新的不確定性。FOMC措辭決定Gamma最終方向：鴿派→助漲至$750；鷹派→跌破$700，VX Backwardation觸發，速跌至$684。</em></div>
   </div>
 </div>
 <!-- /Gamma 防線 -->
@@ -753,9 +753,9 @@ nav{scrollbar-width:thin}
   <div class="syn-blk">
     <div class="syn-h">一、核心要點</div>
     <div class="syn-txt">
-<strong>要點一｜P/C 0.62正常化——最大結構改善：</strong>從昨日歷史極端0.23大幅跳升至0.62，終於回到正常值域（0.6–0.9）。CPI公布後市場開始認真購買Put保護，Gamma陷阱最高警戒解除，做市商Short Put敞口開始正常化。這是本輪情緒結構最重要的改善，代表市場從「過度樂觀裸奔」轉向「正常謹慎」。但這是第一步，不代表底部確認。<br><br>
-<strong>要點二｜廣度全面惡化，NQ_20MA% 37.6%創本輪新低：</strong>NQ_20MA% 從6/5高點58.4%連跌至37.6%，累計跌20.8個百分點。NQ_50MA% 44.6%跌破50%確認L−，SP_50MA% 51.5%是最後廣度防線。唯IWM三欄全正（REL5/REL20/REL60）、RSP REL5/REL20雙正——非科技廣度仍相對健康，是廣度版圖中唯一亮點。<br><br>
-<strong>要點三｜VX Contango +0.36臨界，FOMC 6/17倒數6天：</strong>一週內從+2.67快速收窄至+0.36，距翻轉Backwardation（恐慌模式）僅一步之遙。VIX從19.88跳升至22.23，配合FOMC 6/17倒數6天，本輪最終引爆視窗已到最後倒計時。IHI/XHE醫療設備成為最清晰的Risk-off輪動新主線（REL5雙超+7%），取代COPX/XME。
+<strong>要點一｜P/C 0.62正常化——最大結構改善：</strong>從昨日歷史極端0.23大幅跳升至0.62，終於回到正常值域（0.6–0.9）。CPI公布後市場開始認真購買Put保護‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Gamma陷阱最高警戒解除，做市商Short Put敞口開始正常化。這是本輪情緒結構最重要的改善，代表市場從「過度樂觀裸奔」轉向「正常謹慎」。但這是第一步，不代表底部確認。<br><br>
+<strong>要點二｜廣度全面惡化，NQ_20MA% 37.6%創本輪新低：</strong>NQ_20MA% 從6/5高點58.4%連跌至37.6%，累計跌20.8個百分點。NQ_50MA% 44.6%跌破50%確認L−，SP_50MA% 51.5%是最後廣度防線。唯IWM三欄全正（REL5/REL20/REL60）、RSP REL5/REL20雙正——非科技廣度仍相對健康‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是廣度版圖中唯一亮點。<br><br>
+<strong>要點三｜VX Contango +0.36臨界，FOMC 6/17倒數6天：</strong>一週內從+2.67快速收窄至+0.36，距翻轉Backwardation（恐慌模式）僅一步之遙。VIX從19.88跳升至22.23，配合FOMC 6/17倒數6天‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，本輪最終引爆視窗已到最後倒計時。IHI/XHE醫療設備成為最清晰的Risk-off輪動新主線（REL5雙超+7%），取代COPX/XME。
 </div>
   </div>
 
@@ -763,9 +763,9 @@ nav{scrollbar-width:thin}
   <div class="syn-blk">
     <div class="syn-h">二、市場結構快照｜廣度拉鋸動態分析</div>
     <div class="syn-txt">
-<strong>【廣度格局：全面惡化，非科技是最後防線】</strong>NQ_20MA% 37.6%（S−）、NQ_50MA% 44.6%（L−）——科技廣度雙雙跌破50%，全面告警。SP_20MA% 56.5%（↓ 開始下滑）、SP_50MA% 51.5%（L±，最後防線）——大盤廣度靠非科技板塊（IWM/RSP/MDY逆市正收）苦撐。NQ vs SP分歧18.9%創本輪最大，廣度分裂格局極端化。<br><br>
-<strong>【Risk-off輪動：醫療設備接棒成新主線】</strong>IHI REL5 +7.25% / REL20 +5.72%，XHE REL5 +8.75% / REL20 +7.42%——短中線雙正且連日強勢，成為本波修正中最清晰的防禦輪動主線。SPLV REL5 +4.98%、SPHD REL5 +5.27%連日跑贏，Risk-off框架已連續確認五日。TLT 1D +0.59%，CPI後債市略有避險需求。<br><br>
-<strong>【Gamma結構：P/C正常化改善最壞情境，但VX臨界是新風險】</strong>P/C 0.62正常化→做市商Short Put敞口降低→Gamma陷阱緩解。QQQ ~$720恰在Gamma Flip帶上緣，是多空最關鍵臨界位。VX Contango +0.36幾乎翻轉，若FOMC前觸發Backwardation，恐慌情緒將與期權到期6/18高度重疊，是最後一個系統性引爆視窗。
+<strong>【廣度格局：全面惡化，非科技是最後防線】</strong>NQ_20MA% 37.6%（S−）、NQ_50MA% 44.6%（L−）——科技廣度雙雙跌破50%，全面告警。SP_20MA% 56.5%（↓ 開始下滑）、SP_50MA% 51.5%（L±，最後防線）——大盤廣度靠非科技板塊（IWM/RSP/MDY逆市正收）苦撐。NQ vs SP分歧18.9%創本輪最大‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度分裂格局極端化。<br><br>
+<strong>【Risk-off輪動：醫療設備接棒成新主線】</strong>IHI REL5 +7.25% / REL20 +5.72%，XHE REL5 +8.75% / REL20 +7.42%——短中線雙正且連日強勢‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，成為本波修正中最清晰的防禦輪動主線。SPLV REL5 +4.98%、SPHD REL5 +5.27%連日跑贏，Risk-off框架已連續確認五日。TLT 1D +0.59%，CPI後債市略有避險需求。<br><br>
+<strong>【Gamma結構：P/C正常化改善最壞情境，但VX臨界是新風險】</strong>P/C 0.62正常化→做市商Short Put敞口降低→Gamma陷阱緩解。QQQ ~$720恰在Gamma Flip帶上緣‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是多空最關鍵臨界位。VX Contango +0.36幾乎翻轉，若FOMC前觸發Backwardation，恐慌情緒將與期權到期6/18高度重疊，是最後一個系統性引爆視窗。
 </div>
   </div>
 
@@ -782,20 +782,20 @@ nav{scrollbar-width:thin}
           
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ 情緒 / Gamma</strong><br>
 <span class="trig-num trig-bull">①</span> <span class="trigger">P/C 0.62正常化已確認✅</span><br>
-→ Gamma陷阱最高警戒解除，做市商敞口開始正常化；這是多方情緒修復的第一步確認<br><br>
+→ Gamma陷阱最高警戒解除‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，做市商敞口開始正常化；這是多方情緒修復的第一步確認<br><br>
 
 <span class="trig-num">②</span> <span class="trigger">QQQ 守住 $720 Gamma Flip帶上緣</span><br>
-→ 多空臨界位守住，做市商Delta維持多性，Max Pain $684引力可控；可逐步向$750靠攏<br><br>
+→ 多空臨界位守住‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，做市商Delta維持多性，Max Pain $684引力可控；可逐步向$750靠攏<br><br>
 
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ FOMC / 廣度</strong><br>
 <span class="trig-num">③</span> <span class="trigger">FOMC 6/17 措辭中性或偏鴿</span><br>
-→ 升息定價降溫，折現率壓力解除，NQ廣度開始修復，Gamma助漲釋放至$750+<br><br>
+→ 升息定價降溫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，折現率壓力解除，NQ廣度開始修復，Gamma助漲釋放至$750+<br><br>
 
 <span class="trig-num">④</span> <span class="trigger">NQ_20MA% 止跌回到 42% 以上</span><br>
 → 科技廣度止跌訊號，配合主線REL5翻正，廣度修復第一步確認<br><br>
 
 <span class="trig-num">⑤</span> <span class="trigger">SP_50MA% 守住 50%（目前51.5%，臨界）</span><br>
-→ 大盤廣度最後防線守住，M+結構不崩，多方廣度基礎維持
+→ 大盤廣度最後防線守住‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，M+結構不崩，多方廣度基礎維持
 
         </div>
       </div>
@@ -807,7 +807,7 @@ nav{scrollbar-width:thin}
           
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ 波動率 / Gamma</strong><br>
 <span class="trig-num trig-bear">①</span> <span class="trigger">VX Contango 翻轉為 Backwardation</span><br>
-→ 🚨距翻轉僅+0.36！波動率市場進入恐慌模式；配合FOMC 6/17倒數6天，系統性拋售風險極高；VIX目標 <span class="target">28–32</span><br><br>
+→ 🚨距翻轉僅+0.36！波動率市場進入恐慌模式；配合FOMC 6/17倒數6天‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，系統性拋售風險極高；VIX目標 <span class="target">28–32</span><br><br>
 
 <span class="trig-num">②</span> <span class="trigger">QQQ 跌破 $700 Gamma Flip帶下緣</span><br>
 → 即使P/C已正常化，關鍵支撐跌破觸發止損賣壓；速跌至 <span class="target">$684</span>（Max Pain）→ <span class="target">$655</span><br><br>
@@ -833,7 +833,7 @@ nav{scrollbar-width:thin}
     <!-- 多空拉鋸焦點 -->
     <div style="background:rgba(0,200,240,.04);border:1px solid rgba(0,200,240,.2);border-radius:3px;padding:14px 16px;margin-top:16px;">
       <div style="font-size:calc(var(--fs)*.77);letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">當前多空拉鋸焦點</div>
-      <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">P/C 0.62正常化是今日最大多方改善——Gamma陷阱最高警戒解除，市場結構從「歷史極端裸奔」回到正常謹慎。但廣度繼續惡化（NQ_20MA% 37.6%創新低）、VX Contango +0.36幾乎翻轉、FOMC 6/17倒數6天——空方壓力仍在結構性主導。<strong>今日最關鍵臨界：QQQ ~$720恰在Gamma Flip帶上緣，空方條件①（VX Backwardation翻轉）是本週最高優先監控事件，配合FOMC 6/17倒數6天，是本輪最終引爆視窗的最後倒計時。多方條件①（P/C正常化）已確認，是底部修復過程開始的第一步訊號——但底部本身需要技術訊號、籌碼、情緒三面同時到位才能確認。</strong></div>
+      <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">P/C 0.62正常化是今日最大多方改善——Gamma陷阱最高警戒解除‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，市場結構從「歷史極端裸奔」回到正常謹慎。但廣度繼續惡化（NQ_20MA% 37.6%創新低）、VX Contango +0.36幾乎翻轉、FOMC 6/17倒數6天——空方壓力仍在結構性主導。<strong>今日最關鍵臨界：QQQ ~$720恰在Gamma Flip帶上緣‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，空方條件①（VX Backwardation翻轉）是本週最高優先監控事件，配合FOMC 6/17倒數6天，是本輪最終引爆視窗的最後倒計時。多方條件①（P/C正常化）已確認，是底部修復過程開始的第一步訊號——但底部本身需要技術訊號、籌碼、情緒三面同時到位才能確認。</strong></div>
     </div>
   </div>
 </div>
@@ -843,7 +843,7 @@ nav{scrollbar-width:thin}
 
 <!-- ── 頁尾 ── -->
 <div class="ftr">
-  <div class="disc">本報告僅供研究參考，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
+  <div class="disc">本報告僅供研究參考‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
   <div class="brand">Yoda × Claude｜Market Watch v1</div>
 </div>
 
@@ -992,6 +992,6 @@ document.addEventListener('dragstart',e=>e.preventDefault());
   });
 })();
 </script>
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
-</body>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><path d="M.27487 .19563L.32776 .40090"/></svg></body>
 </html>

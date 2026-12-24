@@ -179,7 +179,7 @@ tbody tr.active-row{background:var(--active-row)}
   main{margin-left:0;padding:90px 22px 60px}
   .tl-item{grid-template-columns:1fr}
 }
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -199,7 +199,7 @@ nav{scrollbar-width:thin}
 <body>
 
 <div class="controls">
-  <a class="ctrl-fan" href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg> 粉專</a>
+  <a class="ctrl-fan" href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg> 粉專</a>
   <a href="https://yoda-wcyc.github.io/-/" target="_blank" title="回首頁">⌂ 首頁</a>
   <button onclick="setSize('sm')">小</button>
   <button class="active" onclick="setSize('md')">中</button>
@@ -241,7 +241,7 @@ nav{scrollbar-width:thin}
       <span class="sec-title">核實速覽</span>
     </div>
     <div class="sec-body">
-      <p>SemiAnalysis 這週連發兩彈，以下三個論點全數確認，一處陳述邏輯鏈條需要補完：</p>
+      <p>SemiAnalysis 這週連發兩彈‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，以下三個論點全數確認，一處陳述邏輯鏈條需要補完：</p>
     </div>
     <div class="table-wrap" style="margin-top:16px">
       <table>
@@ -258,7 +258,7 @@ nav{scrollbar-width:thin}
             <td class="td-strong">4 晶片 Rubin Ultra 取消，保留效能減半的 2 晶片版</td>
             <td class="td-date">SemiAnalysis<br>6/30</td>
             <td class="td-signal sig-ok">✅ 完全確認</td>
-            <td class="td-interpret">CoWoS-L 有機基板翹曲（warpage）導致良率趨近於零，TSMC 替代方案 CoPoS 量產要到 2028–2029 年，無法救援 2027 年出貨</td>
+            <td class="td-interpret">CoWoS-L 有機基板翹曲（warpage）導致良率趨近於零‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，TSMC 替代方案 CoPoS 量產要到 2028–2029 年，無法救援 2027 年出貨</td>
           </tr>
           <tr>
             <td class="td-strong">Kyber NVL144 延遲超過 12 個月至 2028</td>
@@ -276,7 +276,7 @@ nav{scrollbar-width:thin}
             <td class="td-strong">Kyber 在有機 PCB 撞牆 → 直接拉開玻璃基板革命</td>
             <td class="td-date">原文論述</td>
             <td class="td-signal sig-warn">邏輯需補完</td>
-            <td class="td-interpret">Kyber 是製造工藝問題；Rubin Ultra 才是有機基板的物理極限。兩者共同才構成「材料體系邊界」的完整論述，缺了 Rubin Ultra 這一環，玻璃基板的急迫性就說不清楚</td>
+            <td class="td-interpret">Kyber 是製造工藝問題；Rubin Ultra 才是有機基板的物理極限。兩者共同才構成「材料體系邊界」的完整論述‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，缺了 Rubin Ultra 這一環，玻璃基板的急迫性就說不清楚</td>
           </tr>
         </tbody>
       </table>
@@ -289,17 +289,17 @@ nav{scrollbar-width:thin}
       <span class="sec-title">Rubin Ultra：有機基板的物理牆</span>
     </div>
     <div class="sec-body">
-      <p>這是整個事件的根本層，時間上也發生在前（6/30）。理解這一節，Kyber 的問題和玻璃基板的急迫性才能說得通。</p>
+      <p>這是整個事件的根本層‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，時間上也發生在前（6/30）。理解這一節，Kyber 的問題和玻璃基板的急迫性才能說得通。</p>
     </div>
 
     <div class="context-box" style="margin:16px 0">
       <div class="context-box-title">原始設計目標</div>
-      <div class="context-box-text">NVIDIA 原版 Rubin Ultra：四顆 near-reticle 尺寸計算晶片 + 16 個 HBM4E，封裝在單一 CoWoS-L 基板上，封裝尺寸約為光罩極限的 7.5 到 8 倍。這是現有先進封裝有史以來最大的單封裝嘗試。</div>
+      <div class="context-box-text">NVIDIA 原版 Rubin Ultra：四顆 near-reticle 尺寸計算晶片 + 16 個 HBM4E，封裝在單一 CoWoS-L 基板上‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，封裝尺寸約為光罩極限的 7.5 到 8 倍。這是現有先進封裝有史以來最大的單封裝嘗試。</div>
     </div>
 
     <div class="sec-body">
-      <p><strong>問題根源</strong>：CoWoS-L 使用有機基板搭配矽橋接整合多顆晶片。有機材料與矽晶片的熱膨脹係數（CTE）不一致，在製造過程的反覆加熱冷卻中，基板翹曲（warpage），計算晶片失去與基板的電氣接觸，造成良率趨近於零。這不是設計問題，是有機材料在這個尺度下的物理邊界。</p>
-      <p><strong>TSMC 的根本解法</strong>：CoPoS（Chip on Panel on Substrate），以玻璃面板取代有機基板。玻璃的 CTE 與矽接近，翹曲問題從根本消除。但 CoPoS 試產線最快 2026 年底，量產目標 2028 年底到 2029 年初，與 2027 年出貨時程完全不相容。</p>
+      <p><strong>問題根源</strong>：CoWoS-L 使用有機基板搭配矽橋接整合多顆晶片。有機材料與矽晶片的熱膨脹係數（CTE）不一致‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，在製造過程的反覆加熱冷卻中，基板翹曲（warpage），計算晶片失去與基板的電氣接觸，造成良率趨近於零。這不是設計問題，是有機材料在這個尺度下的物理邊界。</p>
+      <p><strong>TSMC 的根本解法</strong>：CoPoS（Chip on Panel on Substrate），以玻璃面板取代有機基板。玻璃的 CTE 與矽接近‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，翹曲問題從根本消除。但 CoPoS 試產線最快 2026 年底，量產目標 2028 年底到 2029 年初，與 2027 年出貨時程完全不相容。</p>
     </div>
 
     <div class="notes-grid" style="margin-top:16px">
@@ -309,11 +309,11 @@ nav{scrollbar-width:thin}
       </div>
       <div class="note-card">
         <div class="note-card-label key">HBM 市場衝擊</div>
-        <div class="note-card-body">每顆 GPU 的 HBM4E 需求從 16 個砍到 8 個。SK Hynix 與三星均已針對原版 Rubin Ultra 規格加速 HBM4E 產能認證，縮水衝擊正在重新計算。</div>
+        <div class="note-card-body">每顆 GPU 的 HBM4E 需求從 16 個砍到 8 個。SK Hynix 與三星均已針對原版 Rubin Ultra 規格加速 HBM4E 產能認證‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，縮水衝擊正在重新計算。</div>
       </div>
       <div class="note-card">
         <div class="note-card-label calm">長期方向</div>
-        <div class="note-card-body">玻璃基板（CoPoS）是根本解法，但要等 2028–2029 年量產。這將 Rubin 下一代（後 Ultra 時代）的架構重新開機。</div>
+        <div class="note-card-body">玻璃基板（CoPoS）是根本解法‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但要等 2028–2029 年量產。這將 Rubin 下一代（後 Ultra 時代）的架構重新開機。</div>
       </div>
     </div>
   </div>
@@ -324,8 +324,8 @@ nav{scrollbar-width:thin}
       <span class="sec-title">Kyber NVL144：製造工藝的邊界</span>
     </div>
     <div class="sec-body">
-      <p>有了第二節的基礎，Kyber 的問題就容易理解了：同樣的「設計複雜度超出製造能力」邏輯，發生在更上一層的系統整合，而不是晶片封裝本身。</p>
-      <p><strong>核心問題</strong>：Kyber NVL144 機架的核心零件是一塊 <strong>78 層 PCB midplane</strong>（NVIDIA 內部稱為 orthogonal backplane），負責讓機架內 144 顆 GPU 以全銅 NVLink 互聯，同時處理訊號完整性、電源分配與散熱。78 層 PCB 在層間對位精度、製造良率與最終可靠性的綜合要求下，目前沒有任何 PCB 廠能在量產規模下穩定達標。</p>
+      <p>有了第二節的基礎‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Kyber 的問題就容易理解了：同樣的「設計複雜度超出製造能力」邏輯，發生在更上一層的系統整合，而不是晶片封裝本身。</p>
+      <p><strong>核心問題</strong>：Kyber NVL144 機架的核心零件是一塊 <strong>78 層 PCB midplane</strong>（NVIDIA 內部稱為 orthogonal backplane），負責讓機架內 144 顆 GPU 以全銅 NVLink 互聯‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，同時處理訊號完整性、電源分配與散熱。78 層 PCB 在層間對位精度、製造良率與最終可靠性的綜合要求下，目前沒有任何 PCB 廠能在量產規模下穩定達標。</p>
     </div>
 
     <div class="timeline-wrap" style="margin-top:16px">
@@ -335,7 +335,7 @@ nav{scrollbar-width:thin}
       </div>
       <div class="tl-item">
         <div class="tl-phase">2026.07.06<b>今日爆料</b></div>
-        <div class="tl-body">SemiAnalysis 連發 6 條推文，確認 Kyber NVL144 因 78 層 PCB midplane 製造難度延遲超過 12 個月；NVL72x2 備案取消；NVL576 延遲或限量。<span class="tl-tag sell">延遲確認</span></div>
+        <div class="tl-body">SemiAnalysis 連發 6 條推文‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，確認 Kyber NVL144 因 78 層 PCB midplane 製造難度延遲超過 12 個月；NVL72x2 備案取消；NVL576 延遲或限量。<span class="tl-tag sell">延遲確認</span></div>
       </div>
       <div class="tl-item">
         <div class="tl-phase">2028<b>新目標時程</b></div>
@@ -345,7 +345,7 @@ nav{scrollbar-width:thin}
 
     <div class="context-box" style="margin-top:20px">
       <div class="context-box-title">更深層的訊號</div>
-      <div class="context-box-text">Jensen Huang 在三個月前的 GTC 親自展示，三個月後爆出超過 12 個月延遲。這個時間差說明：NVIDIA 對量產難度的評估存在顯著落差，或者認為問題可以快速解決但最終沒有。NVIDIA 自 Blackwell 以來維持的「每年換代、以速度壓倒一切」策略，正在撞上現實邊界。連接性（networking）與機架整合（rack-scale integration），已成為 AI 算力競爭的新主戰場，其製造難度不亞於晶片本身。</div>
+      <div class="context-box-text">Jensen Huang 在三個月前的 GTC 親自展示‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，三個月後爆出超過 12 個月延遲。這個時間差說明：NVIDIA 對量產難度的評估存在顯著落差，或者認為問題可以快速解決但最終沒有。NVIDIA 自 Blackwell 以來維持的「每年換代、以速度壓倒一切」策略，正在撞上現實邊界。連接性（networking）與機架整合（rack-scale integration），已成為 AI 算力競爭的新主戰場，其製造難度不亞於晶片本身。</div>
     </div>
   </div>
 
@@ -355,21 +355,21 @@ nav{scrollbar-width:thin}
       <span class="sec-title">競爭格局：冰與火並存</span>
     </div>
     <div class="sec-body">
-      <p>前兩節的問題疊加，直接影響 2027 年的競爭態勢。窗口確實存在，但完整的圖像比「NVIDIA 崩了」複雜得多。</p>
+      <p>前兩節的問題疊加‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，直接影響 2027 年的競爭態勢。窗口確實存在，但完整的圖像比「NVIDIA 崩了」複雜得多。</p>
     </div>
 
     <div class="notes-grid" style="margin-top:16px">
       <div class="note-card">
         <div class="note-card-label warn">AMD 的窗口</div>
-        <div class="note-card-body">Instinct MI500（CDNA 6、TSMC N2P、HBM4E）2027 年上市。原本 Rubin Ultra 4 晶片版可以靠壓倒性性能讓 MI500 只能搶中高端；縮水到雙晶片後，差距大幅收窄，MI500 在記憶體容量與擴展頻寬上甚至可能形成局部優勢。</div>
+        <div class="note-card-body">Instinct MI500（CDNA 6、TSMC N2P、HBM4E）2027 年上市。原本 Rubin Ultra 4 晶片版可以靠壓倒性性能讓 MI500 只能搶中高端；縮水到雙晶片後‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，差距大幅收窄，MI500 在記憶體容量與擴展頻寬上甚至可能形成局部優勢。</div>
       </div>
       <div class="note-card">
         <div class="note-card-label warn">Google / Amazon 的窗口</div>
-        <div class="note-card-body">自研 ASIC 出貨量 2026 年預計年增約 44%，是通用 GPU 的三倍。Amazon Trainium 搶推論，Google TPU 搶訓練。Kyber 延遲提供了更長的窗口讓這個趨勢加速，CUDA 護城河正在緩慢被侵蝕。</div>
+        <div class="note-card-body">自研 ASIC 出貨量 2026 年預計年增約 44%，是通用 GPU 的三倍。Amazon Trainium 搶推論‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Google TPU 搶訓練。Kyber 延遲提供了更長的窗口讓這個趨勢加速，CUDA 護城河正在緩慢被侵蝕。</div>
       </div>
       <div class="note-card">
         <div class="note-card-label calm">平衡面</div>
-        <div class="note-card-body">SemiAnalysis 6/30 同日也預測：NVIDIA H2 2026 資料中心收入可能超出華爾街共識 20%，HBM4 供應瓶頸已大致解除，Rubin 標準版正在全速出貨。崩的是 2027 年後的路線圖確定性，不是短期基本面。</div>
+        <div class="note-card-body">SemiAnalysis 6/30 同日也預測：NVIDIA H2 2026 資料中心收入可能超出華爾街共識 20%，HBM4 供應瓶頸已大致解除‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Rubin 標準版正在全速出貨。崩的是 2027 年後的路線圖確定性，不是短期基本面。</div>
       </div>
     </div>
 
@@ -377,7 +377,7 @@ nav{scrollbar-width:thin}
       <div class="conclusion-box-title">操作含義</div>
       <div class="conclusion-box-text">
         <p>這次事件屬於<strong>「利空確認但基本面仍在」</strong>的結構，類似 2024 年 Blackwell 延遲後的格局。</p>
-        <p>真正的敘事轉折點，是觀察 CSP 業者是否因 Kyber 延遲而加速轉向自研 ASIC 投入——那才是護城河侵蝕從邊際走向主流的訊號。在此之前，不追空、不搶反彈，等待止跌訊號確認。</p>
+        <p>真正的敘事轉折點‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，是觀察 CSP 業者是否因 Kyber 延遲而加速轉向自研 ASIC 投入——那才是護城河侵蝕從邊際走向主流的訊號。在此之前，不追空、不搶反彈，等待止跌訊號確認。</p>
       </div>
     </div>
   </div>
@@ -388,7 +388,7 @@ nav{scrollbar-width:thin}
       <span class="sec-title">玻璃基板美股核心標的</span>
     </div>
     <div class="sec-body">
-      <p>問題確立，解法方向就清晰了：有機基板正在多個層次撞牆，玻璃基板從「未來選項」升格為「迫切需求」。以下按供應鏈上中下游排列，聚焦名稱、專長與前景。</p>
+      <p>問題確立‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，解法方向就清晰了：有機基板正在多個層次撞牆，玻璃基板從「未來選項」升格為「迫切需求」。以下按供應鏈上中下游排列，聚焦名稱、專長與前景。</p>
     </div>
 
     <div class="context-box" style="margin:16px 0 20px">
@@ -409,7 +409,7 @@ nav{scrollbar-width:thin}
         <tbody>
           <tr>
             <td class="td-strong">GLW<br><span style="font-size:calc(11px*var(--scale));color:var(--text3)">Corning</span></td>
-            <td class="td-interpret">熔融溢流法，全球唯一能穩定量產原子級平整、低 CTE 半導體級玻璃的材料廠。所有玻璃基板廠的原料供應來源。</td>
+            <td class="td-interpret">熔融溢流法‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，全球唯一能穩定量產原子級平整、低 CTE 半導體級玻璃的材料廠。所有玻璃基板廠的原料供應來源。</td>
             <td class="td-interpret"><span class="sig-ok">●</span> 2026–2028 年砸 50 億美元擴產；Glass Bridge 架構押注 CPO 市場；AI 基建材料核心受益。</td>
             <td class="td-interpret"><span class="sig-danger">●</span> 兩項核心專利 2026 年 Q4 依序到期；中國廠商市場份額已超 30%，競爭壓力被市場低估。</td>
           </tr>
@@ -419,7 +419,7 @@ nav{scrollbar-width:thin}
 
     <div class="context-box" style="margin:24px 0 20px">
       <div class="context-box-title">中游：製程設備與量測</div>
-      <div class="context-box-text">傳統 PCB 廠的設備無法處理玻璃，必須引入半導體級全新設備。這是受益最廣、波動分層最明顯的一段。</div>
+      <div class="context-box-text">傳統 PCB 廠的設備無法處理玻璃‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，必須引入半導體級全新設備。這是受益最廣、波動分層最明顯的一段。</div>
     </div>
 
     <div class="table-wrap">
@@ -435,13 +435,13 @@ nav{scrollbar-width:thin}
         <tbody>
           <tr>
             <td class="td-strong">AMAT<br><span style="font-size:calc(11px*var(--scale));color:var(--text3)">Applied Materials</span></td>
-            <td class="td-interpret">PVD（物理氣相沉積）與金屬化製程，負責將銅填入玻璃通孔（TGV），玻璃基板量產不可跳過的設備環節。</td>
-            <td class="td-interpret"><span class="sig-ok">●</span> 現有半導體業務以外的純增量市場，與整體 AI CapEx 高度連動，能見度高。</td>
+            <td class="td-interpret">PVD（物理氣相沉積）與金屬化製程‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，負責將銅填入玻璃通孔（TGV），玻璃基板量產不可跳過的設備環節。</td>
+            <td class="td-interpret"><span class="sig-ok">●</span> 現有半導體業務以外的純增量市場‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，與整體 AI CapEx 高度連動，能見度高。</td>
             <td class="td-interpret"><span class="sig-ok">●</span> 穩健成長型，波動最低。</td>
           </tr>
           <tr>
             <td class="td-strong">COHR<br><span style="font-size:calc(11px*var(--scale));color:var(--text3)">Coherent</span></td>
-            <td class="td-interpret">超快雷射系統，在脆性玻璃上鑽出微米級 TGV 通孔的核心前段設備商，同時受益 AI 光通訊與 CPO 雙重需求。</td>
+            <td class="td-interpret">超快雷射系統‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，在脆性玻璃上鑽出微米級 TGV 通孔的核心前段設備商，同時受益 AI 光通訊與 CPO 雙重需求。</td>
             <td class="td-interpret"><span class="sig-ok">●</span> 玻璃基板量產若如期推進，多點共振下上行彈性最強。</td>
             <td class="td-interpret"><span class="sig-warn">●</span> 高波動黑馬，風報比最高。</td>
           </tr>
@@ -453,13 +453,13 @@ nav{scrollbar-width:thin}
           </tr>
           <tr>
             <td class="td-strong">KLAC<br><span style="font-size:calc(11px*var(--scale));color:var(--text3)">KLA Corporation</span></td>
-            <td class="td-interpret">半導體量測與缺陷檢測絕對龍頭，為玻璃基板開發專用光學檢測方案，任何人量產玻璃基板都必須採購。</td>
+            <td class="td-interpret">半導體量測與缺陷檢測絕對龍頭‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，為玻璃基板開發專用光學檢測方案，任何人量產玻璃基板都必須採購。</td>
             <td class="td-interpret"><span class="sig-ok">●</span> 壟斷型高利潤結構，確定性最高。防禦與成長兼具。</td>
             <td class="td-interpret"><span class="sig-ok">●</span> 波動最小，適合作為核心持倉。</td>
           </tr>
           <tr>
             <td class="td-strong">ONTO<br><span style="font-size:calc(11px*var(--scale));color:var(--text3)">Onto Innovation</span></td>
-            <td class="td-interpret">玻璃基板 TGV 幾何精度與層間對位量測，比 KLA 更純的玻璃基板曝險，市值較小。</td>
+            <td class="td-interpret">玻璃基板 TGV 幾何精度與層間對位量測‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，比 KLA 更純的玻璃基板曝險，市值較小。</td>
             <td class="td-interpret"><span class="sig-warn">●</span> 量產驗證階段的先行觀察指標，彈性大。</td>
             <td class="td-interpret"><span class="sig-warn">●</span> 高波動，適合能承受較大幅度震盪的投資人。</td>
           </tr>
@@ -469,7 +469,7 @@ nav{scrollbar-width:thin}
 
     <div class="context-box" style="margin:24px 0 20px">
       <div class="context-box-title">下游：IDM 整合與標準制定</div>
-      <div class="context-box-text">最終將玻璃基板導入 AI 晶片並推向市場的終端角色，同時也是標準制定的競爭戰場。</div>
+      <div class="context-box-text">最終將玻璃基板導入 AI 晶片並推向市場的終端角色‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，同時也是標準制定的競爭戰場。</div>
     </div>
 
     <div class="table-wrap">
@@ -485,8 +485,8 @@ nav{scrollbar-width:thin}
         <tbody>
           <tr>
             <td class="td-strong">INTC<br><span style="font-size:calc(11px*var(--scale));color:var(--text3)">Intel</span></td>
-            <td class="td-interpret">持有 600 項以上玻璃基板相關專利；Arizona Chandler 廠已進入 HVM 支援階段，整合 EMIB 技術；策略已從自製自用轉向專利授權，有機會以標準制定者角色獲益。</td>
-            <td class="td-interpret"><span class="sig-warn">●</span> 股價歷史低位；若授權收入具體化，估值修復彈性最大；與晶圓代工業務是獨立的故事線。</td>
+            <td class="td-interpret">持有 600 項以上玻璃基板相關專利；Arizona Chandler 廠已進入 HVM 支援階段‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，整合 EMIB 技術；策略已從自製自用轉向專利授權，有機會以標準制定者角色獲益。</td>
+            <td class="td-interpret"><span class="sig-warn">●</span> 股價歷史低位；若授權收入具體化‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，估值修復彈性最大；與晶圓代工業務是獨立的故事線。</td>
             <td class="td-interpret"><span class="sig-danger">●</span> 執行風險最高，整體業務轉型仍在進行，不確定性最大。</td>
           </tr>
         </tbody>
@@ -495,7 +495,7 @@ nav{scrollbar-width:thin}
 
     <div class="table-note" style="margin-top:12px">
       <span class="arrow">→</span>
-      <span>短期催化劑（2026–2027 年的直接訂單拉貨）有限，主戰場仍在 2027–2028 年。越是沒有有機基板替代品，玻璃基板的導入時程就越快；NVIDIA 的挫折，反而成了整個供應鏈加速投資研發的理由。</span>
+      <span>短期催化劑（2026–2027 年的直接訂單拉貨）有限‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，主戰場仍在 2027–2028 年。越是沒有有機基板替代品，玻璃基板的導入時程就越快；NVIDIA 的挫折，反而成了整個供應鏈加速投資研發的理由。</span>
     </div>
   </div>
 
@@ -505,7 +505,7 @@ nav{scrollbar-width:thin}
     <span>2026 / 07 / 06</span>
   </div>
 
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </main>
 
 <script>

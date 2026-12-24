@@ -222,7 +222,7 @@ main{max-width:720px;margin:0 auto;padding:86px 26px 70px}
 .tts-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border,rgba(255,255,255,.15));border-radius:9999px;padding:3px 10px;font-size:calc(12px*var(--fs-scale,1));color:var(--text3,#a1a1a6);cursor:pointer;transition:border-color .15s,color .15s;font-family:inherit}
 .tts-btn:hover{border-color:var(--gold,#e0a526);color:var(--gold,#e0a526)}
 .reading-body{font-size:calc(15px*var(--fs-scale,1));line-height:1.85;color:var(--text,#f5f5f7);margin-top:14px;white-space:pre-wrap}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style>
 /* ── 右側捲軸：一定要看得見、抓得住（2026-08-29 讀者反映 · core-render §B-32）────────
    規則：頁面捲軸一律可見且夠寬（13px）；卡片／表格等內層捲動區用細版（8px）。
@@ -244,7 +244,7 @@ nav{scrollbar-width:thin}
 <!-- 頂部控制列 -->
 <div class="fc">
   <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" class="ctrl-fan" title="Facebook粉專">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專
   </a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <button class="fb" id="fs-small" onclick="setSize('sm')">小</button>
@@ -273,7 +273,7 @@ nav{scrollbar-width:thin}
   <!-- 1. 市場天氣 -->
   <div class="weather w-red">
     <div class="weather-light">🔴</div>
-    <div class="weather-text">BAR1=42 警戒・BAR2=78 過熱・第二道防線（US10Y 4.68%）仍壓；P/C 0.29 極端偏低，避險嚴重不足；Nasdaq 廣度繼續惡化（NQ50=39.8%）</div>
+    <div class="weather-text">BAR1=42 警戒・BAR2=78 過熱・第二道防線（US10Y 4.68%）仍壓；P/C 0.29 極端偏低‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，避險嚴重不足；Nasdaq 廣度繼續惡化（NQ50=39.8%）</div>
   </div>
 
   <!-- 2. 今日兩件事 -->
@@ -281,11 +281,11 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">本週兩件事</span></div>
     <div class="event-card">
       <div class="event-title">⚡ FOMC（7/29–30）：本週最高優先</div>
-      <div class="event-body">Warsh 在 Brent 油價高位 + US10Y 4.68% 背景下的鷹鴿立場，將直接決定第二道防線能否企穩。鷹派 → US10Y 走高、QQQ 測試 $670–$660 Put 牆；鴿派（承認油價為供給衝擊）→ US10Y 回落、科技估值修復窗口打開。FOMC 前不追高、不擴倉。</div>
+      <div class="event-body">Warsh 在 Brent 油價高位 + US10Y 4.68% 背景下的鷹鴿立場‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，將直接決定第二道防線能否企穩。鷹派 → US10Y 走高、QQQ 測試 $670–$660 Put 牆；鴿派（承認油價為供給衝擊）→ US10Y 回落、科技估值修復窗口打開。FOMC 前不追高、不擴倉。</div>
     </div>
     <div class="event-card">
       <div class="event-title">📋 科技財報超級週：META（7/28）、MSFT（7/29）、AMZN（7/30）</div>
-      <div class="event-body">Alphabet AI capex 質疑（7/23）已引爆 SOXX -4.4%；三大科技巨頭若繼續上調 capex 或下修利潤，半導體承接第三波殺盤。若 META/MSFT capex 不再上調且財報優於預期，AI capex 敘事有機會降溫，科技主線短線反彈空間打開。</div>
+      <div class="event-body">Alphabet AI capex 質疑（7/23）已引爆 SOXX -4.4%；三大科技巨頭若繼續上調 capex 或下修利潤‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，半導體承接第三波殺盤。若 META/MSFT capex 不再上調且財報優於預期，AI capex 敘事有機會降溫，科技主線短線反彈空間打開。</div>
     </div>
   </div>
 
@@ -295,7 +295,7 @@ nav{scrollbar-width:thin}
     <div class="facet-list">
       <div class="facet-item">
         <span class="facet-label">強勢股</span>
-        <span class="facet-text">美股：OII（油服 +24.7%）、LQDA（生技 WA=305）、ECO/NMM/INSW（航運）、FTI（油服）—— 油服航運事件驅動，生技籌碼結構紮實；A級11支，三圈0/48。
+        <span class="facet-text">美股：OII（油服 +24.7%）、LQDA（生技 WA=305）、ECO/NMM/INSW（航運）、FTI（油服）—— 油服航運事件驅動‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，生技籌碼結構紮實；A級11支，三圈0/48。
 台股：緯創（5日+28,964萬）、奇鋐（散熱 pos）、長榮（月線+11,289萬）—— 吸籌50.9%，Stage5聯詠+Stage8奇鋐亮燈，台積電月線-255,231萬持續主導跌勢。</span>
       </div>
       <div class="facet-item">
@@ -305,16 +305,16 @@ nav{scrollbar-width:thin}
       </div>
       <div class="facet-item">
         <span class="facet-label">結構廣度</span>
-        <span class="facet-text">NQ20=32%🔴（停滯）、SP20=55.1%🟡（大修復+9.6%）、NQ50=39.8%🔴（跌破40%惡化）、SP50=65.2%🟢（健康）。廣度嚴重分裂：S&P廣度修復，Nasdaq廣度繼續惡化。
+        <span class="facet-text">NQ20=32%🔴（停滯）、SP20=55.1%🟡（大修復+9.6%）、NQ50=39.8%🔴（跌破40%惡化）、SP50=65.2%🟢（健康）。廣度嚴重分裂：S&P廣度修復‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Nasdaq廣度繼續惡化。
 美股個股：3個月新高221支/新低428支，高低比0.52x，本輪最弱倒掛讀數。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">AI 泡沫</span>
-        <span class="facet-text">AI泡沫評估（7/01）：泡沫分數 6.2，「估值偏熱，但ROI缺口尚未斷裂」—— Alphabet AI capex上調至$195-205B，市場開始質疑「AI投資回報率」；若MSFT/AMZN本週財報再度上調，泡沫敘事將進一步強化。</span>
+        <span class="facet-text">AI泡沫評估（7/01）：泡沫分數 6.2，「估值偏熱‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但ROI缺口尚未斷裂」—— Alphabet AI capex上調至$195-205B，市場開始質疑「AI投資回報率」；若MSFT/AMZN本週財報再度上調，泡沫敘事將進一步強化。</span>
       </div>
       <div class="facet-item">
         <span class="facet-label">總經</span>
-        <span class="facet-text">US10Y 4.68%（🔴仍警戒，≥4.45%）、VIX 18.57、P/C Ratio 0.29（🔴極端偏低，避險嚴重不足）、Brent今日跌回$100以下（🟡緩解中，中東衝突本質未解）、MOVE 76.81。NAAIM 95.64（機構滿倉，7/15）。SOFR-IORB正常，流動性無壓力。</span>
+        <span class="facet-text">US10Y 4.68%（🔴仍警戒‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，≥4.45%）、VIX 18.57、P/C Ratio 0.29（🔴極端偏低，避險嚴重不足）、Brent今日跌回$100以下（🟡緩解中，中東衝突本質未解）、MOVE 76.81。NAAIM 95.64（機構滿倉，7/15）。SOFR-IORB正常，流動性無壓力。</span>
       </div>
     </div>
   </div>
@@ -324,7 +324,7 @@ nav{scrollbar-width:thin}
     <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">關鍵價位</span></div>
     <div class="key-level">
       <div class="key-level-num">QQQ $684 / Max Pain $685</div>
-      <div class="key-level-text">現價首次跌破 Max Pain（-$0.77）；$690P（OI 21,683）一帶原本是停損單與程式單容易觸發的位置，現在改成上方的賣壓所在。
+      <div class="key-level-text">現價首次跌破 Max Pain（-$0.77）；$690P（OI 21,683）一帶原本是停損單與程式單容易觸發的位置‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，現在改成上方的賣壓所在。
 下方 $660～$670（Put OI 22,146／46,373，最大 Put 牆）一帶是市場上停損單與程式單容易觸發的位置；跌破這一帶＝我對這檔結構的判讀不成立。
 FOMC 前傾向在 $680–$690 橫盤；鷹派→$660受測，鴿派→收復$690。</div>
     </div>
@@ -348,7 +348,7 @@ FOMC 前傾向在 $680–$690 橫盤；鷹派→$660受測，鴿派→收復$690
       </div>
       <div class="cal-item">
         <span class="cal-date">7/30 Wed</span>
-        <span class="cal-text">AMZN Q2 財報（AWS AI capex）＋ NFP 8/1（就業數據，Fed空間確認）</span>
+        <span class="cal-text">AMZN Q2 財報（AWS AI capex）＋ NFP 8/1（就業數據‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Fed空間確認）</span>
       </div>
     </div>
   </div>
@@ -358,16 +358,16 @@ FOMC 前傾向在 $680–$690 橫盤；鷹派→$660受測，鴿派→收復$690
 <div class="section" style="margin-bottom:30px;">
   <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Yoda 今日結論</span></div>
   <div style="font-size:calc(15.5px*var(--scale));color:var(--text);line-height:1.85;background:var(--note-bg);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:8px;padding:18px 22px;">
-    <p style="margin:0 0 12px;">今天市場整體是「不完整的修復」——S&P 廣度大幅改善（SP20從45.5%跳升到55.1%），Brent 油價單日跌回 $100 以下，REITs/金融/醫療普漲，看起來市場在喘氣。但 Nasdaq 廣度繼續惡化（NQ50跌到39.8%），半導體接棒 Mag-7 成為本週最大賣壓，美股個股截面的高低比倒掛（0.52x）是本輪最差讀數。</p>
-    <p style="margin:0 0 12px;">台灣那邊最清楚的訊號是：台積電外資月線 -255,231 萬，緯創5日 +28,964 萬同步加速。同樣是台灣科技，一個被外資用力賣、另一個被外資用力買——資金在AI供應鏈裡往下游 ODM 移動，但大型科技權值的買盤還沒回來。吸籌佔比從32%回到50.9%是好事，但停在多空分界線，稱不上強勢。</p>
-    <p style="margin:0;">接下來這週有 META（7/28）→ FOMC+MSFT（7/29-30）→ AMZN（7/30）→ NFP（8/1）四個一級事件連發。在這些結果出來之前，緯創/奇鋐/長榮/HACK/CIBR 是籌碼最紮實的方向，其他的等 FOMC 給訊號再說。</p>
+    <p style="margin:0 0 12px;">今天市場整體是「不完整的修復」——S&P 廣度大幅改善（SP20從45.5%跳升到55.1%），Brent 油價單日跌回 $100 以下‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，REITs/金融/醫療普漲，看起來市場在喘氣。但 Nasdaq 廣度繼續惡化（NQ50跌到39.8%），半導體接棒 Mag-7 成為本週最大賣壓，美股個股截面的高低比倒掛（0.52x）是本輪最差讀數。</p>
+    <p style="margin:0 0 12px;">台灣那邊最清楚的訊號是：台積電外資月線 -255,231 萬‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，緯創5日 +28,964 萬同步加速。同樣是台灣科技，一個被外資用力賣、另一個被外資用力買——資金在AI供應鏈裡往下游 ODM 移動，但大型科技權值的買盤還沒回來。吸籌佔比從32%回到50.9%是好事，但停在多空分界線，稱不上強勢。</p>
+    <p style="margin:0;">接下來這週有 META（7/28）→ FOMC+MSFT（7/29-30）→ AMZN（7/30）→ NFP（8/1）四個一級事件連發。在這些結果出來之前‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，緯創/奇鋐/長榮/HACK/CIBR 是籌碼最紮實的方向，其他的等 FOMC 給訊號再說。</p>
   </div>
 </div>
 
 <!-- 5. 深入閱讀 -->
   <div class="section reports-section">
     <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">深入閱讀</span></div>
-    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
+    <p style="font-size:calc(13.5px*var(--scale));color:var(--text3);margin-bottom:12px;line-height:1.6">簡報只呈現今日重點摘要‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，完整數據、歷史走勢與深度分析請見各份正式報告，並且使用平板或 PC 閱讀。</p>
     <div class="reports-grid">
       <a class="report-card" href="https://yoda-wcyc.github.io/-/市場觀察_20260725.html" target="_blank">
         <div class="report-card-info"><div class="report-card-name">市場觀察</div><div class="report-card-date">2026-07-25</div></div>
@@ -560,6 +560,6 @@ function setTheme(th){
 </script>
 <script>(function(){try{var K='yr_vid',v=localStorage.getItem(K);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(K,v);}var seg=location.pathname.split('/').filter(Boolean).pop()||'home';fetch('https://script.google.com/macros/s/AKfycbwQQ02EzseXtzvHxH3yegvgvQKncv7ReoGaqqsVxzco6cdagOCW13Tr7KlwX2UJtPc7/exec',{method:'POST',body:JSON.stringify({action:'hit',page:decodeURIComponent(seg),path:location.pathname,host:location.hostname,ref:document.referrer,vid:v})});}catch(e){}})();</script>
 <img alt="Yoda" src="https://yoda-research-next.vercel.app/yoda-logo.png" style="position:fixed;right:14px;bottom:12px;height:52px;width:auto;opacity:.5;z-index:9990;pointer-events:none">
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
 </body>
 </html>

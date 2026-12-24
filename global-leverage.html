@@ -200,7 +200,7 @@ html[data-theme="light"] .controls-bar{ background:rgba(255,255,255,.82) }
 /* ---------- footer ---------- */
 .foot{ margin-top:38px; padding-top:20px; border-top:1px solid var(--border); font-size:calc(11.5px*var(--scale)); color:var(--ink2); line-height:1.7 }
 .foot b{ color:var(--ink2) }
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
   <script src="https://yoda-wcyc.github.io/-/yoda-prefs.js"></script>
 <style data-yoda-nobtn>/* 報告端安裝鈕停用（Yoda 定）；yoda-install.js 仍載入，浮水印/控制列覆蓋照常生效 */.yoda-btn,.yoda-btn-inbar,.yoda-btn-row,.yoda-btn-fix{display:none!important}</style>
 </head>
@@ -215,7 +215,7 @@ html[data-theme="light"] .controls-bar{ background:rgba(255,255,255,.82) }
 .controls-bar .ctrl-home{font-size:11px}
 </style>
 <div class="controls-bar">
-  <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" rel="noopener" class="ctrl-fan" title="Facebook粉專"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>粉專</a>
+  <a href="https://www.facebook.com/profile.php?id=100069223220386" target="_blank" rel="noopener" class="ctrl-fan" title="Facebook粉專"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>粉專</a>
   <a href="https://yoda-research-next.vercel.app/" class="ctrl-home" title="Yoda Research">Yoda Research</a>
   <div class="ctrl-sep"></div>
   <div class="ctrl-group" role="group" aria-label="字級">
@@ -233,7 +233,7 @@ html[data-theme="light"] .controls-bar{ background:rgba(255,255,255,.82) }
   <header class="hero">
     <div class="kicker">Yoda Research · Global Leverage Monitor</div>
     <h1>全球槓桿觀察表</h1>
-    <p class="sub">用同一把尺，稱量台灣、美國、韓國、日本四個市場的融資槓桿水位與去槓桿壓力。上排一眼看水位，點開任一市場，展開它的壓力子指標、三盞訊號燈與解讀。</p>
+    <p class="sub">用同一把尺‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，稱量台灣、美國、韓國、日本四個市場的融資槓桿水位與去槓桿壓力。上排一眼看水位，點開任一市場，展開它的壓力子指標、三盞訊號燈與解讀。</p>
     <div class="asof" id="asofLine"></div>
   </header>
 
@@ -255,7 +255,7 @@ html[data-theme="light"] .controls-bar{ background:rgba(255,255,255,.82) }
     <div class="sec-h">方法論與數據源</div>
     <div class="method">
       <h4>去槓桿壓力指數（0–100）</h4>
-      <p>0＝槓桿已出清、100＝極端槓桿壓力。每個市場用各自的融資結構指標，加權合成一個 0–100 分數。由於四地的融資制度、揭露頻率不同，子指標不完全一樣，但都對應同一件事：<b>市場借了多少錢（水位）× 壓力計／強制平倉是否已啟動（洩壓）× 趨勢方向</b>。</p>
+      <p>0＝槓桿已出清、100＝極端槓桿壓力。每個市場用各自的融資結構指標‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，加權合成一個 0–100 分數。由於四地的融資制度、揭露頻率不同，子指標不完全一樣，但都對應同一件事：<b>市場借了多少錢（水位）× 壓力計／強制平倉是否已啟動（洩壓）× 趨勢方向</b>。</p>
       <div class="scale-legend">
         <span style="background:#2e7d32">0–20 出清</span>
         <span style="background:#66bb6a">20–40 低壓</span>
@@ -275,15 +275,15 @@ html[data-theme="light"] .controls-bar{ background:rgba(255,255,255,.82) }
         <thead><tr><th>市場</th><th>核心指標</th><th>來源</th><th>頻率</th></tr></thead>
         <tbody id="srcBody"></tbody>
       </table>
-      <p style="margin-top:12px;color:var(--ink3)">本表數字盡量自動抓取、標註核對日；搜不到即時值者以「待補」標示，由手動補上。各指標的 0–100 對照門檻寫在該指標的說明列，可逐日調整。</p>
+      <p style="margin-top:12px;color:var(--ink3)">本表數字盡量自動抓取、標註核對日；搜不到即時值者以「待補」標示‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，由手動補上。各指標的 0–100 對照門檻寫在該指標的說明列，可逐日調整。</p>
       <h4 style="margin-top:16px">壓力值歷史帳本</h4>
-      <p>每個市場的去槓桿壓力值每日記錄一點，累積成走勢圖，保留最近兩季（約 126 個交易日），較舊者自動汰除。圖中<b>虛線·空心點</b>為依 7 月已知事件（強制平倉佔比、熔斷、融資餘額變化等）估算回填的錨點，僅供起步時看出趨勢、非每日實記；<b>實線·實心點</b>為每日實際記錄，自 2026-07-31 起累積。2026-08-03 至 10-02、10-04 至 12-22 未逐日記錄，這兩段不回填（不補假點）；10～11月的賣壓高峰因此不會出現在走勢圖上，寫在各市場說明裡。壓力值以上期值為錨、加上各子指標分數變化×權重（上期值含人工校正、與純加權和不同，沿用定錨才是同一把尺）；日本信用評価損益率 10-03 首次補上，該市場改以三項加權和計。</p>
+      <p>每個市場的去槓桿壓力值每日記錄一點‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，累積成走勢圖，保留最近兩季（約 126 個交易日），較舊者自動汰除。圖中<b>虛線·空心點</b>為依 7 月已知事件（強制平倉佔比、熔斷、融資餘額變化等）估算回填的錨點‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，僅供起步時看出趨勢、非每日實記；<b>實線·實心點</b>為每日實際記錄‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，自 2026-07-31 起累積。2026-08-03 至 10-02、10-04 至 12-22 未逐日記錄，這兩段不回填（不補假點）；10～11月的賣壓高峰因此不會出現在走勢圖上，寫在各市場說明裡。壓力值以上期值為錨、加上各子指標分數變化×權重（上期值含人工校正、與純加權和不同，沿用定錨才是同一把尺）；日本信用評価損益率 10-03 首次補上，該市場改以三項加權和計。</p>
     </div>
   </section>
 
   <!-- footer -->
   <footer class="foot">
-    <p><b>免責聲明</b>：本觀察表僅研判市場槓桿狀態（現象→機制→含意）。本站所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。<br>© 2026 Yoda Research · 獨立研究者，個人觀點與市場資料整理分享</p>
+    <p><b>免責聲明</b>：本觀察表僅研判市場槓桿狀態（現象→機制→含意）。本站所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。<br>© 2026 Yoda Research · 獨立研究者‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，個人觀點與市場資料整理分享</p>
     <p style="margin-top:6px">© 2026 Yoda Research · 全球槓桿觀察表</p>
   </footer>
 

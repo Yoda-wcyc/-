@@ -224,7 +224,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fm);font-size:var(
 /* ── 深/淺色 ── */
 body.light{--bg:#f2f5f9;--surface:#ffffff;--surface2:#e8eef5;--border:#ccd6e2;--text:#1a2535;--dim:#6080a0;--accent:#0070a0;--green:#006e4a;--red:#c00030;--yellow:#7a5500;--orange:#a03800;}
 body.light .tbl tr.hl td{background:rgba(0,130,100,.08);}
-</style>
+:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style>
 <style id="mobile-nav-fix">
 @media(max-width:700px){
  body{grid-template-columns:1fr!important;}
@@ -330,7 +330,7 @@ nav{scrollbar-width:thin}
         <div class="temp-dot temp-pulse" style="border-color:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.6);"></div>
       </div>
     </div>
-    <div class="temp-note">▸ P/C 0.47🔴（仍極端裸奔，昨0.44略升）· HY OAS 2.75%🔴（偏緊）· VX2 20.02 Contango 正常🟢 · VIX 15.39（更低）· MOVE 71.16（偏低）</div>
+    <div class="temp-note">▸ P/C 0.47🔴（仍極端裸奔‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，昨0.44略升）· HY OAS 2.75%🔴（偏緊）· VX2 20.02 Contango 正常🟢 · VIX 15.39（更低）· MOVE 71.16（偏低）</div>
   </div>
 
   <!-- 溫度條③：Risk-on/off（青針） -->
@@ -393,7 +393,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cSit" onclick="tog('dSit','cSit')">
         <div class="c-lbl">資金流判定 <span class="arr">▼</span></div>
         <div class="sit sit-wn" style="margin-bottom:10px;">廣度大幅改善 × 油價持續🔴 × FOMC 6/17倒數12天</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">昨日廣度最大亮點：SP_20MA% 從 48.7% 大幅跳升至 60.8%，廣度情境從 S±/M±/L± 一舉升格為 S+/M+/L+，代表大盤個股參與度全面改善，不再是純科技孤撐。然而三道防線第一道油價🔴仍告警（美伊緊張未解），FOMC 6/17 倒數12天，利率框架不確定性懸而未決。今晚 NFP 數據是最近期的利率風向指標。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">昨日廣度最大亮點：SP_20MA% 從 48.7% 大幅跳升至 60.8%，廣度情境從 S±/M±/L± 一舉升格為 S+/M+/L+，代表大盤個股參與度全面改善‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不再是純科技孤撐。然而三道防線第一道油價🔴仍告警（美伊緊張未解），FOMC 6/17 倒數12天，利率框架不確定性懸而未決。今晚 NFP 數據是最近期的利率風向指標。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">US2Y</span><span class="irow-val g">4.09%</span></div>
 <div class="irow"><span class="irow-name">US10Y</span><span class="irow-val y">4.49%（持續觀察4.5%關卡）</span></div>
@@ -425,7 +425,7 @@ nav{scrollbar-width:thin}
       <div class="card clk" id="cRsk" onclick="tog('dRsk','cRsk')">
         <div class="c-lbl">Risk-on / Risk-off <span class="arr">▼</span></div>
         <div class="sit sit-ok" style="margin-bottom:10px;">Risk-on 維持｜SPHB Rank72 × SPLV Rank12・廣度全面翻正</div>
-        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">SPHB 高Beta Rank72 維持強勢，SPHQ 品質 Rank71 三欄轉正代表非純投機。SPLV 防禦 Rank12 仍極弱——Risk-on 方向未變。最大改變是廣度：SP_20MA% 60.8% 全面翻正，RSP REL20 +0.09% 剛轉正，IWM REL20 −0.03% 接近翻正，代表行情正從「科技孤撐」轉向「廣泛多頭」的過渡期。</div>
+        <div style="font-family:var(--fb);font-size:calc(var(--fs)*.9);color:var(--text);line-height:1.75;margin-bottom:10px;">SPHB 高Beta Rank72 維持強勢‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SPHQ 品質 Rank71 三欄轉正代表非純投機。SPLV 防禦 Rank12 仍極弱——Risk-on 方向未變。最大改變是廣度：SP_20MA% 60.8% 全面翻正，RSP REL20 +0.09% 剛轉正，IWM REL20 −0.03% 接近翻正，代表行情正從「科技孤撐」轉向「廣泛多頭」的過渡期。</div>
         <div class="irow-list">
 <div class="irow"><span class="irow-name">SPMO Rank</span><span class="irow-val y">70（昨91→今70，動量小回落）｜REL5 +1.47%</span></div>
 <div class="irow"><span class="irow-name">SPHB Rank</span><span class="irow-val g">72｜REL5 +2.33%（高Beta仍強）</span></div>
@@ -440,14 +440,14 @@ nav{scrollbar-width:thin}
 
     <!-- 展開①：資金流細節 -->
     <div class="det" id="dSit">
-      <div class="sumbox sumbox-g">三道防線：油價🔴第一道持續告警（美伊緊張，Brent持續高位，USO REL20回落但REL60 +1.83%仍正）。US10Y 4.49%🟡第二道臨界（距4.50%僅1bp，NFP今晚公布是最近升息定價風向標）。SOFR/IORB🟢第三道正常（SOFR−IORB −4bp，流動性充裕）。廣度SP_20MA% 60.8% 大幅改善是本日最大多方結構亮點。</div>
+      <div class="sumbox sumbox-g">三道防線：油價🔴第一道持續告警（美伊緊張‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Brent持續高位，USO REL20回落但REL60 +1.83%仍正）。US10Y 4.49%🟡第二道臨界（距4.50%僅1bp，NFP今晚公布是最近升息定價風向標）。SOFR/IORB🟢第三道正常（SOFR−IORB −4bp，流動性充裕）。廣度SP_20MA% 60.8% 大幅改善是本日最大多方結構亮點。</div>
       <div class="det-sub">三道防線</div>
       <table class="tbl">
         <thead><tr><th>防線</th><th>指標</th><th class="c">狀態</th><th>說明</th></tr></thead>
         <tbody>
-<tr><td><strong>第一道</strong></td><td>油價</td><td class="c cr">🔴 告警持續</td><td>美伊緊張局勢未解，USO 1D −2.92%（短線回落）但 REL60 +1.83% 能源中期動能仍正；油價高位震盪，通膨尾端風險未消</td></tr>
-<tr><td><strong>第二道</strong></td><td>US10Y</td><td class="c cy">🟡 臨界</td><td>4.49%，距4.50%僅1bp；今晚 NFP 數據是近期最重要利率風向標，強勁→升息定價繼續升溫，偏弱→喘息機會</td></tr>
-<tr><td><strong>第三道</strong></td><td>流動性</td><td class="c cg">🟢 正常</td><td>SOFR 3.61% / IORB 3.65%（−4bp），流動性充裕；VX2 20.02 正常，無系統性緊縮跡象</td></tr>
+<tr><td><strong>第一道</strong></td><td>油價</td><td class="c cr">🔴 告警持續</td><td>美伊緊張局勢未解‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，USO 1D −2.92%（短線回落）但 REL60 +1.83% 能源中期動能仍正；油價高位震盪，通膨尾端風險未消</td></tr>
+<tr><td><strong>第二道</strong></td><td>US10Y</td><td class="c cy">🟡 臨界</td><td>4.49%，距4.50%僅1bp；今晚 NFP 數據是近期最重要利率風向標‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，強勁→升息定價繼續升溫，偏弱→喘息機會</td></tr>
+<tr><td><strong>第三道</strong></td><td>流動性</td><td class="c cg">🟢 正常</td><td>SOFR 3.61% / IORB 3.65%（−4bp），流動性充裕；VX2 20.02 正常‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，無系統性緊縮跡象</td></tr>
 </tbody>
       </table>
       <div class="det-sub">利率細項</div>
@@ -464,7 +464,7 @@ nav{scrollbar-width:thin}
 
     <!-- 展開②：情緒細節 -->
     <div class="det" id="dTrg">
-      <div class="sumbox sumbox-r">P/C 0.47 仍處極端裸奔（正常值域 0.6–0.9），較昨日 0.44 略有改善但結構未變。VIX 15.39 更低、MOVE 71.16 更低，表面極端平靜。HY OAS 2.75% 微幅擴大，信用市場仍裸奔。Max Pain 從 $678 升至 $680，Gamma 結構略有調整但整體空方引力不變。</div>
+      <div class="sumbox sumbox-r">P/C 0.47 仍處極端裸奔（正常值域 0.6–0.9），較昨日 0.44 略有改善但結構未變。VIX 15.39 更低、MOVE 71.16 更低‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，表面極端平靜。HY OAS 2.75% 微幅擴大，信用市場仍裸奔。Max Pain 從 $678 升至 $680，Gamma 結構略有調整但整體空方引力不變。</div>
       <div class="lyr-hdr">🔴 結構情緒警示（中長期）</div>
       
 <div class="sig-row"><span class="sig-dot">🔴</span><span class="sig-name">S-① NAAIM 基金持倉指數</span><span class="sig-val" style="color:var(--red)">98.39</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">5/27週（最新），機構接近滿倉，反向指標警示</span></div>
@@ -479,12 +479,12 @@ nav{scrollbar-width:thin}
 <div class="sig-row"><span class="sig-dot">🟡</span><span class="sig-name">T-③ DXYZ 投機溫度</span><span class="sig-val" style="color:var(--yellow)">1D +7.62%</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">昨崩潰後今日反彈+7.62%，投機尾端方向不穩定，觀察中</span></div>
 <div class="sig-row"><span class="sig-dot">🟡</span><span class="sig-name">T-④ MEME 散戶情緒</span><span class="sig-val" style="color:var(--yellow)">REL20 +20.17%</span><span style="font-size:calc(var(--fs)*.78);color:var(--dim)">剛過+20%觸發線（昨18.48%→今20.17%），散戶情緒邊際升溫</span></div>
 
-      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;"><strong>P/C Ratio 0.47 持續解讀：</strong>較昨日 0.44 略有改善，但仍遠低於正常值域（0.6–0.9）。做市商 Short Put 大量敞口仍未消化。FOMC 6/17 + 期權到期 6/18 雙重引爆視窗距今不足兩週，Gamma 結構脆弱性持續。注意：今晚 NFP 若超預期強勁，可能直接衝擊 Gamma 結構，觸發 $680 Max Pain 磁吸效應。</div>
+      <div style="font-size:calc(var(--fs)*.8);padding:10px;background:rgba(239,68,68,.07);border-radius:5px;border-left:3px solid var(--red);line-height:1.6;margin-top:10px;"><strong>P/C Ratio 0.47 持續解讀：</strong>較昨日 0.44 略有改善‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但仍遠低於正常值域（0.6–0.9）。做市商 Short Put 大量敞口仍未消化。FOMC 6/17 + 期權到期 6/18 雙重引爆視窗距今不足兩週，Gamma 結構脆弱性持續。注意：今晚 NFP 若超預期強勁，可能直接衝擊 Gamma 結構，觸發 $680 Max Pain 磁吸效應。</div>
     </div>
 
     <!-- 展開③：Risk-on/off 細節 -->
     <div class="det" id="dRsk">
-      <div class="sumbox sumbox-g">Risk-on 方向明確，SPHB Rank72 / SPHQ Rank71 三欄轉正。最關鍵變化：RSP REL20 +0.09% 剛翻正、SP_20MA% 60.8% 大幅改善——廣度從M±升格M+，行情開始從「科技孤撐」過渡至「廣泛多頭」情境，但仍需觀察IWM REL20能否同步翻正確認。</div>
+      <div class="sumbox sumbox-g">Risk-on 方向明確‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SPHB Rank72 / SPHQ Rank71 三欄轉正。最關鍵變化：RSP REL20 +0.09% 剛翻正、SP_20MA% 60.8% 大幅改善——廣度從M±升格M+，行情開始從「科技孤撐」過渡至「廣泛多頭」情境，但仍需觀察IWM REL20能否同步翻正確認。</div>
       <div class="det-sub">第三層｜風格因子驗證（Top-Down 框架）</div>
       <table class="tbl">
         <thead><tr><th>ETF</th><th>中文名稱</th><th class="c">Rank</th><th class="c">REL5</th><th class="c">REL20</th><th class="c">REL60</th><th>判讀</th></tr></thead>
@@ -512,10 +512,10 @@ nav{scrollbar-width:thin}
       <table class="tbl">
         <thead><tr><th>事件</th><th class="c">影響層級</th><th>說明</th></tr></thead>
         <tbody>
-<tr class="hl"><td>NFP 非農就業（今晚）</td><td class="c cr">🔴 最高關注</td><td>強勁→升息定價升溫，US10Y突破4.5%風險升高；偏弱→升息預期降溫，多方喘息</td></tr>
+<tr class="hl"><td>NFP 非農就業（今晚）</td><td class="c cr">🔴 最高關注</td><td>強勁→升息定價升溫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，US10Y突破4.5%風險升高；偏弱→升息預期降溫，多方喘息</td></tr>
 <tr><td>FOMC 6/17</td><td class="c cy">📅 倒數12天</td><td>本輪最關鍵事件，措辭鴿/鷹決定Gamma結構方向</td></tr>
 <tr><td>期權到期 6/18</td><td class="c cy">⚡ Gamma事件</td><td>與FOMC 6/17相差一天，雙重事件最高密度引爆視窗</td></tr>
-<tr><td>廣度大幅改善</td><td class="c cg">🟢 結構亮點</td><td>SP_20MA% 48.7%→60.8%（+12.1%），RSP REL20翻正，廣度情境升格S+/M+/L+</td></tr>
+<tr><td>廣度大幅改善</td><td class="c cg">🟢 結構亮點</td><td>SP_20MA% 48.7%→60.8%（+12.1%），RSP REL20翻正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度情境升格S+/M+/L+</td></tr>
 </tbody>
       </table>
     </div>
@@ -535,7 +535,7 @@ nav{scrollbar-width:thin}
     <div class="sc-hdr">▲ 強勢（三欄同向確立）</div>
     
 <div class="sc-item" onclick="togSC('sd1',this)"><span class="sc-tk">DRAM 🔥老龍頭</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">半導體記憶體｜Rank99</span><span class="sc-arr">▼</span></span></div>
-<div id="sd1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🔥 REL5 +4.67% / REL20 +37.65% / REL60 +123.00%，1D −5.75%短線回吐但三欄共振完整，YTD +136.67%，HBM/AI資本支出主線</div></div>
+<div id="sd1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🔥 REL5 +4.67% / REL20 +37.65% / REL60 +123.00%，1D −5.75%短線回吐但三欄共振完整‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，YTD +136.67%，HBM/AI資本支出主線</div></div>
 
 <div class="sc-item" onclick="togSC('sd2',this)"><span class="sc-tk">SOXX 🔥老龍頭</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">費城半導體｜Rank97</span><span class="sc-arr">▼</span></span></div>
 <div id="sd2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🔥 REL20 +18.93% / REL60 +68.87%，1D −2.10%，YTD +100.14%，三欄共振未斷</div></div>
@@ -550,7 +550,7 @@ nav{scrollbar-width:thin}
 <div id="sd5" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🔥 REL5 +4.34% / REL20 +14.48% / REL60 +38.43%，1D −0.76%，YTD +51.82%，三欄全正加速</div></div>
 
 <div class="sc-item" onclick="togSC('sd6',this)"><span class="sc-tk">CIBR 👀新黑馬</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">網路資安｜Rank79</span><span class="sc-arr">▼</span></span></div>
-<div id="sd6" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 +8.06% / REL20 +20.52% / REL60 +25.23%，1D −1.06%，YTD +26.94%，三欄全正，動能持續</div></div>
+<div id="sd6" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 +8.06% / REL20 +20.52% / REL60 +25.23%，1D −1.06%，YTD +26.94%，三欄全正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，動能持續</div></div>
 
 <div class="sc-item" onclick="togSC('sd7',this)"><span class="sc-tk">SNSR IoT</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">物聯網ETF｜Rank87</span><span class="sc-arr">▼</span></span></div>
 <div id="sd7" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🔥 REL5 +2.87% / REL20 +11.54% / REL60 +27.61%，YTD +43.91%，三欄全正</div></div>
@@ -565,10 +565,10 @@ nav{scrollbar-width:thin}
 <div id="sw1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 +1.68% / REL20 +5.72% / REL60 −0.52%，YTD +25.67%，REL20正但REL60微負仍是左側；等REL60翻正升格</div></div>
 
 <div class="sc-item" onclick="togSC('sw2',this)"><span class="sc-tk">XME 金屬礦業</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">金屬礦業ETF｜Rank64</span><span class="sc-arr">▼</span></span></div>
-<div id="sw2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 +1.41% / REL20 +3.27% / REL60 +0.37%，YTD +24.17%，三欄逐步收斂向正，左側確認中</div></div>
+<div id="sw2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 +1.41% / REL20 +3.27% / REL60 +0.37%，YTD +24.17%，三欄逐步收斂向正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，左側確認中</div></div>
 
 <div class="sc-item" onclick="togSC('sw3',this)"><span class="sc-tk">TAN 太陽能</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">太陽能ETF｜Rank84</span><span class="sc-arr">▼</span></span></div>
-<div id="sw3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 −2.40% / REL20 +14.38% / REL60 +14.99%，YTD +43.40%，REL5短線回落但中長線仍正，觀察REL5回補</div></div>
+<div id="sw3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">👀 REL5 −2.40% / REL20 +14.38% / REL60 +14.99%，YTD +43.40%，REL5短線回落但中長線仍正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，觀察REL5回補</div></div>
 
   </div>
 
@@ -580,10 +580,10 @@ nav{scrollbar-width:thin}
 <div id="st1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🟡 REL5 −4.65% / REL20 +20.17%（剛過+20%觸發線），散戶情緒邊際升溫；1D +1.71%，但REL5仍負</div></div>
 
 <div class="sc-item" onclick="togSC('st2',this)"><span class="sc-tk">DXYZ 投機反彈</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">私募科技百強｜Rank75</span><span class="sc-arr">▼</span></span></div>
-<div id="st2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🟡 1D +7.62%（昨崩後反彈），REL20 −6.80%仍大幅落後，投機方向不穩定，觀察中</div></div>
+<div id="st2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">🟡 1D +7.62%（昨崩後反彈），REL20 −6.80%仍大幅落後‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，投機方向不穩定，觀察中</div></div>
 
 <div class="sc-item" onclick="togSC('st3',this)"><span class="sc-tk">GDX 金礦</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">黃金礦業ETF｜Rank12</span><span class="sc-arr">▼</span></span></div>
-<div id="st3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📴 REL20 −9.29% / REL60 −26.66%，1D +1.65%（GLD小反彈），但中長線三欄仍全負，規避</div></div>
+<div id="st3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📴 REL20 −9.29% / REL60 −26.66%，1D +1.65%（GLD小反彈），但中長線三欄仍全負‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，規避</div></div>
 
   </div>
 
@@ -592,16 +592,16 @@ nav{scrollbar-width:thin}
     <div class="sc-hdr">▼ 弱勢（三欄全負，出清區）</div>
     
 <div class="sc-item" onclick="togSC('sx1',this)"><span class="sc-tk">IHI 醫療器械</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">醫療器械ETF｜Rank9</span><span class="sc-arr">▼</span></span></div>
-<div id="sx1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 +0.72% / REL20 −3.75% / REL60 −22.94%，YTD −19.76%，主跌段未完，規避</div></div>
+<div id="sx1" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 +0.72% / REL20 −3.75% / REL60 −22.94%，YTD −19.76%，主跌段未完‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，規避</div></div>
 
 <div class="sc-item" onclick="togSC('sx2',this)"><span class="sc-tk">XLU 公用事業</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">公用事業ETF｜Rank18</span><span class="sc-arr">▼</span></span></div>
-<div id="sx2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −1.88% / REL20 −6.10% / REL60 −19.17%，防禦全面落後，Risk-on反向確認</div></div>
+<div id="sx2" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −1.88% / REL20 −6.10% / REL60 −19.17%，防禦全面落後‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Risk-on反向確認</div></div>
 
 <div class="sc-item" onclick="togSC('sx3',this)"><span class="sc-tk">FINX 金融科技</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">金融科技ETF｜Rank17</span><span class="sc-arr">▼</span></span></div>
-<div id="sx3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −2.79% / REL20 −7.04% / REL60 −9.88%，YTD −15.26%，三欄全負，持續出清區</div></div>
+<div id="sx3" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 −2.79% / REL20 −7.04% / REL60 −9.88%，YTD −15.26%，三欄全負‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，持續出清區</div></div>
 
 <div class="sc-item" onclick="togSC('sx4',this)"><span class="sc-tk">KWEB 中概</span><span style="display:flex;align-items:center;gap:5px;"><span class="sc-rk" style="font-size:calc(var(--fs)*.78);color:var(--dim);">中國互聯網ETF｜Rank2</span><span class="sc-arr">▼</span></span></div>
-<div id="sx4" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 +1.43% / REL20 −11.58% / REL60 −23.41%，YTD −20.32%，全市場最弱之一，三欄仍負</div></div>
+<div id="sx4" class="sc-det"><div style="font-size:calc(var(--fs)*.85);padding:6px 0;color:var(--dim);">📉 REL5 +1.43% / REL20 −11.58% / REL60 −23.41%，YTD −20.32%，全市場最弱之一‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，三欄仍負</div></div>
 
   </div>
 </div>
@@ -610,9 +610,9 @@ nav{scrollbar-width:thin}
 <div class="rotation-verdict">
   <div class="rv-title">⚡ 板塊強弱對位小結：<strong>半導體AI三欄共振 × 廣度S+/M+/L+ 全面翻正・NFP今晚是分水嶺</strong></div>
   <div class="rv-txt">
-<span style="color:var(--accent);font-weight:700;">• 主線動能：</span>DRAM REL60 +123.00%、SOXX REL60 +68.87%、CHAT REL60 +44.85%——三欄共振完整，1D小幅回落屬正常喘息非動能斷裂。CIBR REL5 +8.06% / REL20 +20.52%，QTUM三欄全正，科技AI主線縱深仍廣。<br><br>
-<span style="color:var(--green);font-weight:700;">• 廣度大改善：</span>SP_20MA% 從昨天48.7%大幅跳升至60.8%（+12.1%），RSP REL20 +0.09%剛翻正，廣度情境升格S+/M+/L+。IWM REL20 −0.03%接近翻正，若同步確認，廣度全面擴散訊號成立。<br><br>
-<span style="color:var(--yellow);font-weight:700;">• 關鍵觀察：</span><em>今晚NFP決定利率風向；COPX REL60 −0.52%仍微負，等翻正升格；MEME REL20 +20.17%剛過觸發線，散戶情緒升溫需追蹤。</em>
+<span style="color:var(--accent);font-weight:700;">• 主線動能：</span>DRAM REL60 +123.00%、SOXX REL60 +68.87%、CHAT REL60 +44.85%——三欄共振完整‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，1D小幅回落屬正常喘息非動能斷裂。CIBR REL5 +8.06% / REL20 +20.52%，QTUM三欄全正，科技AI主線縱深仍廣。<br><br>
+<span style="color:var(--green);font-weight:700;">• 廣度大改善：</span>SP_20MA% 從昨天48.7%大幅跳升至60.8%（+12.1%），RSP REL20 +0.09%剛翻正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度情境升格S+/M+/L+。IWM REL20 −0.03%接近翻正，若同步確認，廣度全面擴散訊號成立。<br><br>
+<span style="color:var(--yellow);font-weight:700;">• 關鍵觀察：</span><em>今晚NFP決定利率風向；COPX REL60 −0.52%仍微負‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，等翻正升格；MEME REL20 +20.17%剛過觸發線，散戶情緒升溫需追蹤。</em>
 </div>
 </div>
 <!-- /板塊強弱對位 -->
@@ -654,7 +654,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：NQ20 -->
   <div class="bc-det" id="dNQ20">
-    <div class="bc-sum">🔍 NQ 20MA% 58.4%，科技短期廣度穩定在健康區間，S+ 情境。昨日55.4%→今58.4%，繼續改善。</div>
+    <div class="bc-sum">🔍 NQ 20MA% 58.4%，科技短期廣度穩定在健康區間‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，S+ 情境。昨日55.4%→今58.4%，繼續改善。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">NQ 20MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/5（今）</td><td class="c cg">58.4%</td><td>↑ 改善，情境S+</td></tr>
@@ -678,7 +678,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：NQ50 -->
   <div class="bc-det" id="dNQ50">
-    <div class="bc-sum">🔍 NQ 50MA% 62.4%，科技中期廣度健康，連續改善趨勢。L+結構穩固，是整體廣度最強的錨點。</div>
+    <div class="bc-sum">🔍 NQ 50MA% 62.4%，科技中期廣度健康‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，連續改善趨勢。L+結構穩固，是整體廣度最強的錨點。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">NQ 50MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/5（今）</td><td class="c cg">62.4%</td><td>↑ 健康改善，L+結構</td></tr>
@@ -690,7 +690,7 @@ nav{scrollbar-width:thin}
 
   <!-- 展開：SP50 -->
   <div class="bc-det" id="dSP50">
-    <div class="bc-sum">🔍 SP 50MA% 55.7%，突破50%警戒線並站穩，大盤中期廣度改善確認。昨49.7%→今55.7%（+6%），L+結構升格。</div>
+    <div class="bc-sum">🔍 SP 50MA% 55.7%，突破50%警戒線並站穩‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，大盤中期廣度改善確認。昨49.7%→今55.7%（+6%），L+結構升格。</div>
     <table class="tbl"><thead><tr><th>日期</th><th class="c">SP 50MA%</th><th>狀態判讀</th></tr></thead>
     <tbody>
 <tr class="hl"><td>6/5（今）</td><td class="c cg">55.7%</td><td>↑ 突破50%站穩，L+確認✅</td></tr>
@@ -702,7 +702,7 @@ nav{scrollbar-width:thin}
 </div>
 
 <!-- 廣度總結 -->
-<div class="breadth-verdict"><strong>廣度框架全面升格：S+（NQ_20MA% 58.4%）/ M+（SP_20MA% 60.8%，RSP REL20 +0.09%翻正）/ L+（SP_50MA% 55.7%，IWM REL60 +4.36%）。</strong>今日最大結構性變化：SP_20MA% 從昨48.7%跳升至60.8%（+12.1%），代表大盤個股參與度全面改善，廣度從「科技孤撐」轉向「廣泛多頭」過渡期。<em>下一步確認：IWM REL20翻正（目前−0.03%，接近臨界）→廣度全面擴散訊號完整。FOMC 6/17前維持廣度改善趨勢是多方情境關鍵。</em></div>
+<div class="breadth-verdict"><strong>廣度框架全面升格：S+（NQ_20MA% 58.4%）/ M+（SP_20MA% 60.8%，RSP REL20 +0.09%翻正）/ L+（SP_50MA% 55.7%，IWM REL60 +4.36%）。</strong>今日最大結構性變化：SP_20MA% 從昨48.7%跳升至60.8%（+12.1%），代表大盤個股參與度全面改善‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度從「科技孤撐」轉向「廣泛多頭」過渡期。<em>下一步確認：IWM REL20翻正（目前−0.03%，接近臨界）→廣度全面擴散訊號完整。FOMC 6/17前維持廣度改善趨勢是多方情境關鍵。</em></div>
 <!-- /市場廣度 -->
 
 
@@ -738,11 +738,11 @@ nav{scrollbar-width:thin}
   </table>
   <div class="g-mech" style="margin-bottom:10px">
     <div class="g-mech-title">做市商行為機制（多空情境）</div>
-    <div class="g-mech-txt"><span style="color:var(--accent);font-weight:700;">• 現況：</span><strong>Max Pain 從 $678 上移至 $680，Call牆 $750–760 仍壓制，距現價 ~$4 極近。</strong>P/C 0.47 裸奔，做市商 Short Call 敞口龐大，上行時賣出對沖構成天花板。<br><br><span style="color:var(--green);font-weight:700;">• 對多方有利：</span>FOMC 6/17 鴿派 → 收盤站穩$760以上，做市商Delta翻轉，Gamma助漲釋放至$805。<br><br><span style="color:var(--red);font-weight:700;">• 對空方有利：</span>今晚 NFP 超強 → US10Y突破4.5%，Gamma Flip $720跌破 → 做市商Delta翻空，速跌至$700→$680 Max Pain磁吸。</div>
+    <div class="g-mech-txt"><span style="color:var(--accent);font-weight:700;">• 現況：</span><strong>Max Pain 從 $678 上移至 $680，Call牆 $750–760 仍壓制‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，距現價 ~$4 極近。</strong>P/C 0.47 裸奔‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，做市商 Short Call 敞口龐大，上行時賣出對沖構成天花板。<br><br><span style="color:var(--green);font-weight:700;">• 對多方有利：</span>FOMC 6/17 鴿派 → 收盤站穩$760以上‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，做市商Delta翻轉，Gamma助漲釋放至$805。<br><br><span style="color:var(--red);font-weight:700;">• 對空方有利：</span>今晚 NFP 超強 → US10Y突破4.5%，Gamma Flip $720跌破 → 做市商Delta翻空‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，速跌至$700→$680 Max Pain磁吸。</div>
   </div>
   <div class="g-mech yel" style="margin-bottom:0">
     <div class="g-mech-title">Max Pain 重力場機制</div>
-    <div class="g-mech-txt"><span style="color:var(--yellow);font-weight:700;">• Max Pain $680 重力場：</span>現價 ~$746 距 Max Pain $680 溢價 ~9.7%，仍超出正常水位（5–7%）。到期日6/18距今13天，時間引力持續增強。今晚 NFP 是本週最重要的 Gamma 結構觸發因子。<br><br><span style="color:var(--accent);font-weight:700;">• 關鍵事件序列：</span><em>NFP（今晚）→ FOMC 6/17（倒數12天）→ 期權到期 6/18。三個事件連發決定 Gamma 結構最終方向。廣度S+/M+/L+改善為多方提供支撐，但 P/C 0.47 裸奔使任何方向的波動都會被放大。</em></div>
+    <div class="g-mech-txt"><span style="color:var(--yellow);font-weight:700;">• Max Pain $680 重力場：</span>現價 ~$746 距 Max Pain $680 溢價 ~9.7%，仍超出正常水位（5–7%）。到期日6/18距今13天‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，時間引力持續增強。今晚 NFP 是本週最重要的 Gamma 結構觸發因子。<br><br><span style="color:var(--accent);font-weight:700;">• 關鍵事件序列：</span><em>NFP（今晚）→ FOMC 6/17（倒數12天）→ 期權到期 6/18。三個事件連發決定 Gamma 結構最終方向。廣度S+/M+/L+改善為多方提供支撐‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，但 P/C 0.47 裸奔使任何方向的波動都會被放大。</em></div>
   </div>
 </div>
 <!-- /Gamma 防線 -->
@@ -761,9 +761,9 @@ nav{scrollbar-width:thin}
   <div class="syn-blk">
     <div class="syn-h">一、核心要點</div>
     <div class="syn-txt">
-<strong>要點一｜廣度大幅改善，結構升格：</strong>SP_20MA% 從昨48.7%跳升至60.8%（+12.1%），SP_50MA% 55.7%突破50%站穩，RSP REL20 +0.09%翻正——廣度情境從S±/M±/L±一舉升格為S+/M+/L+。IWM REL20 −0.03%接近翻正，若確認則廣度全面擴散訊號完整。這是昨日最重要的多方結構變化。<br><br>
-<strong>要點二｜半導體AI主線動能未斷：</strong>DRAM REL60 +123.00%、SOXX REL60 +68.87%、CHAT REL60 +44.85%——1D 小幅回落屬正常喘息，三欄共振結構完整。CIBR Rank79 REL5 +8.06%、QTUM Rank91三欄全正，科技AI主線縱深廣。<br><br>
-<strong>要點三｜Gamma 結構 + NFP 引爆視窗：</strong>P/C 0.47仍極端裸奔，Max Pain $680上移 $2，Call牆$750–760距現價僅~$4。今晚NFP是本週最重要利率風向標，強勁→升息定價升溫→US10Y突破4.5%風險升高；偏弱→升息預期降溫→多方喘息。FOMC 6/17 + 期權到期 6/18 是下一個最高密度引爆視窗。
+<strong>要點一｜廣度大幅改善，結構升格：</strong>SP_20MA% 從昨48.7%跳升至60.8%（+12.1%），SP_50MA% 55.7%突破50%站穩‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，RSP REL20 +0.09%翻正——廣度情境從S±/M±/L±一舉升格為S+/M+/L+。IWM REL20 −0.03%接近翻正，若確認則廣度全面擴散訊號完整。這是昨日最重要的多方結構變化。<br><br>
+<strong>要點二｜半導體AI主線動能未斷：</strong>DRAM REL60 +123.00%、SOXX REL60 +68.87%、CHAT REL60 +44.85%——1D 小幅回落屬正常喘息‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，三欄共振結構完整。CIBR Rank79 REL5 +8.06%、QTUM Rank91三欄全正，科技AI主線縱深廣。<br><br>
+<strong>要點三｜Gamma 結構 + NFP 引爆視窗：</strong>P/C 0.47仍極端裸奔‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Max Pain $680上移 $2，Call牆$750–760距現價僅~$4。今晚NFP是本週最重要利率風向標，強勁→升息定價升溫→US10Y突破4.5%風險升高；偏弱→升息預期降溫→多方喘息。FOMC 6/17 + 期權到期 6/18 是下一個最高密度引爆視窗。
 </div>
   </div>
 
@@ -772,9 +772,9 @@ nav{scrollbar-width:thin}
     <div class="syn-h">二、市場結構快照｜廣度拉鋸動態分析</div>
     <div class="syn-txt">
 <strong>【第一層｜全球資金定位】</strong>熱錢集中「美國AI科技＋台韓半導體」鐵三角格局未變。GLD 1D +0.83%（避險資產小反彈），TLT 1D +0.22%（債市喘息），但中長線REL60均大幅落後。中概KWEB Rank2 REL60 −23.41%，中國持續失血。<br><br>
-<strong>【第二層｜大盤廣度：S+/M+/L+全面升格】</strong>SP_20MA% 60.8%（+12.1%）是本日最重要數字。RSP REL20 +0.09%剛翻正，IWM REL20 −0.03%接近翻正。廣度從昨日「科技孤撐M±」升格為今日「廣泛多頭M+過渡期」。1D走勢：IWM +1.51%、RSP +0.76%強於QQQ −0.48%，中小型股相對走強進一步確認廣度改善。<br><br>
-<strong>【第三層｜風格因子：Risk-on + 廣度共振】</strong>SPHB Rank72 / SPHQ Rank71三欄轉正，SPLV Rank12防禦極弱——Risk-on方向維持。SPMO Rank昨91→今70小幅回落，但REL60 +16.77%中期動能仍強。廣度改善與Risk-on共振，是罕見的多方結構強化組合，但P/C 0.47裸奔+FOMC不確定性仍是懸劍。<br><br>
-<strong>【事件驅動】</strong>今晚NFP是分水嶺：強勁→利率壓力升溫，廣度改善恐遭壓制；偏弱→升息預期降溫，廣度改善+Risk-on共振條件強化，多方情境最優。
+<strong>【第二層｜大盤廣度：S+/M+/L+全面升格】</strong>SP_20MA% 60.8%（+12.1%）是本日最重要數字。RSP REL20 +0.09%剛翻正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，IWM REL20 −0.03%接近翻正。廣度從昨日「科技孤撐M±」升格為今日「廣泛多頭M+過渡期」。1D走勢：IWM +1.51%、RSP +0.76%強於QQQ −0.48%，中小型股相對走強進一步確認廣度改善。<br><br>
+<strong>【第三層｜風格因子：Risk-on + 廣度共振】</strong>SPHB Rank72 / SPHQ Rank71三欄轉正‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，SPLV Rank12防禦極弱——Risk-on方向維持。SPMO Rank昨91→今70小幅回落，但REL60 +16.77%中期動能仍強。廣度改善與Risk-on共振，是罕見的多方結構強化組合，但P/C 0.47裸奔+FOMC不確定性仍是懸劍。<br><br>
+<strong>【事件驅動】</strong>今晚NFP是分水嶺：強勁→利率壓力升溫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度改善恐遭壓制；偏弱→升息預期降溫，廣度改善+Risk-on共振條件強化，多方情境最優。
 </div>
   </div>
 
@@ -791,21 +791,21 @@ nav{scrollbar-width:thin}
           
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ 廣度持續改善</strong><br>
 <span class="trig-num trig-bull">①</span> <span class="trigger">IWM REL20 翻正（目前−0.03%，臨界）</span><br>
-→ 廣度全面擴散訊號完整，S+/M+/L+ 三層共振，從「廣度改善」確認為「廣泛多頭」<br><br>
+→ 廣度全面擴散訊號完整‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，S+/M+/L+ 三層共振，從「廣度改善」確認為「廣泛多頭」<br><br>
 
 <span class="trig-num">②</span> <span class="trigger">今晚 NFP 數據偏弱</span><br>
-→ 升息定價降溫，US10Y守住4.5%，三道防線第二道壓力緩解，廣度改善可持續<br><br>
+→ 升息定價降溫‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，US10Y守住4.5%，三道防線第二道壓力緩解，廣度改善可持續<br><br>
 
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ 選擇權 / FOMC</strong><br>
 <span class="trig-num">③</span> <span class="trigger">QQQ 收盤站穩 $750 Call牆以上</span><br>
-→ 做市商Delta翻轉助漲，Gamma動能釋放至$805；廣度改善加持，上行速度可能超預期<br><br>
+→ 做市商Delta翻轉助漲‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，Gamma動能釋放至$805；廣度改善加持，上行速度可能超預期<br><br>
 
 <span class="trig-num">④</span> <span class="trigger">FOMC 6/17 措辭鴿派或維持中性</span><br>
-→ 升息預期消除，折現率壓力解除，疊加廣度S+/M+/L+，形成多方最強情境<br><br>
+→ 升息預期消除‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，折現率壓力解除，疊加廣度S+/M+/L+，形成多方最強情境<br><br>
 
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ 基本面</strong><br>
 <span class="trig-num">⑤</span> <span class="trigger">AI/半導體資本支出或訂單超預期消息</span><br>
-→ DRAM/SOXX主線動能再加速，搭配廣度共振，推升QQQ整體重心
+→ DRAM/SOXX主線動能再加速‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，搭配廣度共振，推升QQQ整體重心
 
         </div>
       </div>
@@ -824,7 +824,7 @@ nav{scrollbar-width:thin}
 
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ Gamma 結構觸發</strong><br>
 <span class="trig-num">③</span> <span class="trigger">QQQ 跌破 $720 Gamma Flip 帶</span><br>
-→ P/C 0.47裸奔市場遇做市商Delta翻空，速跌自我強化；QQQ目標 <span class="target">$700→$680</span>（Max Pain）<br><br>
+→ P/C 0.47裸奔市場遇做市商Delta翻空‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，速跌自我強化；QQQ目標 <span class="target">$700→$680</span>（Max Pain）<br><br>
 
 <strong style="color:var(--dim);font-size:calc(var(--fs)*.82);letter-spacing:.15em;">▸ 廣度逆轉</strong><br>
 <span class="trig-num">④</span> <span class="trigger">SP_20MA% 重新跌破 55% 且 RSP REL20 翻負</span><br>
@@ -844,7 +844,7 @@ nav{scrollbar-width:thin}
     <!-- 多空拉鋸焦點 -->
     <div style="background:rgba(0,200,240,.04);border:1px solid rgba(0,200,240,.2);border-radius:3px;padding:14px 16px;margin-top:16px;">
       <div style="font-size:calc(var(--fs)*.77);letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">當前多空拉鋸焦點</div>
-      <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">今日最大結構亮點：廣度SP_20MA% 60.8%大幅改善，廣度情境升格S+/M+/L+，RSP REL20翻正，IWM 1D +1.51%中小型股走強——多方廣度基礎顯著強化。空方懸劍：P/C 0.47極端裸奔 + Max Pain $680 vs QQQ ~$746 溢價9.7% + FOMC 6/17倒數12天——Gamma結構脆弱性未消。<strong>今晚NFP是最近期的多空分水嶺：偏弱→廣度改善+升息壓力緩解，多方情境最優；超強→US10Y突破4.5%，廣度改善遭壓制，Gamma結構承壓。</strong>FOMC 6/17 + 期權到期 6/18 是本月最終引爆視窗。</div>
+      <div style="font-family:var(--fb);font-size:calc(var(--fs)*.92);color:var(--text);line-height:1.85;">今日最大結構亮點：廣度SP_20MA% 60.8%大幅改善‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，廣度情境升格S+/M+/L+，RSP REL20翻正，IWM 1D +1.51%中小型股走強——多方廣度基礎顯著強化。空方懸劍：P/C 0.47極端裸奔 + Max Pain $680 vs QQQ ~$746 溢價9.7% + FOMC 6/17倒數12天——Gamma結構脆弱性未消。<strong>今晚NFP是最近期的多空分水嶺：偏弱→廣度改善+升息壓力緩解‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，多方情境最優；超強→US10Y突破4.5%，廣度改善遭壓制，Gamma結構承壓。</strong>FOMC 6/17 + 期權到期 6/18 是本月最終引爆視窗。</div>
     </div>
   </div>
 </div>
@@ -854,7 +854,7 @@ nav{scrollbar-width:thin}
 
 <!-- ── 頁尾 ── -->
 <div class="ftr">
-  <div class="disc">本報告僅供研究參考，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
+  <div class="disc">本報告僅供研究參考‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，不構成任何投資建議。數據來源：FRED、Trading Economics、CNBC、CME、ChartExchange、TheMarketMemo。</div>
   <div class="brand">Yoda × Claude｜Market Watch v1</div>
 </div>
 
@@ -1003,6 +1003,6 @@ document.addEventListener('dragstart',e=>e.preventDefault());
   });
 })();
 </script>
-<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
-</body>
+<div class="legal-disc" style="max-width:1100px;margin:28px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.28);border-radius:10px;font-size:12px;line-height:1.9;color:#8a8f98">本服務提供之所有報告、數據與遊戲內容‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，均屬財經資訊與投資教育，僅供研究學習參考，不構成投資建議、要約或個別有價證券之買賣推介，亦不構成任何買賣、進出場或部位建議。本服務非證券投資顧問事業，撰稿者未具證券投資分析人員資格，不提供代客操作或獲利保證；文中個股僅為篩選與觀察紀錄，不代表推薦。投資均有風險，決策與盈虧由用戶自行判斷並承擔。方案內容與價格以官方公告為準。</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><path d="M.27487 .19563L.32776 .40090"/></svg></body>
 </html>
