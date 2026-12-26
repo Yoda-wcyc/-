@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "dashboard": {
     "signal": "yellow",
     "signal_note": "錢到齊、價過關，隊伍沒跟上——上漲 361 對下跌 611",
@@ -35,9 +35,9 @@
       },
       {
         "name": "市場廣度",
-        "label": "🟡 偏弱 44.4／100",
+        "label": "🟢 健康 57.0／100",
         "labelColor": "#a855f7",
-        "pct": 44,
+        "pct": 57,
         "bubbleColor": "#a855f7"
       }
     ],
