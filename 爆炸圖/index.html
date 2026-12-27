@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爆炸圖</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="台.css">
+<style>:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style></head>
+<body>
+<main>
+  <section id="左">
+    <div id="台面">
+      <canvas id="畫" aria-label="機車零件預覽，可以用滑鼠轉視角、點零件看名字"></canvas>
+      <canvas id="字" aria-hidden="true"></canvas>
+      <div id="載入" role="status">車子載入中…</div>
+      <div id="自由" hidden><span>你在自己轉視角</span><button id="記">把這個角度記在這一秒</button><button id="回鏡">回到影片鏡頭</button></div>
+      <output id="格率" hidden></output>
+    </div>
+    <div id="播放列">
+      <button id="播" class="主">播放</button>
+      <button id="重頭">從頭</button>
+      <output id="鐘">0.0 秒</output>
+      <span id="段名"></span>
+      <button id="聲" aria-pressed="false">聲音：關</button>
+    </div>
+    <div id="軸" aria-label="時間軸"><div id="段"></div><div id="點"></div><div id="針"></div></div>
+    <p id="軸說">拖曳空白處看任何一秒；拖曳段和段中間的白線‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，改每段多長。</p>
+    <div id="散處"></div>
+  </section>
+  <aside>
+    <div id="捲">
+      <h1>爆炸圖</h1>
+      <h2>看大部件</h2>
+      <div id="部件" class="塊" role="group" aria-label="看大部件"></div>
+      <div class="影片 項"><header><label for="整開">拆開多少</label><output id="整開值"></output></header><input type="range" id="整開" min="0" max="100" step="1" value="0"></div>
+      <div id="細看" hidden>
+        <div class="項"><header><label for="開">拆開多少</label><output id="開值"></output></header><input type="range" id="開" min="0" max="100" step="1"></div>
+        <label class="勾"><input type="checkbox" id="慢轉">自動慢轉</label>
+        <button id="歸位">鏡頭回到正中間</button>
+        <p id="點到" role="status" aria-live="polite"></p>
+        <p id="細說" class="註"></p>
+      </div>
+      <div class="影片">
+        <h2>整體風格</h2>
+        <div id="風格"></div>
+        <div id="組們"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="存列"><button id="全預">回到全部預設</button></div>
+      <p id="話" role="status" aria-live="polite"></p>
+      <p style="margin:6px 0 0;font-size:13px;opacity:.7">© 尤達研究工作室（Yoda Research）版權所有</p>
+    </footer>
+  </aside>
+</main>
+<script type="module" src="台.js"></script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><path d="M.27487 .19563L.32776 .40090"/></svg></body>
+</html>

@@ -1,0 +1,58 @@
+:root { --底: #1b1e22; --面: #24282d; --線: #3a4047; --字: #f1f3f5; --淡: #b4bcc5; --亮: #4c9dff; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--底); color: var(--字); font: 400 17px/1.5 "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 27vw, 470px); height: 100vh; overflow: hidden; }
+#左 { padding: 14px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+#台面 { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 190px) * 16 / 9)); margin: 0 auto; background: #000; border-radius: 6px; overflow: hidden; }
+#台面 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#字 { pointer-events: none; }
+#畫 { filter: contrast(1.07) saturate(1.2); /* 補 Blender「AgX 中高對比」那一點差別 */ cursor: grab; touch-action: none; } #畫:active { cursor: grabbing; }
+#載入 { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; background: var(--面); }
+#自由 { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; align-items: center; background: #14171ae0; padding: 8px 12px; border-radius: 6px; }
+#格率 { position: absolute; right: 10px; top: 8px; background: #000a; padding: 2px 8px; font-size: 14px; }
+#播放列 { display: flex; gap: 10px; align-items: center; } #鐘 { font-size: 20px; min-width: 150px; font-variant-numeric: tabular-nums; } #段名 { flex: 1; color: var(--淡); }
+#播 { min-width: 96px; }
+button, select, input { font: inherit; color: var(--字); background: #343a41; border: 1px solid #4a525b; border-radius: 6px; padding: 7px 14px; min-height: 42px; }
+button { cursor: pointer; white-space: nowrap; } button:hover { background: #414850; } button:disabled { opacity: .45; cursor: default; }
+button.主 { background: #1f6fd6; border-color: #1f6fd6; font-weight: 600; } button.主:hover { background: #2a7de8; }
+:focus-visible { outline: 3px solid var(--亮); outline-offset: 2px; }
+#軸 { position: relative; height: 54px; touch-action: none; cursor: pointer; user-select: none; }
+#段 { position: absolute; inset: 0; display: flex; border-radius: 6px; overflow: hidden; }
+#段 span { display: grid; place-items: center; align-content: center; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 15px; line-height: 1.25; }
+#段 span:nth-child(1) { background: #4a525b; } #段 span:nth-child(2) { background: #7a4a2c; } #段 span:nth-child(3) { background: #2f5f7d; } #段 span:nth-child(4) { background: #35694a; } #段 span:nth-child(5) { background: #5c4a78; }
+.界 { position: absolute; top: 0; bottom: 0; width: 18px; margin-left: -9px; cursor: ew-resize; padding: 0; min-height: 0; border: 0; background: none !important; }
+.界::after { content: ""; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; background: #fff; }
+.記點 { position: absolute; top: -7px; width: 14px; height: 14px; margin-left: -7px; transform: rotate(45deg); background: #ffd24d; border: 1px solid #000; pointer-events: none; }
+#針 { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: #ff5a4d; pointer-events: none; }
+#散處 .項 { padding: 0; } #散處 input { width: 100%; }
+#軸說 { margin: 0; color: var(--淡); font-size: 15px; }
+aside { background: var(--面); border-left: 1px solid var(--線); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+#捲 { flex: 1; overflow-y: auto; padding: 14px 18px; scrollbar-gutter: stable; }
+h1 { font-size: 23px; font-weight: 700; margin: 0 0 10px; } h2 { font-size: 18px; margin: 0 0 8px; }
+#風格 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+#風格 button { text-align: left; white-space: normal; padding: 8px 12px; line-height: 1.35; } #風格 b { display: block; font-size: 17px; } #風格 small { color: var(--淡); font-size: 14px; }
+.選中 { border-color: var(--亮) !important; box-shadow: inset 0 0 0 1px var(--亮); background: #23364d !important; }
+details { border-top: 1px solid var(--線); } summary { cursor: pointer; padding: 11px 2px; font-size: 18px; font-weight: 600; }
+.項 { padding: 4px 0 14px; } .項 header { display: flex; align-items: center; gap: 8px; min-height: 32px; } .項 header > label, .項 header > span:first-child { flex: 1; }
+.項 output { font-variant-numeric: tabular-nums; font-weight: 600; } .項 small, .註 { color: var(--淡); font-size: 14.5px; display: block; }
+.註 { margin: 0 0 12px; } .警 { color: #ffc46b; }
+.預 { min-height: 0; padding: 1px 9px; font-size: 14px; background: none; }
+input[type=range] { width: 100%; min-height: 28px; padding: 0; background: none; border: 0; accent-color: var(--亮); }
+input[type=checkbox], input[type=radio] { width: 21px; height: 21px; min-height: 0; accent-color: var(--亮); flex: none; margin: 0; }
+.塊 { display: flex; flex-wrap: wrap; gap: 7px; } .塊 button { padding: 6px 12px; }
+.勾 { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; } .勾 em { font-style: normal; margin-left: auto; font-size: 14px; color: #ffc46b; }
+.曲 { display: flex; align-items: center; gap: 10px; min-height: 44px; } .曲 label { flex: 1; display: flex; gap: 10px; align-items: center; cursor: pointer; } .曲 button { min-height: 34px; padding: 3px 12px; font-size: 15px; }
+h3 { font-size: 15px; margin: 8px 0 0; color: var(--淡); font-weight: 500; }
+footer { border-top: 1px solid var(--線); padding: 12px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; background: #1f2327; }
+.存列 { display: flex; gap: 8px; } .存列 input { flex: 1; min-width: 0; } .存列 select { flex: 1; min-width: 0; padding: 7px 8px; } #送 { flex: 1; } .存列 button { padding: 7px 11px; }
+#話 { margin: 0; min-height: 1.5em; color: #9be2ae; font-size: 16px; } #話.壞 { color: #ffb3a8; }
+@media (max-height: 820px) { #左 { padding: 10px 12px; gap: 8px; } html, body { font-size: 16px; } #捲 { padding: 10px 16px; } #台面 { width: min(100%, calc((100vh - 165px) * 16 / 9)); } }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; } #左 { padding: 8px 10px; } #捲 { overflow: visible; } aside { border-left: 0; } #軸說 { display: none; } #自由 { flex-wrap: wrap; right: 12px; } }
+@media (max-width: 900px) and (min-height: 560px) { #左 { position: sticky; top: 0; z-index: 2; background: var(--底); } }      /* 手機：車一直在上面，選項在下面捲 */
+@media (max-width: 560px) { #播, #播放列 button { min-width: 0; padding: 7px 10px; } #播放列 { gap: 7px; } #鐘 { min-width: 0; font-size: 16px; white-space: nowrap; } #段名 { font-size: 0; } #段 span { font-size: 12px; } #段 small { font-size: 11px; } #自由 span { flex-basis: 100%; } #自由 { padding: 6px 8px; font-size: 14px; } }
+/* 看大部件：只留 3D 畫面和這個部件的拉桿 */
+#部件 { margin-bottom: 16px; } #細看 { border-top: 1px solid var(--線); padding-top: 12px; } #細看 button { margin: 6px 0 12px; } #點到 { font-size: 20px; font-weight: 600; margin: 0 0 8px; min-height: 1.5em; }
+main.細 :is(#播放列, #軸, #軸說, #散處, .影片, footer) { display: none; }
+main.細 #台面 { width: 100%; aspect-ratio: auto; height: calc(100vh - 28px); }
+@media (max-width: 900px) { main.細 #台面 { height: min(56vh, 110vw); } }
