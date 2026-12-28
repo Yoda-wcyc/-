@@ -1,4 +1,6 @@
 :root { color-scheme: dark; --底: rgb(18 20 24 / .82); --線: rgb(255 255 255 / .16); --字: #f5f6f8; --淡: #c9ced6; --亮: #ffc46b; font: 16px/1.4 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--字); }
+:root:is(:lang(en), :lang(es)) { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif; }
+:root:lang(ja) { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif; } :root:lang(zh-Hans) { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: #14161a; }
 [hidden] { display: none !important; }
@@ -7,20 +9,21 @@ html, body { height: 100%; overflow: hidden; background: #14161a; }
 #畫 { cursor: grab; } #畫:active { cursor: grabbing; }
 #影 { pointer-events: none; opacity: 0; }
 #影.淡 { transition: opacity .9s ease; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { min-width: 44px; min-height: 44px; border: 0; background: none; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
 button:hover { background: rgb(255 255 255 / .08); }
 :focus-visible { outline: 3px solid var(--亮); outline-offset: 2px; }
 #畫:focus-visible { outline-offset: -4px; }
 [inert] { opacity: 0; } #台, #式 { transition: opacity .5s; }
 
-#式 { position: fixed; z-index: 1; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50%; }
+#式 { position: fixed; z-index: 1; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50%; display: flex; gap: 8px; }
+#聲明 { flex: 1 1 100%; padding: 6px 12px 2px; border-top: 1px solid var(--線); font-size: 12px; color: var(--淡); } #聲明:empty { display: none; } #語列 { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-top: 1px solid var(--線); } #語 { flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; background: none; border: 0; cursor: pointer; } #語 option { color: #f5f6f8; background: #14161a; }
 .段 { display: flex; padding: 3px; background: var(--底); border: 1px solid var(--線); border-radius: 15px; }
 .段 button { white-space: nowrap; padding: 0 20px; color: var(--淡); }
 .段 [aria-pressed=true] { background: #f5f6f8; color: #14161a; font-weight: 700; }
 
 #台 { position: fixed; left: 50%; translate: -50%; bottom: 0; width: min(100%, 560px); padding: 0 12px max(6px, env(safe-area-inset-bottom)); }
-#主, #鈕, #盤 { background: var(--底); border: 1px solid var(--線); }
+#主, #鈕, #盤, #更多盤 { background: var(--底); border: 1px solid var(--線); }
 #主 { display: flex; align-items: center; gap: 10px; padding: 6px 16px 2px 8px; border-bottom: 0; border-radius: 18px 18px 0 0; }
 #主 label { font-weight: 700; white-space: nowrap; }
 .圓 { flex: none; background: var(--亮); color: #1a1409; border-radius: 50%; } .圓:hover { background: #ffd491; }
@@ -28,19 +31,20 @@ button:hover { background: rgb(255 255 255 / .08); }
 .圓 .停, .圓[aria-pressed=true] .放 { display: none; } .圓[aria-pressed=true] .停 { display: inline; }
 #開 { flex: 1; min-width: 0; height: 44px; accent-color: var(--亮); cursor: pointer; }
 #鈕 { display: flex; padding: 0 6px 6px; border-top: 0; border-radius: 0 0 18px 18px; }
-#鈕 button { flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 14px; color: var(--字); white-space: nowrap; }
-#鈕 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#鈕 [aria-expanded=true], #鈕 [aria-pressed=true] { background: rgb(255 196 107 / .18); color: #ffd491; }
+:is(#鈕, #更多盤) button { flex: 1 1 auto; padding: 0 2px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 14px; color: var(--字); white-space: nowrap; }
+:is(#鈕, #更多盤) svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#鈕 [aria-expanded=true], #鈕 [aria-pressed=true], #更多盤 [aria-pressed=true], #鈕 .中 { background: rgb(255 196 107 / .18); color: #ffd491; }
 #現色 { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; }
-#盤 { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 8px; margin-bottom: 8px; border-radius: 18px; }
+#盤, #更多盤 { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 8px; margin-bottom: 8px; border-radius: 18px; }
 #盤 button { padding: 0 14px; border: 2px solid transparent; }
+#盤:has(.類) { max-height: min(46dvh, 400px); overflow-y: auto; overscroll-behavior: contain; align-content: flex-start; } #盤 .類 { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; border-top: 1px solid var(--線); padding-top: 6px; }
 #盤 [aria-pressed=true] { border-color: var(--亮); }
-#盤 .色 { flex: 1; padding: 6px 0; display: grid; justify-items: center; gap: 4px; font-size: 13px; }
+#盤:has(.色) { gap: 6px 2px; } #盤 .色 { flex: 1 1 auto; padding: 6px 0; display: grid; justify-items: center; gap: 4px; font-size: 13px; }
 #盤 .色 i { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .75); box-shadow: inset 6px 7px 9px -5px rgb(255 255 255 / .75), inset -5px -6px 9px -3px rgb(0 0 0 / .45); }
 body:not([data-式=看車]) :is(#主, .只看), body:not([data-式=走動]) :is(.只走, #桿, #走話), body:not([data-式=拍照]) :is(#拍列, #幕, #照話) { display: none; }
-body[data-式=走動] #鈕 { border-top: 1px solid var(--線); border-radius: 18px; padding-top: 6px; }
-#拍列 { display: flex; align-items: center; justify-content: space-around; padding: 8px 12px 0; background: var(--底); border: 1px solid var(--線); border-bottom: 0; border-radius: 18px 18px 0 0; }
-#拍列 button:not(#快門) { width: 84px; min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 14px; } #拍列 svg, .移鈕 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.移 #主 { display: none; } :is(body[data-式=走動], body.移) #鈕 { border-top: 1px solid var(--線); border-radius: 18px; padding-top: 6px; }
+body[data-式=拍照] #鈕 .移鈕 { display: none; } #拍列 { display: flex; align-items: center; justify-content: space-around; padding: 8px 12px 0; background: var(--底); border: 1px solid var(--線); border-bottom: 0; border-radius: 18px 18px 0 0; }
+#拍列 button:not(#快門) { width: 84px; padding: 0; min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 14px; } #拍列 svg, .移鈕 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #拍列 :is([aria-expanded=true], [aria-pressed=true]) { background: rgb(255 196 107 / .18); color: #ffd491; }
 #快門 { width: 66px; height: 66px; border-radius: 50%; background: #fff; border: 4px solid #14161a; box-shadow: 0 0 0 3px #fff; } #快門:hover { background: #ffe3b8; } #快門:active { scale: .93; } #快門:disabled { opacity: .5; }
 #照話:not(:empty) { width: fit-content; margin: 0 auto 8px; padding: 6px 14px; background: var(--底); border-radius: 12px; font-size: 15px; }
@@ -48,9 +52,12 @@ body[data-式=走動] #鈕 { border-top: 1px solid var(--線); border-radius: 18
 #幕.格 { background: linear-gradient(90deg, #0000 33.2%, #fffa 33.2% 33.4%, #0000 33.4% 66.6%, #fffa 66.6% 66.8%, #0000 66.8%), linear-gradient(#0000 33.2%, #fffa 33.2% 33.5%, #0000 33.5% 66.5%, #fffa 66.5% 66.8%, #0000 66.8%); }
 #閃 { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; } #閃.亮 { animation: 閃 .3s ease-out; } @keyframes 閃 { from { opacity: .85; } }
 #移列 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 8px 12px; margin-bottom: 8px; background: var(--底); border: 1px solid var(--線); border-radius: 18px; } #移話 { width: 100%; text-align: center; font-size: 15px; } #移話.壞 { color: #ff9d96; font-weight: 700; } #轉向 { flex: 1; min-width: 0; height: 44px; accent-color: var(--亮); } #歸位 { padding: 0 12px; border: 1px solid var(--線); }
-#盤 .滑 { width: 100%; display: grid; grid-template-columns: 72px 1fr 58px; align-items: center; gap: 8px; padding: 0 6px; font-size: 15px; } .滑 input { min-width: 0; height: 44px; accent-color: var(--亮); } .滑 output { text-align: right; } .比 { display: flex; gap: 4px; } #盤 p { width: 100%; text-align: center; font-size: 13px; color: var(--淡); }
+#盤 .滑 { width: 100%; display: grid; grid-template-columns: 92px 1fr 58px; align-items: center; gap: 8px; padding: 0 6px; font-size: 15px; } .滑 input { min-width: 0; height: 44px; accent-color: var(--亮); } .滑 output { text-align: right; } .比 { display: flex; gap: 4px; } #盤 p { width: 100%; text-align: center; font-size: 13px; color: var(--淡); }
+#運列 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px; padding: 5px 8px; margin-bottom: 8px; background: var(--底); border: 1px solid var(--線); border-radius: 18px; } body.移 #運列, body:has(:is(#盤, #更多盤):not([hidden])) #運列 { display: none; } #運列 button { padding: 0 10px; font-size: 14px; white-space: nowrap; } #運列 [aria-pressed=true] { background: rgb(255 196 107 / .18); color: #ffd491; } #補油 { border: 1px solid var(--線); } #速度 { display: flex; }
+#行程 { width: 100%; display: flex; justify-content: center; gap: 4px 14px; font-size: 13px; padding: 2px 0 3px; } #行程 span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: #3d9bff; } #行程 span:nth-child(2)::before { background: #ffd23d; } #行程 span:nth-child(3)::before { background: #ff5a1f; } #行程 span:nth-child(4)::before { background: #9aa0a8; }
+#發動 { flex: none; padding: 0 12px; font-weight: 700; border: 1px solid var(--亮); color: #ffd491; } #發動[aria-pressed=true] { background: var(--亮); color: #1a1409; }
 #桿 { position: fixed; left: max(18px, env(safe-area-inset-left)); bottom: 128px; width: 124px; height: 124px; border-radius: 50%; background: rgb(18 20 24 / .45); border: 2px solid rgb(255 255 255 / .45); touch-action: none; display: none; } #桿 i { position: absolute; inset: 34px; border-radius: 50%; background: rgb(255 255 255 / .85); }
-#走話 { position: fixed; top: 74px; left: 50%; translate: -50%; padding: 5px 14px; background: var(--底); border-radius: 12px; font-size: 14px; white-space: nowrap; }
+#走話 { position: fixed; top: 74px; left: 50%; translate: -50%; padding: 5px 14px; background: var(--底); border-radius: 12px; font-size: 14px; width: max-content; max-width: calc(100vw - 24px); text-align: center; }
 @media (pointer: coarse) { body[data-式=走動]:not(.讓) #桿 { display: block; } #走話 { display: none; } }
 small { display: block; text-align: center; font-size: 12px; color: #fff; padding-top: 5px; text-shadow: 0 0 3px #000, 0 1px 4px #000, 0 0 10px #000; }
 #格率 { position: fixed; top: 12px; left: 12px; background: #000c; padding: 2px 8px; font-size: 13px; }
@@ -64,5 +71,17 @@ small { display: block; text-align: center; font-size: 12px; color: #fff; paddin
 @media (max-height: 480px) { #台 { left: auto; right: 0; translate: 0; width: 330px; } #鈕 button { min-height: 44px; } #式 { left: 12px; translate: 0; } }
 @media (prefers-reduced-motion: reduce) { *, #影.淡 { transition: none !important; } }
 #盤 progress { width: 100%; height: 8px; accent-color: var(--亮); } #盤 p[role=status] { font-size: 15px; color: var(--字); }
-body[data-車=重機] .轎, body[data-車=轎車] .重 { display: none !important; }
-#主 .轎 { flex: 1; min-height: 44px; display: grid; align-items: center; font-size: 15px; } @media (max-width: 480px) { #鈕 button { font-size: 13px; } }
+body[data-車=重機] .轎, body[data-車=轎車] .重, body[data-車=轎車][data-看=整台] .拆, body[data-看=系統] #主 .轎 { display: none !important; }
+#主 .轎 { flex: 1; min-height: 44px; display: grid; align-items: center; font-size: 15px; } @media (max-width: 480px) { #看 span { max-width: 84px; } #鈕 :is(svg, i) { margin-inline: 10px; } #鈕 button { min-width: min-content; padding: 4px 1px; font-size: 12.5px; white-space: normal; line-height: 1.15; } }
+
+/* 沒買的功能：右上角一把小鎖，按了打開付款卡 */
+.鎖 { position: relative; } .鎖::after { content: ""; position: absolute; top: 3px; right: max(2px, calc(50% - 22px)); width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.500 6V4a2.500 2.500 0 0 1 5 0v2' fill='none' stroke='%23ffc46b' stroke-width='1.600'/%3E%3Crect x='2.500' y='6' width='9' height='6.500' rx='1.500' fill='%23ffc46b'/%3E%3C/svg%3E") no-repeat; }
+.買 { padding: 0 16px; background: var(--亮); color: #1a1409; font-weight: 700; } .買:hover { background: #ffd491; } #照話 .買 { display: block; margin: 6px auto; } .零件卡 .說鎖 { background: none; color: inherit; padding: 0; } .零件卡 .買 { width: 100%; margin-top: 12px; font-size: 16px; }
+#運列 .買.鎖 { background: none; color: var(--字); padding-right: 28px; border: 1px solid var(--線); font-weight: 400; } #運列 .鎖::after { top: 14px; right: 9px; }
+#付款窗 { margin: auto; width: min(600px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 0 8px 8px; overflow-y: auto; overscroll-behavior: contain; color: var(--字); background: #0b0c0e; border: 1px solid var(--線); border-radius: 20px; } #付款窗::backdrop { background: rgb(0 0 0 / .62); }
+#付款窗 > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 8px 4px 8px 12px; background: #0b0c0e; } #付款窗 > header p { flex: 1; font-weight: 700; color: var(--亮); } #付款窗 > header button { flex: none; font-size: 24px; line-height: 1; }
+@media (max-width: 480px) { #付款窗 table { font-size: 13px; } #付款窗 :is(th, td) { padding-inline: 2px; } }
+/* 開車庫：寬螢幕把面板移到右邊，按鈕和車留在左邊。寬度 384 和 展.js 的 庫寬 一起改 */
+@media (min-width: 960px) and (min-height: 481px) { .庫 :is(#台, #式) { left: calc(50% - 192px); } .庫 #盤 { position: absolute; right: calc(100px - 50vw); bottom: 12px; width: 360px; max-height: calc(100dvh - 24px); margin: 0; } .庫 #車庫 { max-height: calc(100dvh - 42px); } }
+/* 手機開著車庫：先收起拆開那一排，車和改裝選項才都放得下 */
+@media (max-width: 959px) and (min-height: 481px) { .庫 #主 { display: none; } .庫 #鈕 { border-top: 1px solid var(--線); border-radius: 18px; padding-top: 6px; } .庫 #車庫 { max-height: min(55dvh, 380px); } }

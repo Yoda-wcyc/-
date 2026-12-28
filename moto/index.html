@@ -1,49 +1,59 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <meta name="robots" content="noindex,nofollow">
-<title>重機拆解展示</title>
+<title>Motorcycle Teardown Viewer</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="展.css">
 <style>:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style></head>
-<body data-式="看車" data-車="重機">
-<h1 class="藏">重機拆解展示</h1>
-<canvas id="畫" tabindex="0" role="img" aria-label="可以轉動的重機立體模型，方向鍵也能轉"></canvas>
+<body data-式="看車" data-車="重機" data-看="整台">
+<h1 class="藏" data-語="標題">Motorcycle Teardown Viewer</h1>
+<canvas id="畫" tabindex="0" role="img" data-語屬="aria-label:模型說明" aria-label="Rotatable 3D motorcycle model. Arrow keys also rotate it."></canvas>
 <canvas id="影" aria-hidden="true"></canvas>
-<div id="載入"><picture><source media="(orientation: portrait)" srcset="車直.jpg"><img src="車.jpg" alt="重機停在展示間裡"></picture><div id="進度" role="progressbar" aria-label="載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p id="載話" role="status">載入中</p></div>
+<div id="載入"><picture><source media="(orientation: portrait)" srcset="車直.jpg"><img src="車.jpg" data-語屬="alt:封面說明" alt="Motorcycle parked in a showroom"></picture><div id="進度" role="progressbar" data-語屬="aria-label:載入進度" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p id="載話" role="status" data-語="載入中">Loading…</p></div>
 
-<div id="式" class="段" role="group" aria-label="模式" inert>
-  <button data-式="看車" aria-pressed="true">看車</button><button data-式="走動" aria-pressed="false">走動</button><button data-式="拍照" aria-pressed="false">拍照</button>
-</div>
+<div id="式" inert><div class="段" role="group" data-語屬="aria-label:模式" aria-label="Mode">
+  <button data-式="看車" aria-pressed="true" data-語="看車">View</button><button data-式="走動" aria-pressed="false" data-語="走動">Walk</button><button data-式="拍照" aria-pressed="false" data-語="拍照">Photo</button>
+</div></div>
 <div id="幕" aria-hidden="true"></div><div id="閃" aria-hidden="true"></div>
-<p id="走話">W A S D 走動‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，按住拖曳轉頭</p>
+<p id="走話" data-語="走動說明">W A S D to walk, drag to look around</p>
 <div id="桿" aria-hidden="true"><i></i></div>
 <output id="格率" hidden></output>
 
 <footer id="台" inert>
   <div id="盤" hidden></div>
-  <div id="移列" hidden><p id="移話" role="status"></p><label for="轉向">轉向</label><input id="轉向" type="range" min="-180" max="180" step="1" value="0"><button id="歸位">放回原位</button></div>
-  <p id="照話" role="status"></p>
-  <div id="拍列"><button class="移鈕" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>移車</button><button id="快門" aria-label="拍照"></button><button data-盤="鏡頭" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>調整</button></div>
-  <div id="主">
-    <button id="播" class="圓" aria-label="播放拆開動畫"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="放" d="M8 5v14l11-7z"/><path class="停" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-    <p class="轎">點車門或引擎蓋，可以單獨開關</p><label for="開" class="重">拆開</label><input id="開" class="重" type="range" min="0" max="100" step="0.5" value="0">
+  <div id="更多盤" role="group" data-語屬="aria-label:更多" aria-label="More" hidden>
+    <button id="出圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.500" cy="9" r="1.200"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg><span data-語="出圖">Poster &amp; video</span></button>
+    <button data-盤="換車" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span data-語="換車">Vehicle</span></button>
+    <button data-盤="天氣" aria-expanded="false" aria-controls="盤" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500-1A4.500 4.500 0 0 1 17 18z"/></svg><span data-語="天氣">Weather</span></button>
+    <button id="座墊" class="只看 重" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M5 15 17 6"/><circle cx="5" cy="16" r="1.500"/></svg><span>Open seat</span></button>
+    <label id="語列"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><select id="語" data-語屬="aria-label:語言" aria-label="Language"></select></label>
+    <p id="聲明" data-語="聲明">Independent product. Not made, authorized or endorsed by BMW. Model names are used only to identify the motorcycle.</p>
   </div>
-  <nav id="鈕" aria-label="外觀">
-    <button data-盤="顏色" aria-expanded="false" aria-controls="盤"><i id="現色"></i>顏色</button>
-    <button data-盤="場景" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11M8 20v-7h8v7"/></svg>場景</button>
-    <button data-盤="天氣" aria-expanded="false" aria-controls="盤" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500-1A4.500 4.500 0 0 1 17 18z"/></svg>天氣</button>
-    <button data-盤="換車" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>換車</button>
-    <button id="看" class="只看 重" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3V6h7v3h3l2 2v6h-3l-2 2H9l-2-2H5zM11 3v3M2 11v5"/></svg><span>看引擎</span></button>
-    <button class="移鈕 只走" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg>移車</button>
-    <button id="車門" class="只看 轎" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11l6-7h8v16zM5 11h14M14 14.500h2.500"/></svg><span>開門</span></button>
-    <button id="引蓋" class="只看 轎" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-4h18v4zM20 13 8 4M6 18v2M18 18v2"/></svg><span>引擎蓋</span></button>
-    <button id="座墊" class="只看 重" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M5 15 17 6"/><circle cx="5" cy="16" r="1.500"/></svg><span>掀座墊</span></button>
+  <div id="移列" hidden><p id="移話" role="status"></p><label for="轉向" data-語="轉向">Rotate</label><input id="轉向" type="range" min="-180" max="180" step="1" value="0"><button id="歸位" data-語="放回原位">Reset</button></div>
+  <div id="運列" class="只看" hidden><button id="補油" data-語="補油">Rev</button><div id="速度" role="group" data-語屬="aria-label:運轉速度" aria-label="Speed"></div><button id="外殼" aria-pressed="false" data-語="顯示外殼">Show covers</button><button id="靜音" aria-pressed="false" data-語="靜音" hidden>Mute</button>
+    <p id="行程"><span data-語="行程.進氣">Intake</span><span data-語="行程.壓縮">Compression</span><span data-語="行程.爆發">Power</span><span data-語="行程.排氣">Exhaust</span></p></div>
+  <p id="照話" role="status"></p>
+  <div id="拍列"><button class="移鈕" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg><span data-語="移車">Move</span></button><button id="快門" data-語屬="aria-label:拍照" aria-label="Photo"></button><button data-盤="鏡頭" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-語="調整">Adjust</span></button></div>
+  <div id="主">
+    <button id="播" class="圓" aria-label="Play disassembly animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="放" d="M8 5v14l11-7z"/><path class="停" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <p class="轎" data-語="點門說明">Tap a door or the hood to open it</p><label for="開" class="拆" data-語="拆開">Disassemble</label><input id="開" class="拆" type="range" min="0" max="100" step="0.5" value="0">
+    <button id="發動" class="重" aria-pressed="false" data-語="發動">Start engine</button>
+  </div>
+  <nav id="鈕" data-語屬="aria-label:外觀" aria-label="Appearance">
+    <button data-盤="顏色" aria-expanded="false" aria-controls="盤"><i id="現色"></i><span data-語="顏色">Color</span></button>
+    <button data-盤="場景" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11M8 20v-7h8v7"/></svg><span data-語="場景">Scene</span></button>
+    <button id="看" class="只看" data-盤="系統" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3V6h7v3h3l2 2v6h-3l-2 2H9l-2-2H5zM11 3v3M2 11v5"/></svg><span data-語="系統">Systems</span></button>
+    <button class="移鈕" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg><span data-語="移車">Move</span></button>
+    <button id="車門" class="只看 轎" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11l6-7h8v16zM5 11h14M14 14.500h2.500"/></svg><span data-語="開門">Open doors</span></button>
+    <button id="引蓋" class="只看 轎" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-4h18v4zM20 13 8 4M6 18v2M18 18v2"/></svg><span data-語="開引擎蓋">Open hood</span></button>
+    <button data-盤="車庫" class="只看 重" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.500"/><path d="M11.200 11.800 20 3M16 7l3 3M13.500 9.500l2 2"/></svg><span data-語="車庫">Garage</span></button>
+    <button data-盤="更多" aria-expanded="false" aria-controls="更多盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/></svg><span data-語="更多">More</span></button>
   </nav>
-  <small>© 尤達研究工作室（Yoda Research）版權所有</small>
+  <small data-語="版權">© Yoda Research. All rights reserved.</small>
 </footer>
-<script type="module" src="展.js"></script>
+<script type="module" src="語言.js"></script><script type="module" src="展.js"></script>
 </body>
 </html>

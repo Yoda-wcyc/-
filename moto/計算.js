@@ -45,25 +45,26 @@ function 曲(ts, ys) {
 }
 
 // 大部件細看（只有網頁用，不影響影片和正式算圖）
-export const 部件 = (D, 規, 名) => { const R = new RegExp(規.部件[名], 'u'); return D.件.flatMap((p, i) => R.test(`${p.組}/${p.名}`) ? [i] : []); };
+export const 部件 = (D, 名) => D.件.flatMap((p, i) => p.系 === 名 ? [i] : []);
 
-// 一個部件自己散開：跟 計算.py 的 散開() 同一套推開法，中心和距離改成照這個部件的大小。回傳每件的 {家, c1, c2, 飄, 先（0＝最外面，先動）}
-export function 細看(件) {
-  const n = 件.length, 三 = [0, 1, 2], 小 = 三.map(k => Math.min(...件.map(p => p.家[k] - p.尺[k] / 2))), 大 = 三.map(k => Math.max(...件.map(p => p.家[k] + p.尺[k] / 2))), 心 = 三.map(k => (小[k] + 大[k]) / 2);
-  const 倍 = Math.hypot(...三.map(k => 大[k] - 小[k])) / 2 / 11, 推 = 件.map(p => [26, 22, 19, 15, 10, 5][夾(Math.floor(p.層) - 1, 0, 5)] + p.層 % 1 * 34), 底 = Math.min(...推), 頂 = Math.max(...推, 底 + 1), 半 = 件.map(p => p.尺.map(v => v / 2 + .35 * 倍));
-  const P = 件.map((p, i) => 三.map(k => 心[k] + (p.家[k] - 心[k]) * 1.6 + p.向[k] * 倍 * (2 + 10 * (推[i] - 底) / (頂 - 底))));      // 最外面的推到兩倍半徑遠，再遠就看不出是同一組
-  let 疊 = 1;
-  for (let 次 = 0; 次 < 400 && 疊; 次++) {
-    疊 = 0; const F = P.map(() => [0, 0, 0]);
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-      const o = 三.map(k => 半[i][k] + 半[j][k] - Math.abs(P[i][k] - P[j][k])); if (Math.min(...o) <= 0) continue;
-      疊++; const k = o.indexOf(Math.min(...o)), f = Math.min(o[k], 1.2 * 倍) * .28 * (Math.sign(P[i][k] - P[j][k]) || -1); F[i][k] += f; F[j][k] -= f;
-    }
-    F.forEach((f, i) => 三.forEach(k => P[i][k] += f[k]));
+// 一個部件自己散開：先沿每件原本拆下來的方向推一點，再平排在「面」上（右、上＝從預設角度看過去的兩個方向，扁＝畫面空白處的寬高比），正面看每一件都不重疊，又不會飛太遠。
+// 件要有 {家（中心）, 橫, 直（在面上的半寬、半高）, 向, 層, 半}。回傳每件的 {家, c1, c2, 飄, 先（0＝最外面，先動）}
+export function 細看(件, { 右, 上, 深, 扁 }) {
+  const n = 件.length, 三 = [0, 1, 2], 點 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], 心 = 三.map(k => (Math.min(...件.map(p => p.家[k] - p.尺[k] / 2)) + Math.max(...件.map(p => p.家[k] + p.尺[k] / 2))) / 2);
+  const 度 = Math.sqrt(件.reduce((a, p) => a + p.橫 * p.直 * 4, 0)), 隙 = 度 * .03, 推 = 件.map(p => [26, 22, 19, 15, 10, 5][夾(Math.floor(p.層) - 1, 0, 5)] + p.層 % 1 * 34), 底 = Math.min(...推), 頂 = Math.max(...推, 底 + 1);
+  const Q = 件.map((p, i) => { const v = 三.map(k => (p.家[k] - 心[k]) * 1.2 + p.向[k] * 度 * (.1 + .35 * (推[i] - 底) / (頂 - 底))); return [點(v, 右), 點(v, 上), 點(v, 深) * .25]; });      // 前後壓扁一點，遠近差太多看起來又會疊在一起
+  // 擺進一個跟畫面差不多寬高比的框：由大到小，每件找離原本方向最近的空位；放不完就把框放大一點重來
+  const 序大 = 件.map((_, i) => i).sort((a, b) => 件[b].橫 * 件[b].直 - 件[a].橫 * 件[a].直), 想 = [0, 1].map(k => { const v = Q.map(q => q[k]), 小 = Math.min(...v), 大 = Math.max(...v, 小 + 1e-6), 名次 = v.map((_, i) => i).sort((a, b) => v[a] - v[b]); return v.map((x, i) => (x - 小) / (大 - 小) * .4 + 名次.indexOf(i) / Math.max(1, n - 1) * .6); });
+  for (let 面積 = 度 * 度 * 1.35, 成 = false; !成; 面積 *= 1.08) {
+    const 框 = [Math.max(Math.sqrt(面積 * 扁) / 2, ...件.map(p => p.橫)), Math.max(Math.sqrt(面積 / 扁) / 2, ...件.map(p => p.直))], 放 = []; 成 = 序大.every(i => {
+      const p = 件[i], 限 = [框[0] - p.橫, 框[1] - p.直], 要 = [0, 1].map(k => (想[k][i] * 2 - 1) * 限[k]), 格 = [0, 1].map(k => Math.max(1, Math.min(48, Math.ceil(限[k] * 2 / (度 * .025))))); let 佳 = 1e9, 位; for (let x = 0; x <= 格[0]; x++) for (let y = 0; y <= 格[1]; y++) {
+        const a = (x / 格[0] * 2 - 1) * 限[0], b = (y / 格[1] * 2 - 1) * 限[1], d = (a - 要[0]) ** 2 + (b - 要[1]) ** 2; if (d < 佳 && 放.every(([j, u, v]) => Math.abs(a - u) >= p.橫 + 件[j].橫 + 隙 || Math.abs(b - v) >= p.直 + 件[j].直 + 隙)) { 佳 = d; 位 = [a, b]; } }
+      if (位) 放.push([i, ...位]); return !!位; });
+    if (成) for (const [i, a, b] of 放) { Q[i][0] = a; Q[i][1] = b; }
   }
-  const 高 = Math.max(0, 1 - Math.min(...P.map((p, i) => p[2] - 半[i][2]))), 序 = 件.map(p => 層序(p.層)), 階 = [...new Set(序)].sort((a, b) => a - b);      // 高＝整組抬起來，散到最開也不會穿過地板
-  return { 疊, 件: 件.map((p, i) => {
-    const 家 = [p.家[0], p.家[1], p.家[2] + 高], 飄 = [P[i][0], P[i][1], P[i][2] + 高], c1 = 家.map((h, k) => h + p.向[k] * Math.min(6, 1.2 + p.半) * Math.min(1, 倍 * 2));
+  const P = Q.map(q => 三.map(k => 心[k] + 右[k] * q[0] + 上[k] * q[1] + 深[k] * q[2])), 高 = Math.max(0, .6 - Math.min(...P.map((p, i) => p[2] - 件[i].尺[2] / 2))), 序 = 件.map(p => 層序(p.層)), 階 = [...new Set(序)].sort((a, b) => a - b);      // 高＝整組往上抬，散到最開也不會穿過地板
+  return { 件: 件.map((p, i) => {
+    const 家 = [...p.家], 飄 = [P[i][0], P[i][1], P[i][2] + 高], c1 = 家.map((h, k) => { const v = h + p.向[k] * Math.min(3, .8 + p.半 * .5); return k < 2 ? v : Math.max(v, Math.min(h, p.尺[2] / 2 + .3)); });
     return { 家, 飄, c1, c2: 飄.map((v, k) => v + (c1[k] - v) * .25), 先: 階.indexOf(序[i]) / Math.max(1, 階.length - 1) };
   }) };
 }
