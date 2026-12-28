@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<meta name="robots" content="noindex,nofollow">
+<title>重機拆解展示</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="展.css">
+<style>:root{--ease-q:cubic-bezier(.38224,.00765,.17436,.57453)}</style></head>
+<body data-式="看車" data-車="重機">
+<h1 class="藏">重機拆解展示</h1>
+<canvas id="畫" tabindex="0" role="img" aria-label="可以轉動的重機立體模型，方向鍵也能轉"></canvas>
+<canvas id="影" aria-hidden="true"></canvas>
+<div id="載入"><picture><source media="(orientation: portrait)" srcset="車直.jpg"><img src="車.jpg" alt="重機停在展示間裡"></picture><div id="進度" role="progressbar" aria-label="載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p id="載話" role="status">載入中</p></div>
+
+<div id="式" class="段" role="group" aria-label="模式" inert>
+  <button data-式="看車" aria-pressed="true">看車</button><button data-式="走動" aria-pressed="false">走動</button><button data-式="拍照" aria-pressed="false">拍照</button>
+</div>
+<div id="幕" aria-hidden="true"></div><div id="閃" aria-hidden="true"></div>
+<p id="走話">W A S D 走動‍‍⁠‍⁠‍‍⁠‍‍‍⁠⁠‍‍⁠‍⁠‍‍⁠⁠⁠‍‍‍‍‍⁠‍⁠‍，按住拖曳轉頭</p>
+<div id="桿" aria-hidden="true"><i></i></div>
+<output id="格率" hidden></output>
+
+<footer id="台" inert>
+  <div id="盤" hidden></div>
+  <div id="移列" hidden><p id="移話" role="status"></p><label for="轉向">轉向</label><input id="轉向" type="range" min="-180" max="180" step="1" value="0"><button id="歸位">放回原位</button></div>
+  <p id="照話" role="status"></p>
+  <div id="拍列"><button class="移鈕" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/><defs><path d="M.27487 .19563L.32776 .40090"/></defs></svg>移車</button><button id="快門" aria-label="拍照"></button><button data-盤="鏡頭" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>調整</button></div>
+  <div id="主">
+    <button id="播" class="圓" aria-label="播放拆開動畫"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="放" d="M8 5v14l11-7z"/><path class="停" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <p class="轎">點車門或引擎蓋，可以單獨開關</p><label for="開" class="重">拆開</label><input id="開" class="重" type="range" min="0" max="100" step="0.5" value="0">
+  </div>
+  <nav id="鈕" aria-label="外觀">
+    <button data-盤="顏色" aria-expanded="false" aria-controls="盤"><i id="現色"></i>顏色</button>
+    <button data-盤="場景" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11M8 20v-7h8v7"/></svg>場景</button>
+    <button data-盤="天氣" aria-expanded="false" aria-controls="盤" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500-1A4.500 4.500 0 0 1 17 18z"/></svg>天氣</button>
+    <button data-盤="換車" aria-expanded="false" aria-controls="盤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>換車</button>
+    <button id="看" class="只看 重" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3V6h7v3h3l2 2v6h-3l-2 2H9l-2-2H5zM11 3v3M2 11v5"/></svg><span>看引擎</span></button>
+    <button class="移鈕 只走" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg>移車</button>
+    <button id="車門" class="只看 轎" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11l6-7h8v16zM5 11h14M14 14.500h2.500"/></svg><span>開門</span></button>
+    <button id="引蓋" class="只看 轎" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-4h18v4zM20 13 8 4M6 18v2M18 18v2"/></svg><span>引擎蓋</span></button>
+    <button id="座墊" class="只看 重" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M5 15 17 6"/><circle cx="5" cy="16" r="1.500"/></svg><span>掀座墊</span></button>
+  </nav>
+  <small>© 尤達研究工作室（Yoda Research）版權所有</small>
+</footer>
+<script type="module" src="展.js"></script>
+</body>
+</html>
