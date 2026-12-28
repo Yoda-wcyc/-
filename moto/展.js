@@ -9,7 +9,7 @@ import { 造運轉, 造變形, 變形件, 外殼, 引擎, 速度 } from './運�
 import { 引擎聲, 聲檔 } from './引擎聲.js';
 import { 語, 寫, 字典, 現在的語言 } from './語言.js';
 // 買了哪個方案：null＝免費、single＝單台車、keepsake＝紀念版。付費的檔由伺服器擋，這裡只管畫面。沒有收款後端（server.py）就全部打開
-const 我 = {}, 後端 = !我.全開, 方案 = 後端 ? 我.s1000r ?? null : 'keepsake';
+const 我 = { 全開: true }, 後端 = !我.全開, 方案 = 後端 ? 我.s1000r ?? null : 'keepsake';
 const { 場景表, 造場景 } = 方案 ? await import('./場景庫.js') : { 場景表: [] }, { 造車庫盤 } = 方案 ? await import('./車庫盤.js') : {};
 
 const $ = i => document.getElementById(i), 問 = new URLSearchParams(location.search), 靜 = matchMedia('(prefers-reduced-motion: reduce)');
@@ -804,7 +804,7 @@ async function 開付款(項, 案 = 'single') {
   } catch (e) { console.warn(e); 付 = null; const p = document.createElement('p'); p.setAttribute('role', 'status'); 寫(p, '付款打不開'); 說(''); $('盤').append(p); }
 }
 if (!方案) for (const q of ['[data-盤=場景]', '#看', '[data-盤=車庫]', '#出圖']) 鎖上(document.querySelector(q));
-document.querySelector('[data-盤=換車]').hidden = 後端;      // 轎車是另一台車，收款網站不送
+document.querySelector('[data-盤=換車]').hidden = true;      // 轎車是另一台車，收款網站不送
 let 載出圖 = null; $('出圖').onclick = async () => {
   if (!方案) return 開付款('出圖'); 盤開 = null; 畫鈕(); 收卡(); $('鈕').lastElementChild.focus();
   try { (await (載出圖 ??= import('./出圖盤.js').then(m => m.裝出圖盤(出接, { 可: 類 => 類 === '桌布' || 方案 === 'keepsake', 買: 類 => 開付款('出.' + 類, 'keepsake') })))).開(); } catch (e) { console.warn(e); 載出圖 = null; const p = document.createElement('p'); p.setAttribute('role', 'status'); 寫(p, '出圖打不開'); 說(''); $('盤').append(p); }
