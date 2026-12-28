@@ -181,7 +181,7 @@ export const 字典 = {
 const 欄 = Object.keys(語言);
 const 認 = 碼 => { const s = String(碼).toLowerCase(); return /^zh\b/.test(s) ? /hant|-(tw|hk|mo)\b/.test(s) && !/hans/.test(s) ? 'zh-Hant' : 'zh-Hans' : 欄.find(k => s === k || s.startsWith(k + '-')); };
 const 記得 = () => { try { return localStorage.getItem('語言'); } catch { return null; } };      // 無痕或封鎖儲存時會丟錯
-export let 現在的語言 = [new URLSearchParams(location.search).get('lang'), 記得(), ...navigator.languages ?? []].map(認).find(Boolean) ?? 'en';
+export let 現在的語言 = [new URLSearchParams(location.search).get('lang'), 記得(), 'zh-Hant'].map(認).find(Boolean) ?? 'en';
 
 export function 語(鍵, 參數 = {}) {
   const 字 = 字典[鍵]?.[欄.indexOf(現在的語言)]; if (!字) { console.warn('沒有翻譯：' + 鍵); return 鍵; }
