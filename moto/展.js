@@ -54,7 +54,7 @@ const 轎車質 = { AO: { 深: .86, 反: 1 }, 淡: [.3, .75], 斑密: .9, 粉密
 let 款 = 車表.重機, { 漆名, 色表 } = 款;
 // 主光＝[方向, 顏色, 強度]；影＝影子最暗剩多少；濕、燈（夜裡車燈照地）0～1
 const 景表 = {
-  展示間: { 主光: [[-6, -10, 40], [1, .96, .9], 1.5], 影: .5, 環: .8, 曝: 1, 濕: 0, 燈: 0 },
+  展示間: { 主光: [[-6, -10, 40], [1, .96, .9], 1.7], 影: .5, 環: .95, 曝: 1.06, 濕: 0, 燈: 0 },
   晴: { 主光: [[-13, -26, 14], [1, .80, .56], 4.2], 影: .34, 環: 1.15, 曝: 1.05, 濕: 0, 燈: 0 },
   陰: { 主光: [[-8, -10, 40], [.93, .97, 1], .7], 影: .62, 環: .95, 曝: 1, 濕: 0, 燈: 0 },
   雨: { 主光: [[-8, -10, 40], [.88, .95, 1], .4], 影: .7, 環: 1.25, 曝: 1, 濕: 1, 燈: .35 },
@@ -68,6 +68,16 @@ const 界表 = {
   騎樓: { 走: [-134, 98, -104, 130], 車: [-130, 94, -100, 34], 鏡: [-134, 98, -106, 121, 1.2, 60] },
 };
 for (const q of 場景表) 景表[q.鍵] = 界表[q.鍵] = q;      // 場景庫的欄位名稱一樣，直接拿來用
+// 實景：360 度照片。近的地面和遠景都是同一張，貼在地板和大圓球上；亮＝把環境光調到跟照片一樣亮，滑＝地板多會反光，半＝圓球多大
+const 實景表 = {
+  修車廠: { 主光: [[-5, -9, 40], [1, .98, .95], .8], 影: .62, 環: .72, 曝: 1, 濕: 0, 燈: 0, 滑: .5, 半: 125 },
+  地下停車場: { 主光: [[-4, -6, 40], [1, .97, .88], .9], 影: .52, 環: 3.1, 曝: 1, 濕: 0, 燈: 0, 滑: .4, 半: 125 },
+  頂樓暮光: { 主光: [[-14, -26, 22], [1, .86, .72], .8], 影: .55, 環: 1.25, 曝: 1, 濕: 0, 燈: .35, 滑: .35, 半: 600 },
+  山路護欄: { 主光: [[-30, 8, 26], [1, .92, .82], 1.1], 影: .55, 環: 1.25, 曝: 1, 濕: 0, 燈: 0, 滑: 0, 半: 600 },
+  荒野公路: { 主光: [[9, 2, 40], [1, .96, .9], 4.6], 影: .3, 環: 1.75, 曝: 1, 濕: 0, 燈: 0, 滑: 0, 半: 600 },
+  河岸夜景: { 主光: [[14, -24, 26], [1, .9, .8], .6], 影: .5, 環: 1.15, 曝: 1, 濕: 0, 燈: .5, 滑: .55, 半: 130 },
+};
+for (const [k, q] of Object.entries(實景表)) { 景表[k] = q; 界表[k] = { 走: [7.2 - 62, 7.2 + 62, -58, 58], 車: [7.2 - 42, 7.2 + 42, -34, 34], 鏡: [7.2 - 80, 7.2 + 80, -80, 80, 1.2, 60] }; }
 const 系名 = ['引擎', '進氣供油', '馬達', '電池', '變速箱', '傳動', '懸吊', '煞車', '輪胎輪圈', '轉向', '底盤', '排氣', '冷卻', '電系燈具', '車身', '內裝'];      // 選單的順序；車.json 每件的「系」
 const 天氣名 = { 晴: '晴天', 陰: '陰天', 雨: '下雨', 夜: '晚上' }, 心 = new THREE.Vector3(7.2, 0, 17);      // 心＝照片的拍攝點，離地 1.7 公尺
 
@@ -77,7 +87,7 @@ try { 圖 = new THREE.WebGLRenderer({ canvas: $('畫'), antialias: true, powerPr
 圖.toneMapping = THREE.NeutralToneMapping; 圖.shadowMap.enabled = true; 圖.shadowMap.type = THREE.PCFShadowMap; 圖.shadowMap.autoUpdate = false; 圖.setClearColor(0, 0);
 const 景 = new THREE.Scene(), 眼 = new THREE.PerspectiveCamera(30, 1, 1, 1600); 眼.up.set(0, 0, 1);
 const 控 = new OrbitControls(眼, $('畫')); 控.enablePan = false; 控.enableDamping = !靜.matches; 控.dampingFactor = .08; 控.rotateSpeed = .7;
-const 主燈 = new THREE.DirectionalLight(); 主燈.castShadow = true; 主燈.shadow.mapSize.setScalar(1536); 主燈.shadow.radius = 5; 主燈.shadow.bias = -.0008; 主燈.shadow.normalBias = .05; 景.add(主燈, 主燈.target);
+const 主燈 = new THREE.DirectionalLight(); 主燈.castShadow = true; 主燈.shadow.mapSize.setScalar(2048); 主燈.shadow.radius = 5; 主燈.shadow.bias = -.0008; 主燈.shadow.normalBias = .05; 景.add(主燈, 主燈.target);
 const 房 = new THREE.Group(), 野 = new THREE.Group(), 店 = new THREE.Group(), 車組 = new THREE.Group(); 店.visible = false; 景.add(房, 野, 店, 車組); 車組.matrixAutoUpdate = false;      // 車組＝整台車（連散開的零件、座墊、車燈）的父層，移車只改它的矩陣
 const 讀圖 = new THREE.TextureLoader(), 貼 = async (u, 色 = true) => { const x = await 讀圖.loadAsync(u); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; if (色) x.colorSpace = THREE.SRGBColorSpace; return x; };
 
@@ -127,7 +137,7 @@ async function 蓋房(n) {
   加(照(mergeGeometries(條)), { map: 木, color: new THREE.Color(.80, .84, .88) });
   加(照(板(146, 40, [cx - 8, 半y - .3, 底 + 20.6], [0, -1, 0], 8)), { color: new THREE.Color(.03, .028, .026) });
   const 亮 = (g, c) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(...c) })); 房.add(m); return m; };
-  亮(mergeGeometries(燈條.map(([x, y, z, 長, 寬]) => 板(長, 寬, [x, y, z], [0, 0, -1], 1, [0, 1, 0]))), [15, 14.6, 13.8]);
+  亮(mergeGeometries(燈條.map(([x, y, z, 長, 寬]) => 板(長, 寬, [x, y, z], [0, 0, -1], 1, [0, 1, 0]))), [15, 14.6, 13.8]).userData.細條 = true;
   加(照(mergeGeometries(燈條.map(([x, y, z, 長, 寬]) => 板(長 + 1.4, 寬 + 1.4, [x, y, z + .3], [0, 0, -1], 1, [0, 1, 0])))), { color: new THREE.Color(.02, .02, .02) });
   亮(板(144, .5, [cx - 8, 半y - 2.6, 底 + 41.4], [0, -1, 0], 1), [7, 5.6, 3.9]);
   // 對面的大燈牆，分成六格；車身側面的長反光就是它
@@ -157,6 +167,21 @@ async function 蓋房(n) {
 // ── 戶外：照片當天空和遠景，近的地面換成柏油材質，兩張用同一個投影所以接得起來 ──
 const 天料 = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { tP: { value: null } }, vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `${`varying vec3 vD; uniform sampler2D tP; `}${天函} void main() { gl_FragColor = vec4(textureLod(tP, skyUv(normalize(vD)), 0.).rgb, 1.); \n#include <colorspace_fragment>\n }` });
 let 野地, 雨絲, 車燈;
+// 實景的圓球和地板
+const 實 = new THREE.Group(), 實天 = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { tP: { value: null } }, vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 vD; uniform sampler2D tP; ${天函} void main() { gl_FragColor = vec4(textureLod(tP, skyUv(normalize(vD)), 0.).rgb, 1.); \n#include <colorspace_fragment>\n }` }); let 實地, 實球, 實板; 實.visible = false; 景.add(實);
+function 備實景(n) {
+  實球 = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), 實天); 實球.position.copy(心); 實球.renderOrder = -1; 實球.userData.地 = true;
+  實地 = 地料(n, `${影頭} void main() {\n${影身} }`, `${地頭(n)}
+    uniform sampler2D tP; uniform float uGl; ${天函}
+    void main() {
+      vec3 d = normalize(vW - vec3(${心.x}, 0., ${心.z.toFixed(1)})); vec2 u = skyUv(d), a = dFdx(u), b = dFdy(u); a.x -= floor(a.x + .5); b.x -= floor(b.x + .5);      // 照片左右接縫的地方不能取到最糊那層
+      vec3 c = textureGrad(tP, u, a, b).rgb; vec2 cl = carXY(), q = vec2(cl.x - uCx.y - 36., cl.y) / vec2(17., 7.5); c *= contact() * mix(uShade, 1., getShadowMask()); c += c * uLamp * vec3(1., .96, .88) * 3. * exp(-dot(q, q)) * smoothstep(14., 24., cl.x - uCx.y);
+      if (uGl > 0. && uRef > 0.) { vec3 v = normalize(cameraPosition - vW); float f = .04 + .96 * pow(1. - max(v.z, 0.), 5.), g = dot(c, vec3(.333)); vec4 m = mirror(vec2(0.), 2.8 - g); c = mix(c, min(m.rgb / max(m.a, .001), vec3(1.2)), clamp(m.a * uGl * (f * 2.2 + .06), 0., .8)); }      // 亮光地板映出車子
+      gl_FragColor = vec4(min(c, 1.), 1.);
+      #include <colorspace_fragment>
+    }`, { tP: { value: null }, uGl: { value: 0 } });
+  實板 = new THREE.Mesh(new THREE.CircleGeometry(1, 128), 實地); 實板.position.set(心.x, 0, 0); 實板.receiveShadow = true; 實板.userData.地 = true; 實.add(實球, 實板);
+}
 function 裝車燈() {
   const 布 = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), x = 布.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.18, 'rgba(255,248,232,.55)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
   const 料 = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(布), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }); 車燈 = [0, 1].map(() => new THREE.Sprite(料)); 車組.add(...車燈);
@@ -287,6 +312,8 @@ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal
 
 // 車：同材質的零件合成一個 BatchedMesh，幾百件只要四十幾次繪製
 let 規, D, 陣, 批, 漆料, 全列, 合, 漆;      // 現在這台車的，由 用車() 換
+// 橡膠、塑膠、皮：真的東西比較黑、比較不反光，亮面和霧面要分得開。[顏色倍數, 粗糙, 反光]
+const 真材 = { 橡膠: [1, .84, .5], 胎側: [.95, .7, .6], 黑塑膠: [.95, .52, .55], 座墊皮: [.95, .56, .6], 車架漆: [1, .38, 1], 輪框漆: [1, .34, 1], 水管膠: [.7, .5, .8] };
 async function 載車(檔, 款, 起 = 0) {
   const { D, 質, 漆名 } = 款, 批 = 起 ? 款.批 : (款.批 = []), 漆料 = 起 ? 款.漆料 : (款.漆料 = {}), 轎 = 款 === 車表.轎車; if (!起) { 款.陣 = D.件.map(() => new THREE.Matrix4()); 款.全列 = D.件.map((_, i) => i); 款.組 = new THREE.Group(); 款.組.visible = false; 車組.add(款.組); }
   const dr = new DRACOLoader().setDecoderPath('lib/'), g = await new GLTFLoader().setDRACOLoader(dr).parseAsync(檔, ''); dr.dispose();
@@ -302,6 +329,7 @@ async function 載車(檔, 款, 起 = 0) {
     b.name = k; b.sortObjects = m.transparent; b.castShadow = !m.transparent; b.receiveShadow = !m.transparent; b.frustumCulled = false;
     b.userData.件 = 件.map(([i, g]) => { for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal' && n !== '_ao' && !(n === 'uv' && (m.map || m.normalMap))) g.deleteAttribute(n); const 例 = b.addInstance(b.addGeometry(g)); g.dispose(); return [例, i]; });
     if (質.內?.includes(m.name)) m.color.multiplyScalar(.55);      // 車裡面沒有天光直接照，壓暗一點
+    const 改 = !轎 && 真材[m.name]; if (改) { m.color.multiplyScalar(改[0]); m.roughness = 改[1]; if ('specularIntensity' in m) m.specularIntensity = 改[2]; }
     if (!質.不上.includes(m.name)) { 上質(m, 質); b.setColorAt(0, _c); }
     批.push(b); 款.組.add(b);
   }
@@ -440,11 +468,14 @@ const 站 = (方位, 仰) => { const a = 方位 * Math.PI / 180, e = 仰 * Math.
 // 只放進環境光、畫面上看不到的長條燈：漆面上那幾道清楚的亮線靠它。[位置, 朝哪, 長, 寬, 亮度]，位置照 Blender 那版量出來的
 const 長條 = [[[7, -8, 24], [7, -2, 6], 34, 1.6, 34], [[7, 7, 24], [7, 2, 6], 34, 1.6, 30], [[6, -30, 15], [7, 0, 6], 40, 1.4, 34], [[34, -9, 9], [14, 0, 6], 18, 4, 9], [[-16, 14, 17], [4, 0, 7], 20, 3, 20], [[16, 26, 14], [8, 0, 7], 30, 2.4, 20], [[-14, -21, 12], [8, -1.5, 8.6], 4.5, 20, 15], [[30, -22, 5], [13, 0, 4], 16, 7, 2.6]];
 const 補光 = (s, 倍) => { const 組 = 長條.map(([位, 朝, 長, 寬, 亮]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(長, 寬), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, color: new THREE.Color(1, .98, .95).multiplyScalar(亮 * 倍) })); m.up.set(0, 0, 1); m.position.set(...位); m.lookAt(...朝); s.add(m); return m; }); return () => 組.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); };
+// 展示間專用：攝影棚的大柔光箱，中間亮、邊緣慢慢暗下去，漆面上是一大片柔和的漸層。[位置, 朝哪, 長, 寬, 亮度]
+const 柔箱 = [[[7, -1.5, 27], [7, 0, 6], 46, 9, 12], [[7, -30, 17], [7, 0, 6], 52, 8, 11], [[7, 30, 18], [7, 0, 6], 46, 8, 9], [[38, -13, 11], [14, 0, 6], 20, 9, 9], [[-22, 13, 16], [2, 0, 7], 20, 7, 11], [[-20, -20, 11], [6, -1, 7], 6, 20, 9], [[30, -22, 4], [13, 0, 4], 24, 7, 3.2]];
+const 補柔 = s => { const 組 = 柔箱.map(([位, 朝, 長, 寬, 亮]) => { const g = new THREE.PlaneGeometry(長, 寬, 24, 12), u = g.attributes.uv, c = new Float32Array(u.count * 3), 邊 = v => { const t = Math.min(1, Math.min(v, 1 - v) / .3); return t * t * (3 - 2 * t); }; for (let i = 0; i < u.count; i++) { const e = 亮 * 邊(u.getX(i)) * 邊(u.getY(i)); c.set([e, e * .985, e * .96], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); m.up.set(0, 0, 1); m.position.set(...位); m.lookAt(...朝); s.add(m); return m; }); return () => 組.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); };
 const 主向 = new THREE.Vector3(), 對燈 = () => { 主燈.position.copy(主向).add(主燈.target.position.set(款.心x, 0, 6).applyMatrix4(車組.matrix)); 圖.shadowMap.needsUpdate = true; };      // 影子只照車子附近，所以燈要跟著車
 const 載條 = 名 => { const 話 = document.createElement('p'), 條 = Object.assign(document.createElement('progress'), { max: 1, value: 0 }); 條.dataset.語屬 = `aria-label:${名}載入進度`; 條.setAttribute('aria-label', 語(名 + '載入進度')); 話.setAttribute('role', 'status'); 寫(話, 名 + '載入中'); 說(''); 上盤 = ''; $('盤').append(話, 條); return p => 條.setAttribute('value', p * .9); };
 const PM = new THREE.PMREMGenerator(圖), 光存 = {}, 背存 = {}; let 現景 = '展示間', 天氣 = '晴', 換號 = 0;
 const 備 = {
-  async 展示間() { 光存.展示間 ??= (() => { const s = new THREE.Scene(); s.add(房); 房.visible = true; const r = 共.uRef.value; 共.uRef.value = 0; const 收 = 補光(s, 1), e = PM.fromScene(s, 0, 1, 900, { size: 512, position: new THREE.Vector3(7.2, 0, 7) }).texture; 收(); 共.uRef.value = r; 景.add(房); 房.visible = 現景 === '展示間'; return e; })(); },
+  async 展示間() { 光存.展示間 ??= (() => { const s = new THREE.Scene(); s.add(房); 房.visible = true; const r = 共.uRef.value; 共.uRef.value = 0; const 細條 = 房.children.filter(o => o.userData.細條); 細條.forEach(o => { o.visible = false; }); const 收 = 補柔(s), e = PM.fromScene(s, 0, 1, 900, { size: 512, position: new THREE.Vector3(7.2, 0, 7) }).texture; 收(); 細條.forEach(o => { o.visible = true; }); 共.uRef.value = r; 景.add(房); 房.visible = 現景 === '展示間'; return e; })(); },
   騎樓() {      // 第一次選才下載；下載中再按不會重來，失敗了下次再試
     if (光存.騎樓) return; const 報 = 載條('騎樓');
     return 備.店 ??= 蓋店(報).catch(e => { 備.店 = null; 店.clear(); throw e; });
@@ -458,6 +489,15 @@ const 備 = {
     const s = new THREE.Scene(), m = 天料.clone(); m.uniforms.tP.value = h; const 球 = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 32), m); s.add(球); const 收 = 補光(s, { 晴: 0, 陰: .3, 雨: .3, 夜: .3 }[w]); 光存[w] = PM.fromScene(s, 0, 1, 200, { size: 512, position: new THREE.Vector3(7.2, 0, 7) }).texture; 收(); h.dispose(); m.dispose(); 球.geometry.dispose();
   },
 };
+// 實景照片很大，選到才下載，換走就丟；光留著。手機和舊顯示卡用小一半的那張
+let 實圖 = null; const 載實景 = async k => {
+  if (實圖?.鍵 === k) return; 待 = true; const p = document.createElement('p'); p.setAttribute('role', 'status'); 寫(p, '場景載入中'); 說(''); 上盤 = ''; $('盤').append(p);
+  const 小 = matchMedia('(pointer: coarse)').matches || 圖.capabilities.maxTextureSize < 8192, [x, h] = await Promise.all([讀圖.loadAsync(`實/${k}_${小 ? 4 : 8}k.jpg`), 光存[k] ? null : new HDRLoader().loadAsync(`實/${k}.hdr`)]);
+  x.colorSpace = THREE.SRGBColorSpace; x.wrapS = THREE.RepeatWrapping; x.anisotropy = 圖.capabilities.getMaxAnisotropy();
+  if (h) { h.wrapS = THREE.RepeatWrapping; const s = new THREE.Scene(), m = 實天.clone(); m.uniforms.tP.value = h; const 球 = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 32), m); s.add(球); const 收 = 補光(s, .22 / 實景表[k].環); 光存[k] = PM.fromScene(s, 0, 1, 200, { size: 512, position: new THREE.Vector3(7.2, 0, 7) }).texture; 收(); h.dispose(); m.dispose(); 球.geometry.dispose(); }
+  圖.initTexture(x); return { 鍵: k, 圖: x };
+};
+for (const k of Object.keys(實景表)) 備[k] = () => 載實景(k);
 // 場景庫的場景：選到才造，離開就丟，所以最多留一個
 let 庫 = null, 待 = false; const 空資 = { 撞: [], 擋: [], 煙: [] }, 障 = () => 現景 === '騎樓' ? 店資 : 庫?.資 ?? 空資;
 const 庫影 = () => { if (!庫) return; const g = 質.地影, x = g.map(q => q.心[0]), [長, 寬] = 款.影半 ?? [(Math.max(...x) - Math.min(...x)) / 2 + 2.1, Math.max(...g.map(q => Math.abs(q.心[1]) + q.半[1])) * .57]; 庫.設車(位.x, 位.y, 位.角, 長, 寬, 看 === '整台' ? 1 - ss(開 * 3) : 0); };      // 車底的暗影
@@ -480,14 +520,15 @@ function 量地(組, 界) {
 const 地高 = (x, y) => { const g = 庫?.地; if (!g) return 0; const i = Math.floor((x - g.x0) / 格), j = Math.floor((y - g.y0) / 格); return i < 0 || j < 0 || i >= g.W || j >= g.H ? 0 : g.高[j * g.W + i]; };
 const 停位 = () => 款.停[現景] ?? [7.2, 0, 0];
 async function 換景(哪, w = 天氣) {
-  const 號 = ++換號, 鍵 = 哪 === '戶外' ? w : 哪; let 新庫 = null; try { if (備[哪]) await 備[哪](w); else 新庫 = await 造庫(哪); } catch (e) { if (號 !== 換號) return; 待 = false; console.warn(e.message); const p = document.createElement('p'); p.setAttribute('role', 'status'); 寫(p, '場景載入失敗'); 說(''); $('盤').append(p); return; }
-  if (號 !== 換號) { if (新庫 !== 庫) 新庫?.丟(); return; } 待 = false; 拍影(); const 新來 = 現景 !== 哪, 舊庫 = 庫;
+  const 號 = ++換號, 鍵 = 哪 === '戶外' ? w : 哪; let 新庫 = null, 新圖 = null; try { if (備[哪]) 新圖 = await 備[哪](w); else 新庫 = await 造庫(哪); } catch (e) { if (號 !== 換號) return; 待 = false; console.warn(e.message); const p = document.createElement('p'); p.setAttribute('role', 'status'); 寫(p, '場景載入失敗'); 說(''); $('盤').append(p); return; }
+  if (號 !== 換號) { if (新庫 !== 庫) 新庫?.丟(); if (實景表[哪]) 新圖?.圖.dispose(); return; } 待 = false; 拍影(); const 新來 = 現景 !== 哪, 舊庫 = 庫;
   庫 = 新庫; if (庫) 景.add(庫.組);
   現景 = 哪; 天氣 = w; const B = 景表[鍵], 外 = 哪 === '戶外'; 房.visible = 哪 === '展示間'; 野.visible = 外; 店.visible = 哪 === '騎樓';
   景.environment = 庫?.光 ?? 光存[鍵]; if (舊庫 !== 庫) 舊庫?.丟(); 景.environmentIntensity = B.環; 圖.toneMappingExposure = B.曝; 共.uShade.value = B.影; 共.uW.value = B.濕; 共.uLamp.value = B.燈; 共.uRef.value = 哪 === '展示間' || B.濕 ? 1 : 0;
   const [向, 色, 強] = B.主光; 主向.set(...向).normalize().multiplyScalar(70); 對燈(); 主燈.color.setRGB(...色); 主燈.intensity = 強;
   if (外) { 天料.uniforms.tP.value = 背存[w].p; 野地.uniforms.tB.value = 背存[w].糊; 野地.uniforms.uSun.value.set(向[0], 向[1], 0).normalize().setZ(w === '晴' ? 1.1 : .25); 雨絲.visible = !!B.濕; }
   if ((庫 || 哪 === '騎樓') && 新來 || !放得下()) 放車(...停位()); 守人();      // 場景大小不同，換過去放不下就回原位；騎樓和場景庫的場景一律先停在原位
+  實.visible = !!實景表[哪]; if (實.visible) { if (新圖) { 實圖?.圖.dispose(); 實圖 = 新圖; } 實天.uniforms.tP.value = 實地.uniforms.tP.value = 實圖.圖; 實地.uniforms.uGl.value = B.滑; 共.uRef.value = B.滑 ? 1 : 0; 實球.scale.setScalar(B.半); 實板.scale.setScalar(Math.sqrt(B.半 ** 2 - 心.z ** 2)); if (新來 && 式 === '看車' && 看 === '整台' && !移) { 停自動(); 站(36, 5); } } else if (實圖) { 實圖.圖.dispose(); 實圖 = null; 實天.uniforms.tP.value = 實地.uniforms.tP.value = null; }
   圖.shadowMap.needsUpdate = 倒髒 = 髒 = true; 畫鈕();
 }
 function 拍影() {
@@ -578,19 +619,19 @@ function 跑(現) {
     髒 = false; 靜止 = 0; 畫一張(); 幀.push(真差); if (幀.length > 40) 幀.shift();
     if (幀.length === 40 && 現 - 量 > 1200) {      // 太慢就把畫面畫粗一點，夠快再慢慢加回來
       const f = 1000 / (幀.slice().sort((a, b) => a - b)[20]); 展.格率 = f; 量 = 現; if (問.has('fps')) { $('格率').hidden = false; $('格率').textContent = `${f.toFixed(0)} fps × ${比例.toFixed(2)}`; }
-      if (f < 27 && 比例 > .55 && !問.has('fix')) { 比例 = Math.max(.55, 比例 * .84); 幀 = []; 量大小(); } else if (f > 55 && 比例 < 頂比 && !問.has('fix')) { 比例 = Math.min(頂比, 比例 * 1.08); 幀 = []; 量大小(); }
+      if (f < 27 && 特 && 比例 <= .8 && !問.has('fix')) { 特 = false; 幀 = []; } else if (f < 27 && 比例 > .55 && !問.has('fix')) { 比例 = Math.max(.55, 比例 * .84); 幀 = []; 量大小(); } else if (f > 55 && 比例 < 頂比 && !問.has('fix')) { 比例 = Math.min(頂比, 比例 * 1.08); 幀 = []; 量大小(); }
     }
   } else if (!清 && ++靜止 > 12 && (比例 < 頂比 || 式 === '拍照')) { 清 = true; if (比例 < 頂比) 量大小(頂比); 倒髒 = true; 畫一張(true); 髒 = false; 幀 = []; }      // 停下來就補一張清楚的
 }
 function 畫一張(細 = false) {
-  if (式 !== '拍照') return 畫到(眼, null);
-  圖.getDrawingBufferSize(_wh); 後製(眼, _wh.x, _wh.y, 細 ? 相.糊 : 0, null);      // 轉動時先不算模糊，停下來才算
+  if (式 !== '拍照' && !特) return 畫到(眼, null);
+  圖.getDrawingBufferSize(_wh); 後製(眼, _wh.x, _wh.y, 細 && 式 === '拍照' ? 相.糊 : 0, null);      // 轉動時先不算模糊，停下來才算
 }
 function 畫到(鏡, 目標) {
   鏡.updateMatrixWorld(); const f = 車組.worldToLocal(_v.copy(鏡.position)).sub(_p.copy(車燈[0].position).setY(0)).normalize().x, 亮 = 共.uLamp.value * (看 === '整台' ? 1 - ss(開 * 6) : 0); for (const l of 車燈) { l.visible = l.userData.有 && 亮 > 0 && f > 0; l.scale.setScalar(1.2 + 2.2 * f); } 亮組.visible = 式 !== '拍照'; 車燈[0].material.opacity = Math.min(1, 亮 * f * .8);
   if (共.uRef.value && 倒髒) {
     倒髒 = false; 倒眼.copy(鏡, false); const d = 鏡.getWorldDirection(_p); 倒眼.position.z *= -1; 倒眼.lookAt(倒眼.position.x + d.x, 倒眼.position.y + d.y, 倒眼.position.z - d.z); 倒眼.projectionMatrix.elements[9] *= -1; 倒眼.projectionMatrixInverse.copy(倒眼.projectionMatrix).invert(); 倒眼.updateMatrixWorld();
-    const 藏 = []; for (const G of [房, 野, 景]) if (G.visible) for (const o of G.children) if (o.userData.地 && o.visible) { o.visible = false; 藏.push(o); }
+    const 藏 = []; for (const G of [房, 野, 實, 景]) if (G.visible) for (const o of G.children) if (o.userData.地 && o.visible) { o.visible = false; 藏.push(o); }
     圖.setRenderTarget(倒圖); 圖.clear(); 圖.render(景, 倒眼); for (const o of 藏) o.visible = true;
   }
   圖.setRenderTarget(目標); 圖.render(景, 鏡); 圖.setRenderTarget(null);
@@ -611,8 +652,8 @@ function 幕框() {      // 照片在螢幕上的範圍；看車時就是按鈕�
   const W = innerWidth, H = innerHeight; if (式 !== '拍照') return { x: 0, y: 0, w: W - 庫寬(), h: H - 蓋 };
   const 上 = 64, 下 = $('台').offsetHeight + 8, 側 = 12, [a, b] = 比表[相.比], s = Math.min((W - 側 * 2) / a, Math.max(80, H - 上 - 下) / b), w = a * s, h = b * s; return { x: (W - w) / 2, y: 上 + (H - 上 - 下 - h) / 2, w, h };
 }
-const 後料 = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { tC: { value: null }, tD: { value: null }, uP: { value: new THREE.Vector4() }, uE: { value: new THREE.Vector4() } }, vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `
-  varying vec2 vU; uniform sampler2D tC, tD; uniform vec4 uP, uE;      // uP＝車子最近、最遠、模糊半徑（畫素）、亮度倍數；uE＝鏡頭近、遠、畫素大小
+const 後料 = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { tC: { value: null }, tD: { value: null }, tO: { value: null }, tG: { value: null }, uX: { value: 0 }, uP: { value: new THREE.Vector4() }, uE: { value: new THREE.Vector4() } }, vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `
+  varying vec2 vU; uniform sampler2D tC, tD, tO, tG; uniform float uX; uniform vec4 uP, uE;      // uP＝車子最近、最遠、模糊半徑（畫素）、亮度倍數；uE＝鏡頭近、遠、畫素大小
   float dep(vec2 u) { float z = textureLod(tD, u, 0.).r * 2. - 1.; return 2. * uE.x * uE.y / (uE.y + uE.x - z * (uE.y - uE.x)); }
   float coc(float d) { return clamp(d > uP.y ? (d - uP.y) / d * 1.15 : d < uP.x ? (uP.x - d) / d * .9 : 0., 0., 1.) * uP.z; }      // 整台車都在清楚的範圍裡，車後車前才糊
   vec3 lin(vec3 c) { c = clamp(c, 0., 1.); c = pow(c, vec3(2.2)); return c / (1.06 - .92 * max(c.r, max(c.g, c.b))); }      // 亮點還原得比白還亮，糊開才像鏡頭的光斑
@@ -622,16 +663,44 @@ const 後料 = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, t
       float d0 = dep(vU), r0 = coc(d0), w = 1.; vec3 s = lin(c); float turn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2832;
       for (int i = 1; i < 72; i++) { float R = sqrt(float(i) / 72.) * uP.z, a = float(i) * 2.39996 + turn * .18; vec2 u = vU + vec2(cos(a), sin(a)) * R * uE.zw; float d = dep(u), r = coc(d); if (d > d0) r = min(r, r0 * 1.2); float m = smoothstep(R - 1.5, R + 1.5, r); s += lin(textureLod(tC, u, 0.).rgb) * m; w += m; }
       s /= w; float M = max(s.r, max(s.g, s.b)); s *= 1.06 / (1. + .92 * M); c = pow(max(s, 0.), vec3(1. / 2.2)); }
+    if (uX > 0.) {
+      vec2 e = uE.zw * 2.; float d0 = dep(vU), a = 0., w = 0.;      // 暗影是半張大的，照深度挑同一塊面的來平均，邊緣才不會暈開
+      for (int i = -1; i <= 2; i++) for (int j = -1; j <= 2; j++) { vec2 u = vU + (vec2(i, j) - .5) * e; float k = exp(-abs(dep(u) - d0) * 1.6) + 1e-4; a += textureLod(tO, u, 0.).r * k; w += k; }
+      float o = mix(1., a / w, uX * (1. - smoothstep(110., 260., d0))); c = pow(pow(max(c, 0.), vec3(2.2)) * mix(vec3(o), pow(vec3(o), vec3(.9, .97, 1.04)), .5), vec3(1. / 2.2));
+      vec3 g = textureLod(tG, vU, 0.).rgb; c = 1. - (1. - clamp(c, 0., 1.)) * (1. - clamp(g * .5, 0., 1.));      // 亮處的光暈
+      c = mix(c, c * c * (3. - 2. * c), .06); vec2 v = vU - .5; c *= 1. - .34 * dot(v, v);      // 對比多一點、四角暗一點
+      c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) * .012; }      // 一點點顆粒，漸層才不會一條一條
     vec3 q = pow(max(c, 0.), vec3(2.2)) * uP.w; float M = max(q.r, max(q.g, q.b)); if (M > .8) q *= (1. - .04 / (M - .8 + .2)) / M; c = pow(q, vec3(1. / 2.2));
     gl_FragColor = vec4(c, 1.); }` }), 後景 = new THREE.Scene(), 後眼 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), 後料); m.frustumCulled = false; 後景.add(m); }
+// 縫隙和貼地的暗影（從深度算）、亮處的光暈：都先畫在小張的圖上，最後在 後料 裡疊回去。太慢的機器自己關掉
+const 平頂 = 後料.vertexShader, 小料 = (片, 屬) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: 屬, vertexShader: 平頂, fragmentShader: `varying vec2 vU; ${片}` });
+const 暗料 = 小料(`uniform sampler2D tD; uniform mat4 uI, uJ; uniform vec2 uS;
+  vec3 pos(vec2 u) { vec4 p = uI * vec4(vec3(u, textureLod(tD, u, 0.).r) * 2. - 1., 1.); return p.xyz / p.w; }
+  void main() {
+    if (textureLod(tD, vU, 0.).r > .9999) { gl_FragColor = vec4(1.); return; } vec3 p = pos(vU), l = pos(vU - vec2(uS.x, 0.)), r = pos(vU + vec2(uS.x, 0.)), b = pos(vU - vec2(0., uS.y)), t = pos(vU + vec2(0., uS.y));
+    vec3 dx = abs(l.z - p.z) < abs(r.z - p.z) ? p - l : r - p, dy = abs(b.z - p.z) < abs(t.z - p.z) ? p - b : t - p, n = normalize(cross(dx, dy));
+    float a = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))) * 6.2832, o = 0.;
+    for (int k = 0; k < 2; k++) { float R = k == 0 ? .55 : 2.4;      // 小的顧零件縫，大的顧車底和輪拱
+      vec2 e = vec2(uJ[0][0], uJ[1][1]) * .5 * R / -p.z; e = min(e, vec2(.12)); float s = 0.;
+      for (int i = 0; i < 9; i++) { float f = (float(i) + .5) / 9., g = a + float(i) * 2.39996; vec3 v = pos(vU + vec2(cos(g), sin(g)) * sqrt(f) * e) - p; float d2 = dot(v, v); s += max(0., dot(v, n) - .02 * R - .0015 * -p.z) / (d2 + .01 * R) * R * max(0., 1. - d2 / (R * R)); }
+      o += s / 9. * (k == 0 ? .6 : .55); }
+    gl_FragColor = vec4(vec3(clamp(1. - o, .12, 1.)), 1.); }`, { tD: { value: null }, uI: { value: new THREE.Matrix4() }, uJ: { value: new THREE.Matrix4() }, uS: { value: new THREE.Vector2() } });
+const 暈料 = 小料(`uniform sampler2D tC; uniform vec2 uS; uniform float uK; void main() { vec3 s = vec3(0.); float w = 0.; for (int i = -6; i <= 6; i++) { float k = exp(-float(i * i) / 14.); vec3 c = min(textureLod(tC, vU + uS * float(i), 0.).rgb, vec3(1.)); if (uK > 0.) { float M = max(c.r, max(c.g, c.b)); c *= smoothstep(.86, 1., M); } s += c * k; w += k; } gl_FragColor = vec4(s / w, 1.); }`, { tC: { value: null }, uS: { value: new THREE.Vector2() }, uK: { value: 0 } });
+let 特 = !問.has('plain'), 暗圖 = null, 暈圖 = null; const 小片 = 後景.children[0], 刷 = (料, 靶) => { 小片.material = 料; 圖.setRenderTarget(靶); 圖.render(後景, 後眼); 小片.material = 後料; };
+function 加效(鏡, w, h) {
+  const a = Math.ceil(w / 2), b = Math.ceil(h / 2), c = Math.ceil(w / 5), d = Math.ceil(h / 5), 靶 = () => new THREE.WebGLRenderTarget(8, 8, { depthBuffer: false }); 暗圖 ??= 靶(); 暈圖 ??= [靶(), 靶()]; 暗圖.setSize(a, b); 暈圖.forEach(q => q.setSize(c, d));
+  const u = 暗料.uniforms, v = 暈料.uniforms; u.tD.value = 暫.depthTexture; u.uI.value.copy(鏡.projectionMatrixInverse); u.uJ.value.copy(鏡.projectionMatrix); u.uS.value.set(1 / w, 1 / h); 刷(暗料, 暗圖);
+  v.tC.value = 暫.texture; v.uK.value = 1; v.uS.value.set(1 / c, 0); 刷(暈料, 暈圖[0]); v.tC.value = 暈圖[0].texture; v.uK.value = 0; v.uS.value.set(0, 1 / d); 刷(暈料, 暈圖[1]);
+  後料.uniforms.tO.value = 暗圖.texture; 後料.uniforms.tG.value = 暈圖[1].texture;
+}
 let 暫 = null;
 function 後製(鏡, w, h, 糊, 目標) {
   if (暫 && (暫.width !== w || 暫.height !== h)) { 暫.depthTexture.dispose(); 暫.dispose(); 暫 = null; }
   if (!暫) { 暫 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType), colorSpace: THREE.SRGBColorSpace }); 暫.isXRRenderTarget = true; }      // 這個旗標讓 three 畫到貼圖時也做色調處理，跟平常看到的一樣
   畫到(鏡, 暫); let 近 = 1e9, 遠 = 0; const 向 = 鏡.getWorldDirection(_p);
   for (const x of [擋.x, 擋.z]) for (const y of [擋.y, 擋.w]) { const d = _v.set(x, y, 5).applyMatrix4(車組.matrix).sub(鏡.position).dot(向); 近 = Math.min(近, d); 遠 = Math.max(遠, d); }
-  const 高 = 目標 ? h : h * 幕框().h / innerHeight, u = 後料.uniforms; u.tC.value = 暫.texture; u.tD.value = 暫.depthTexture; u.uP.value.set(Math.max(1.5, 近 - .5), Math.max(2, 遠 + .5), 糊 / 100 * 高 * .032 * Math.sqrt(相.焦 / 50), 2 ** (相.亮 / 50)); u.uE.value.set(鏡.near, 鏡.far, 1 / w, 1 / h);
+  const 高 = 目標 ? h : h * 幕框().h / innerHeight, u = 後料.uniforms; u.tC.value = 暫.texture; u.tD.value = 暫.depthTexture; u.uP.value.set(Math.max(1.5, 近 - .5), Math.max(2, 遠 + .5), 糊 / 100 * 高 * .032 * Math.sqrt(相.焦 / 50), 式 === '拍照' ? 2 ** (相.亮 / 50) : 1); u.uX.value = 特 ? 1 : 0; if (特) 加效(鏡, w, h); u.uE.value.set(鏡.near, 鏡.far, 1 / w, 1 / h);
   圖.setRenderTarget(目標); 圖.render(後景, 後眼); 圖.setRenderTarget(null);
 }
 async function 快門() {
@@ -678,7 +747,7 @@ function 走(差) {
 // 被牆擋住、停在牆前面的鏡頭：先回到沒被擋的位置再動，不然每動一次就越縮越近
 function 還鏡() { if (讓.有 && 眼.position.equals(讓.後)) 眼.position.copy(讓.原); 讓.有 = false; }
 function 牆鏡() {
-  還鏡(); if ((式 === '拍照' || 現景 === '騎樓' || 庫) && 守鏡()) 倒髒 = 髒 = true;
+  還鏡(); if ((式 === '拍照' || 現景 === '騎樓' || 庫 || 實.visible) && 守鏡()) 倒髒 = 髒 = true;
   if (式 === '看車') { const k = 庫 && 讓.有 ? 讓.後.distanceTo(控.target) / 讓.原.distanceTo(控.target) : 1, f = Math.min(80, 2 * Math.atan(Math.tan(本角() * Math.PI / 360) / k * (1.2 - .2 * k)) * 180 / Math.PI); if (Math.abs(f - 眼.fov) > .01) { 眼.fov = f; 眼.updateProjectionMatrix(); 倒髒 = 髒 = true; } }      // 路窄、鏡頭退不遠時把視角放寬，車才不會被切掉
 }
 function 守鏡() {      // 拍照時鏡頭不穿牆、不鑽地
@@ -780,7 +849,7 @@ let 盤開 = null; const 說 = s => { $('盤').hidden = false; $('盤').textCont
 const 盤 = {
   顏色: () => Object.entries(色表).map(([k, c]) => { const b = document.createElement('button'), i = document.createElement('i'); b.className = '色'; i.style.background = c.圓; b.append(i, 語('顏色.' + k)); b.ariaPressed = k === 漆.名; b.onclick = () => 換色(k); return b; }),
   換車: () => Object.keys(車表).map(k => 選鈕(語('車.' + k), k === 款.名, () => 換車(k))),
-  場景: () => { const 鈕 = k => 選鈕(語('場景.' + k), k === 現景, () => 選景(k)); return [...['展示間', '戶外', '騎樓'].map(鈕), ...['賽道', '公路', '城市', '特殊'].map(類 => { const g = document.createElement('div'), p = document.createElement('p'); g.className = '類'; g.role = 'group'; g.ariaLabel = p.textContent = 語('類.' + 類); g.append(p, ...場景表.filter(q => q.類 === 類).map(q => 鈕(q.鍵))); return g; })]; },
+  場景: () => { const 鈕 = k => 選鈕(語('場景.' + k), k === 現景, () => 選景(k)); return [...['展示間', '戶外', '騎樓'].map(鈕), ...['實景', '賽道', '公路', '城市', '特殊'].map(類 => { const g = document.createElement('div'), p = document.createElement('p'); g.className = '類'; g.role = 'group'; g.ariaLabel = p.textContent = 語('類.' + 類); g.append(p, ...(類 === '實景' ? Object.keys(實景表) : 場景表.filter(q => q.類 === 類).map(q => q.鍵)).map(鈕)); return g; })]; },
   系統: () => [選鈕(語('看整台'), 看 === '整台', () => 選系('整台')), ...系名.filter(k => 部件(D, k).length >= 5).map(k => 選鈕(語(系鍵(k)), k === 看, () => 選系(k)))],
   鏡頭: () => {
     const 滑 = (名, k, 小, 大, 步, 寫) => { const l = document.createElement('label'), i = Object.assign(document.createElement('input'), { type: 'range', min: 小, max: 大, step: 步, value: 相[k] }), o = document.createElement('output'); const 更 = () => { o.textContent = 寫(相[k]); i.setAttribute('aria-valuetext', o.textContent); }; i.oninput = () => { 相[k] = +i.value; 更(); 清 = false; 量大小(); }; 更(); l.className = '滑'; l.append(名, i, o); return l; };
@@ -855,7 +924,7 @@ const 出接 = {
   開工() {
     if (出中) throw new Error('上一張還沒做完'); if (移) 完移(); if (漆.進 < 1) { 漆.進 = 1; 塗(1); }
     畫一張(); const c = $('影'), g = $('畫'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); c.className = ''; c.style.opacity = 1;      // 做的時候主畫面蓋一張定格
-    出中 = { 看, 開, 示殼, 機: { ...機 }, 合: Object.values(合).map(h => [h, h.度]), 眼: 眼.position.clone(), 轉: 眼.quaternion.clone(), 靶: 控.target.clone(), 讓: { 有: 讓.有, 原: 讓.原.clone(), 後: 讓.後.clone(), 靶: 讓.靶.clone() }, 退, 近: 控.minDistance, 遠: 控.maxDistance, 時: 共.uT.value, 矩: 車組.matrix.clone(), 見: [房, 野, 店, ...庫 ? [庫.組] : []].map(o => [o, o.visible]), 環: 景.environment, 環強: 景.environmentIntensity, 曝: 圖.toneMappingExposure, 共: ['uShade', 'uW', 'uLamp', 'uRef'].map(k => [k, 共[k].value]), 主向: 主向.clone(), 主色: 主燈.color.clone(), 主強: 主燈.intensity, 車位: 共.uCar.value.clone() };
+    出中 = { 看, 開, 示殼, 機: { ...機 }, 合: Object.values(合).map(h => [h, h.度]), 眼: 眼.position.clone(), 轉: 眼.quaternion.clone(), 靶: 控.target.clone(), 讓: { 有: 讓.有, 原: 讓.原.clone(), 後: 讓.後.clone(), 靶: 讓.靶.clone() }, 退, 近: 控.minDistance, 遠: 控.maxDistance, 時: 共.uT.value, 矩: 車組.matrix.clone(), 見: [房, 野, 店, 實, ...庫 ? [庫.組] : []].map(o => [o, o.visible]), 環: 景.environment, 環強: 景.environmentIntensity, 曝: 圖.toneMappingExposure, 共: ['uShade', 'uW', 'uLamp', 'uRef'].map(k => [k, 共[k].value]), 主向: 主向.clone(), 主色: 主燈.color.clone(), 主強: 主燈.intensity, 車位: 共.uCar.value.clone() };
     機.歸位(); 聲.跟(機); Object.assign(機, 出中.機);
   },
   佈景(底) {      // 固定用展示間的光、車在正中間；底＝要不要連展示間一起畫
@@ -884,7 +953,7 @@ try {
   規 = a; D = b; 質 = 規.質感; const 影數 = Math.max(質.地影.length, 轎車質.地影.length); 共.uG.value = Array.from({ length: 影數 }, () => new THREE.Vector4(0, 0, 1, 1)); 共.uGk.value = Array(影數).fill(0);
   Object.assign(車表.重機, { D, 質, 地影件: 質.地影.map(g => D.件.findIndex(p => p.名 === g.件)), 漆: { 名: '原色', 進: 1 }, 合: Object.fromEntries(Object.entries(座墊表).map(([k, 表]) => [k, { 表, 度: 0, 進: 0, 件: 表.件.map(n => D.件.findIndex(p => p.名 === n)) }])) });
   算 = new 排(D, 整理({ 標示: false, 散開: .62, 飄動: 0, 轉動: .5 }, 規), 規);
-  進(.84, 語('組裝中')); await Promise.all([載車(車, 車表.重機), 蓋房(影數), 方案 && 鋪路(影數)]); if (改檔) await 載車(改檔, 車表.重機, 原數); 裝車燈(); 用車('重機'); 款.組.add(亮組); 備運轉(); 裝(); 放車(7.2, 0, 0);
+  進(.84, 語('組裝中')); await Promise.all([載車(車, 車表.重機), 蓋房(影數), 方案 && 鋪路(影數)]); 備實景(影數); if (改檔) await 載車(改檔, 車表.重機, 原數); 裝車燈(); 用車('重機'); 款.組.add(亮組); 備運轉(); 裝(); 放車(7.2, 0, 0);
   進(.93, 語('打燈中')); 眼.position.set(1, -1, .3); 控.target.set(0, 0, 0); 量大小(); 擺(); 站(36, 9); 退 = 眼.position.distanceTo(控.target); await 換景('展示間'); await 圖.compileAsync(景, 眼); 畫一張(); 進(1, 語('好了'));
   const 塗原 = 色表.原色; 漆.從 = 漆.到 = { 色: 四色(塗原), 粉: 塗原.粉 }; 塗(1);
   addEventListener('resize', () => { if (看 !== '整台') 擺(); 量大小(); }); new ResizeObserver(() => 量大小(清 ? 頂比 : 比例)).observe($('台'));
