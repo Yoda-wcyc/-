@@ -635,9 +635,19 @@ nav{scrollbar-width:thin}
 
 </div>
 
+<!-- 要密碼的動作當場輸入，用完就丟，不存 -->
+<dialog id="pwAsk" aria-labelledby="pwAskT" style="margin:auto;width:min(380px,calc(100vw - 36px));padding:22px 20px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text)">
+  <form method="dialog" id="pwAskF">
+    <h3 id="pwAskT" style="font-size:17px;margin-bottom:8px">請輸入會員密碼</h3>
+    <label for="pwAskI">為了保護你的帳號，這個動作要再確認一次密碼</label>
+    <input id="pwAskI" type="password" autocomplete="current-password" required />
+    <div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost" type="button" id="pwAskN">取消</button><button class="btn" type="submit">確定</button></div>
+  </form>
+</dialog>
+
+<script src="yoda-sess.js"></script>
 <script>
   var GAS_URL='https://script.google.com/macros/s/AKfycbwQQ02EzseXtzvHxH3yegvgvQKncv7ReoGaqqsVxzco6cdagOCW13Tr7KlwX2UJtPc7/exec';
-  var LS_EMAIL='yoda_member_email', LS_PW='yoda_member_pw';
   var el=function(id){return document.getElementById(id);};
 
   /* 主題 */
@@ -727,30 +737,34 @@ nav{scrollbar-width:thin}
   function login(email,pw,remember,silent){
     var btn=el('loginBtn'), msg=el('loginMsg');
     if(!silent){btn.disabled=true;msg.className='msg ok';msg.textContent='登入中…';}
-    fetch("https://yoda-research-next.vercel.app/api/member-dashboard",{method:'POST',body:JSON.stringify({email:email,password:pw})})
+    return fetch("https://yoda-research-next.vercel.app/api/member-dashboard",{method:'POST',body:JSON.stringify({email:email,password:pw,remember:!!remember})})
       .then(function(r){return r.json();})
       .then(function(d){
         btn.disabled=false;
-        if(!d.auth){
-          if(silent){clearRemember();}
-          else{msg.className='msg';msg.textContent=d.error||'email 或密碼不正確';}
-          return;
-        }
-        if(remember){try{localStorage.setItem(LS_EMAIL,email);localStorage.setItem(LS_PW,pw);}catch(e){}}
-        curEmail=email; curPw=pw;
-        try{sessionStorage.setItem('yoda_mpw',pw);}catch(e){} // 存本次瀏覽階段 → report-shell 自動登入,逛付費文章免再輸
-        try{localStorage.setItem('yoda_mpw_h',JSON.stringify({e:email,p:pw}));}catch(e){} // 跨分頁交棒＋這台裝置記住 email＋密碼(同源共用,直到登出才清)→ report-shell 自動帶入
-        if(d.token){try{localStorage.setItem('yoda_jwt',d.token);}catch(e){}} // 存票(JWT)→開報告走 Vercel(快·~1秒)；未付費者為空
+        if(!d.auth){ if(!silent){msg.className='msg';msg.textContent=d.error||'email 或密碼不正確';} return false; }
+        el('pw').value='';
+        YodaSess.save(d,email,1);   // 只存有期限的憑證；沒勾記住我時後端不給長效憑證
         renderDash(d);
+        return true;
       })
-      .catch(function(){btn.disabled=false;if(!silent){msg.className='msg';msg.textContent='連線失敗，請稍後再試';}});
+      .catch(function(){btn.disabled=false;if(!silent){msg.className='msg';msg.textContent='連線失敗，請稍後再試';}return false;});
   }
-  function clearRemember(){try{localStorage.removeItem(LS_EMAIL);localStorage.removeItem(LS_PW);}catch(e){}}
-  function logout(){clearRemember();curEmail='';curPw='';try{sessionStorage.removeItem('yoda_mpw');}catch(e){}try{localStorage.removeItem('yoda_mpw_h');}catch(e){}try{localStorage.removeItem('yoda_jwt');}catch(e){}el('dash').style.display='none';el('guest').style.display='block';
+  // 要密碼的動作（通知開關、換卡）當場問；取消回 null
+  function askPw(){
+    return new Promise(function(done){
+      var d=el('pwAsk'), i=el('pwAskI'), v=null;
+      i.value='';
+      el('pwAskF').onsubmit=function(){v=i.value.trim()||null;};
+      el('pwAskN').onclick=function(){d.close();};
+      d.onclose=function(){i.value='';done(v);};
+      d.showModal(); i.focus();
+    });
+  }
+  function logout(){YodaSess.clear();curEmail='';el('dash').style.display='none';el('guest').style.display='block';
     el('pw').value='';el('loginMsg').textContent='';window.scrollTo(0,0);}
 
   // ── 我的付費報告清單（讀 Drive 付費檔 → 深連結 report-shell）──
-  var curEmail='', curPw='';
+  var curEmail='';
   function escP(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   /* ── 分類規則：由 reportId 推導（含「使用手冊」，線上 public-paid-list 目前缺這條會誤歸關鍵報告）── */
   var PAID_CATS=[
@@ -860,7 +874,7 @@ nav{scrollbar-width:thin}
     var fw=el('plFilters'); if(fw)fw.style.display='none';
     var cl=el('plCount'); if(cl)cl.innerHTML='';
     box.innerHTML='<div style="color:var(--dim);font-size:13px">載入中…</div>';
-    var tok=''; try{tok=localStorage.getItem('yoda_jwt')||'';}catch(e){}
+    var tok=YodaSess.jwt();
     if(!tok){box.innerHTML='<div style="color:var(--dim);font-size:13px">訂閱未生效,無法讀取付費報告</div>';return;}
     // 內容標題索引（同源靜態檔；抓不到不影響清單，只是少了副標）
     fetch('report-titles.json',{cache:'no-store'}).then(function(r){return r.json();})
@@ -884,7 +898,7 @@ nav{scrollbar-width:thin}
     el('guest').style.display='none'; el('dash').style.display='block';
     el('dMemberId').textContent=d.memberId||'—';
     el('dEmail').textContent=d.email||'';
-    dashEmail=d.email||'';
+    dashEmail=curEmail=d.email||'';
     var badge=el('dBadge'), active=(d.status==='active'), pending=(d.status==='pending'||d.status==='inactive'||d.status==='待開通');
     badge.className='badge '+(active?'active':'expired');
     badge.textContent=active?'訂閱中':(pending?'待開通':'已到期');
@@ -927,8 +941,9 @@ nav{scrollbar-width:thin}
   }
   function doToggleNotify(){
     var next=!curNotifyOff, m=el('notifyMsg'), b=el('notifyBtn');
+    askPw().then(function(pw){ if(!pw)return;
     m.className='msg ok'; m.textContent='更新中…'; b.disabled=true;
-    fetch(GAS_URL,{method:'POST',body:JSON.stringify({action:'setNotifyPref',email:curEmail,password:curPw,off:next})})
+    fetch(GAS_URL,{method:'POST',body:JSON.stringify({action:'setNotifyPref',email:curEmail,password:pw,off:next})})
       .then(function(r){return r.json();})
       .then(function(res){
         b.disabled=false;
@@ -936,6 +951,7 @@ nav{scrollbar-width:thin}
         else { m.className='msg'; m.textContent=(res&&res.error)||'更新失敗'; }
       })
       .catch(function(){b.disabled=false;m.className='msg';m.textContent='連線失敗，請稍後再試';});
+    });
   }
   function progText(d){
     var ns=d.nextStep;
@@ -986,16 +1002,31 @@ nav{scrollbar-width:thin}
         if(!res.done){msg.className='msg';msg.textContent=res.error||'更新失敗';return;}
         msg.className='msg ok';msg.textContent='✓ 密碼已更新';
         el('oldPw').value='';el('newPw').value='';
-        try{if(localStorage.getItem(LS_PW))localStorage.setItem(LS_PW,newPw);}catch(e){}
+        // 舊憑證全清，用剛輸入的新密碼換一張新的（這台原本有記住才繼續記住）
+        var keep=(YodaSess.sess()||{}).r===1; YodaSess.clear();
+        login(email,newPw,keep,true).then(function(ok){ if(!ok){msg.className='msg ok';msg.textContent='✓ 密碼已更新，請用新密碼重新登入';} });
       })
       .catch(function(){btn.disabled=false;msg.className='msg';msg.textContent='連線失敗，請稍後再試';});
   }
 
-  /* 記住我 → 自動登入 */
-  (function(){try{
-    var email=localStorage.getItem(LS_EMAIL), pw=localStorage.getItem(LS_PW);
-    if(email&&pw){el('email').value=email;el('remember').checked=true;login(email,pw,true,true);}
-  }catch(e){}})();
+  /* 記住我 → 用憑證自動登入；舊版存的密碼先換成憑證再刪掉 */
+  (function(){
+    var msg=el('loginMsg');
+    function form(r,text){ if(r.email)el('email').value=r.email; if(text){msg.className='msg';msg.textContent=text;} }
+    YodaSess.migrate().then(function(m){
+      if(m.state==='fail') return form(m,'為了保護你的帳號，請重新登入');
+      if(m.state==='retry') return form(m,'連線失敗，請稍後再試');
+      var s=YodaSess.sess();
+      if(!s) return form(m);
+      el('remember').checked=!!s.r;
+      if(!s.r) return form({email:s.e});
+      return YodaSess.renew().then(function(r){
+        if(el('dash').style.display==='block') return;   // 等的時候已經自己登入了
+        if(r.state==='ok') return renderDash(r.data);
+        form(r,r.state==='retry'?'連線失敗，請稍後再試':(r.state==='fail'?(r.error||'登入已過期，請重新登入'):''));
+      });
+    });
+  })();
 </script>
 
 <!-- 流量 beacon（自包含 · 打點到 GAS Traffic）— 正本見 SKILL-core-render §B-10c -->

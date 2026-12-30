@@ -58,6 +58,7 @@
         <input id="pw" type="password" placeholder="會員密碼" autocomplete="off" />
         <button type="button" class="pw-eye" id="pwEye" aria-label="顯示或隱藏密碼">👁</button>
       </div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim);margin-bottom:12px"><input id="remember" type="checkbox" style="width:auto;margin:0" /> 記住我（公用電腦請勿勾選）</label>
       <button id="go">開啟報告</button>
       <div class="gate-msg" id="msg"></div>
     </div>
@@ -66,6 +67,7 @@
   <div id="wm"></div>
   <div id="content"></div>
 
+<script src="yoda-sess.js"></script>
 <script>
   // ★ 換成你部署 GAS 後拿到的 Web App URL（/exec 結尾）
   var GAS_URL = 'https://script.google.com/macros/s/AKfycbwQQ02EzseXtzvHxH3yegvgvQKncv7ReoGaqqsVxzco6cdagOCW13Tr7KlwX2UJtPc7/exec';
@@ -85,10 +87,6 @@
 
   // ── 開報告：優先用「票(JWT)」打 Vercel(~1秒)；沒票/票失效才回 GAS 登入發票。──
   var API='https://yoda-research-next.vercel.app';
-  function getTok(){ try{return localStorage.getItem('yoda_jwt')||'';}catch(e){return '';} }
-  function setTok(t){ try{localStorage.setItem('yoda_jwt',t||'');}catch(e){} }
-  function clearTok(){ try{localStorage.removeItem('yoda_jwt');}catch(e){} }
-
   // 打 GAS(登入發票用·附逾時重試)：GAS 較慢，只在沒有效票時做一次。
   function gasFetch(payload){
     var attempts=3, timeoutMs=30000;
@@ -130,20 +128,16 @@
   // 開報告成功→回寫一筆開啟給 GAS(OpenLog)。fire-and-forget，不拖慢；GAS 端驗 pub 為真會員才記。
   function logOpenPing(pub){ try{ fetch('https://script.google.com/macros/s/AKfycbwQQ02EzseXtzvHxH3yegvgvQKncv7ReoGaqqsVxzco6cdagOCW13Tr7KlwX2UJtPc7/exec',{method:'POST',body:JSON.stringify({action:'logOpenPub',pub:pub||'',reportId:reportId})}); }catch(e){} }
   // GAS 登入發票（拿票存起來）→ 回 token 或 null。
-  function doLogin(email, pw){
+  function doLogin(email, pw, remember){
     go.disabled=true; msg.style.color='var(--dim)'; msg.textContent='驗證中…';
-    return fetch(API+'/api/member-login',{method:'POST',body:JSON.stringify({email:email,password:pw})}).then(function(r){return r.json();}).then(function(res){
+    return fetch(API+'/api/member-login',{method:'POST',body:JSON.stringify({email:email,password:pw,remember:remember})}).then(function(r){return r.json();}).then(function(res){
       go.disabled=false;
       if(!res.allow){
         if(res.reason==='need-email'){ msg.style.color='#ff6b6b'; msg.textContent=res.error||'請一併輸入你的會員 email'; if(em)em.focus(); return null; }
-        clearTok();
-        try{if(sessionStorage.getItem('yoda_mpw')===pw)sessionStorage.removeItem('yoda_mpw');}catch(e){}
-        try{var hh=JSON.parse(localStorage.getItem('yoda_mpw_h')||'null'); if(hh&&hh.p===pw)localStorage.removeItem('yoda_mpw_h');}catch(e){}
+        YodaSess.clearJwt();
         msg.style.color='#ff6b6b'; msg.textContent=res.error||'email 或密碼不正確，或訂閱已失效'; return null;
       }
-      setTok(res.token);
-      try{sessionStorage.setItem('yoda_mpw',pw);}catch(e){}
-      try{localStorage.setItem('yoda_mpw_h',JSON.stringify({e:email,p:pw}));}catch(e){}
+      YodaSess.save(res,email,1);   // 只存有期限的憑證，不存密碼
       return res.token;
     });
   }
@@ -151,25 +145,32 @@
   function submit(){
     var email=(em.value||'').trim(), v=(pw.value||'').trim();
     if(!v){msg.style.color='#ff6b6b';msg.textContent='請輸入密碼';return;}
-    doLogin(email,v).then(function(tok){
+    doLogin(email,v,document.getElementById('remember').checked).then(function(tok){
       if(!tok) return;
+      pw.value='';
       msg.style.color='var(--dim)'; msg.textContent='載入中…';
-      return vercelReport(tok).then(function(res){ if(!handleReport(res)){ clearTok(); msg.style.color='#ff6b6b'; msg.textContent='請重新登入'; } });
+      return vercelReport(tok).then(function(res){ if(!handleReport(res)){ YodaSess.clearJwt(); msg.style.color='#ff6b6b'; msg.textContent='請重新登入'; } });
     }).catch(function(){ go.disabled=false; msg.style.color='#ff6b6b'; msg.textContent='伺服器忙碌，請再按一次「開啟報告」'; });
   }
-  // 進頁：有票先用票(快)；票失效/沒票但有交棒密碼→自動登入；再不行→停在登入框。
+  // 進頁：舊版存的密碼先換成憑證；有票先用票(快)；票失效就用憑證換新票；再不行→停在登入框。
   (function(){
-    var tok=getTok();
-    var e='', p=sessionStorage.getItem('yoda_mpw')||'';
-    try{ var h=localStorage.getItem('yoda_mpw_h'); if(h){ var o=JSON.parse(h); if(o){ if(o.e)e=o.e; if(!p&&o.p)p=o.p; } } }catch(_){}
-    if(e)em.value=e; if(p)pw.value=p;
-    if(!reportId) return;
-    function loginThenOpen(){ if(!p) return; doLogin(e,p).then(function(t){ if(t) vercelReport(t).then(function(r){ if(!handleReport(r)){ msg.style.color='#ff6b6b'; msg.textContent='請重新登入'; } }); }); }
-    if(tok){
-      msg.style.color='var(--dim)'; msg.textContent='載入中…';
-      vercelReport(tok).then(function(res){ if(handleReport(res)) return; loginThenOpen(); })
-        .catch(function(){ msg.style.color='#ff6b6b'; msg.textContent='伺服器忙碌，請按「開啟報告」'; });
-    } else { loginThenOpen(); }
+    function form(r,text){ if(r.email)em.value=r.email; msg.style.color='#ff6b6b'; msg.textContent=text||''; }
+    function open(tok){ msg.style.color='var(--dim)'; msg.textContent='載入中…'; return vercelReport(tok).then(handleReport); }
+    var busy='伺服器忙碌，請稍後重新整理';
+    YodaSess.migrate().then(function(m){
+      if(m.state==='fail') return form(m,'為了保護你的帳號，請重新登入');
+      if(!reportId) return form(m);
+      var tok=YodaSess.jwt();
+      return (tok?open(tok):Promise.resolve(false)).then(function(ok){
+        if(ok) return;
+        YodaSess.clearJwt();
+        return YodaSess.renew().then(function(r){
+          if(r.state==='ok'&&r.data.token) return open(r.data.token).then(function(ok2){ if(!ok2) form(r,'請重新登入'); });
+          if(r.state==='none') return form(m,m.state==='retry'?busy:(tok?'登入已過期，請重新登入':''));
+          form(r,r.state==='retry'?busy:(r.error||'請重新登入'));
+        });
+      });
+    }).catch(function(){ msg.style.color='#ff6b6b'; msg.textContent=busy; });
   })();
 
   function render(html, watermark){
