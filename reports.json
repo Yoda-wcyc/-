@@ -17,28 +17,32 @@
         "label": "🟡 謹慎 54／100",
         "labelColor": "#f0c040",
         "pct": 54,
-        "bubbleColor": "#f0c040"
+        "bubbleColor": "#f0c040",
+        "date": "2026-12-24"
       },
       {
         "name": "情緒過熱觸發",
         "label": "🟡 中性 50／100",
         "labelColor": "#f0c040",
         "pct": 50,
-        "bubbleColor": "#f0c040"
+        "bubbleColor": "#f0c040",
+        "date": "2026-12-24"
       },
       {
         "name": "Risk-on / off",
         "label": "🔴 防禦 10／100",
         "labelColor": "#ff4d6d",
         "pct": 10,
-        "bubbleColor": "#ff4d6d"
+        "bubbleColor": "#ff4d6d",
+        "date": "2026-12-24"
       },
       {
         "name": "市場廣度",
         "label": "🟢 健康 57.0／100",
         "labelColor": "#a855f7",
         "pct": 57,
-        "bubbleColor": "#a855f7"
+        "bubbleColor": "#a855f7",
+        "date": "2026-12-24"
       }
     ],
     "hero_note": "大方向偏空，短線中性",
